@@ -1,0 +1,1 @@
+# ceramic_manufacturing_erp
