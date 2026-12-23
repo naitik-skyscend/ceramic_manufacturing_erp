@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="stage_process" model="ceramic.stage">
+        <field name="name">Processing</field>
+        <field name="segment">raw</field>
+        <field name="sequence">10</field>
+        <field name="waste_type">none</field>
+    </record>
+    <record id="defect_raw_0" model="ceramic.defect">
+        <field name="name">High Iron</field>
+        <field name="segment">raw</field>
+        <field name="stage_id" ref="stage_process"/>
+        <field name="likely_cause">Mine seam or worn magnet</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_raw_1" model="ceramic.defect">
+        <field name="name">High Moisture</field>
+        <field name="segment">raw</field>
+        <field name="stage_id" ref="stage_process"/>
+        <field name="likely_cause">Rain or short drying</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_raw_2" model="ceramic.defect">
+        <field name="name">Low Whiteness</field>
+        <field name="segment">raw</field>
+        <field name="stage_id" ref="stage_process"/>
+        <field name="likely_cause">Mine seam</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="plan_receipt_raw" model="ceramic.quality.plan">
+        <field name="name">Raw Material Receipt Test</field>
+        <field name="segment">raw</field>
+        <field name="stage">receipt</field>
+        <field name="standard">Purchase specification</field>
+        <field name="frequency">Every truck</field>
+    </record>
+    <record id="plan_receipt_raw_0" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_receipt_raw"/>
+        <field name="name">Moisture</field>
+        <field name="unit">%</field>
+        <field name="kind">measure</field>
+        <field name="minimum">0</field>
+        <field name="maximum">14</field>
+        <field name="method">Oven dry</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="plan_receipt_raw_1" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_receipt_raw"/>
+        <field name="name">Iron</field>
+        <field name="unit">%</field>
+        <field name="kind">measure</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0.6</field>
+        <field name="method">Chemical analysis</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="plan_receipt_raw_2" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_receipt_raw"/>
+        <field name="name">Residue</field>
+        <field name="unit">%</field>
+        <field name="kind">measure</field>
+        <field name="minimum">0</field>
+        <field name="maximum">3</field>
+        <field name="method">Sieve</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="plan_final_raw" model="ceramic.quality.plan">
+        <field name="name">Finished Mineral Certificate</field>
+        <field name="segment">raw</field>
+        <field name="stage">final</field>
+        <field name="standard">Sales specification</field>
+        <field name="frequency">Every lot</field>
+    </record>
+    <record id="plan_final_raw_0" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_raw"/>
+        <field name="name">Moisture</field>
+        <field name="unit">%</field>
+        <field name="kind">measure</field>
+        <field name="minimum">0</field>
+        <field name="maximum">12</field>
+        <field name="method">Oven dry</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="plan_final_raw_1" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_raw"/>
+        <field name="name">Whiteness</field>
+        <field name="unit">%</field>
+        <field name="kind">measure</field>
+        <field name="minimum">80</field>
+        <field name="maximum">0</field>
+        <field name="method">Whiteness meter</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="plan_final_raw_2" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_raw"/>
+        <field name="name">Iron</field>
+        <field name="unit">%</field>
+        <field name="kind">measure</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0.6</field>
+        <field name="method">Chemical analysis</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="plan_final_raw_3" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_raw"/>
+        <field name="name">Residue</field>
+        <field name="unit">%</field>
+        <field name="kind">measure</field>
+        <field name="minimum">0</field>
+        <field name="maximum">1</field>
+        <field name="method">Sieve</field>
+        <field name="sequence">3</field>
+    </record>
+</odoo>

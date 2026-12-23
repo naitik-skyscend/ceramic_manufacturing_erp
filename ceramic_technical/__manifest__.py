@@ -1,0 +1,20 @@
+{
+    'name': 'Technical Ceramics',
+    'version': '20.0.1.0.0',
+    'category': 'Supply Chain/Manufacturing',
+    'summary': 'Drawings, shrinkage, first piece approval, furnace programs and certificates',
+    'author': 'Ceramic Industry Suite',
+    'license': 'LGPL-3',
+    'depends': ['ceramic_base'],
+    'data': [
+        'security/ir.access.csv',
+        'data/masters.xml',
+        'views/views.xml',
+        'views/inherit.xml',
+        'report/reports.xml',
+        'views/menus.xml',
+    ],
+    'demo': ['data/demo.xml'],
+    'application': False,
+    'installable': True,
+}

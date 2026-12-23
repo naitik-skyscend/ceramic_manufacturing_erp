@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_hr" name="HR and Payroll" parent="ceramic_base.menu_ceramic_root" sequence="130" groups="ceramic_payroll.group_hr_user"/>
+
+    <record id="ceramic_base.menu_dashboard" model="ir.ui.menu">
+        <field name="group_ids" eval="[(4, ref('ceramic_payroll.group_hr_user'))]"/>
+    </record>
+
+    <menuitem id="menu_employees" name="Employees" parent="menu_hr" action="hr.open_view_employee_list_my" sequence="5"/>
+
+    <menuitem id="menu_attendance" name="Attendance" parent="menu_hr" sequence="10"/>
+
+    <menuitem id="menu_attendance_list" name="Attendance Records" parent="menu_attendance" action="hr_attendance.hr_attendance_action" sequence="1"/>
+
+    <menuitem id="menu_attendance_import" name="Import Device File" parent="menu_attendance" action="action_attendance_import" sequence="2"/>
+
+    <menuitem id="menu_people" name="Workers" parent="menu_hr" sequence="30"/>
+
+    <menuitem id="menu_contract" name="Contractors" parent="menu_hr" sequence="40"/>
+
+    <menuitem id="menu_pay" name="Payroll" parent="menu_hr" sequence="50"/>
+
+    <menuitem id="menu_hr_config" name="Configuration" parent="menu_hr" sequence="90" groups="ceramic_payroll.group_hr_manager"/>
+
+    <menuitem id="menu_ceramic_roster" name="Shift Rosters" parent="menu_attendance" action="action_ceramic_roster" sequence="5" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager,ceramic_base.group_production_manager,ceramic_base.group_operator"/>
+
+    <menuitem id="menu_ceramic_overtime" name="Overtime" parent="menu_attendance" action="action_ceramic_overtime" sequence="10" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager,ceramic_base.group_production_manager,ceramic_base.group_operator"/>
+
+    <menuitem id="menu_overtime_production" name="Overtime Approval" parent="ceramic_base.menu_production" action="action_ceramic_overtime" sequence="95" groups="ceramic_base.group_production_manager"/>
+
+    <menuitem id="menu_leaves" name="Time Off" parent="menu_attendance" action="hr_holidays.hr_leave_action_action_approve_department" sequence="20"/>
+
+    <menuitem id="menu_ceramic_issue" name="Issued Items" parent="menu_people" action="action_ceramic_issue" sequence="10" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager"/>
+
+    <menuitem id="menu_ceramic_worker_record" name="Training, Medical and Conduct" parent="menu_people" action="action_ceramic_worker_record" sequence="20" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager"/>
+
+    <menuitem id="menu_ceramic_contractor_attendance" name="Contract Worker Count" parent="menu_contract" action="action_ceramic_contractor_attendance" sequence="10" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager,ceramic_base.group_production_manager,ceramic_base.group_operator"/>
+
+    <menuitem id="menu_ceramic_contractor_bill" name="Contractor Bills" parent="menu_contract" action="action_ceramic_contractor_bill" sequence="20" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager,ceramic_base.group_accounts"/>
+
+    <menuitem id="menu_ceramic_piece_entry" name="Piece Work" parent="menu_pay" action="action_ceramic_piece_entry" sequence="30" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager,ceramic_base.group_production_manager"/>
+
+    <menuitem id="menu_ceramic_payroll_run" name="Monthly Payroll" parent="menu_pay" action="action_ceramic_payroll_run" sequence="10" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager"/>
+
+    <menuitem id="menu_ceramic_payslip" name="Payslips" parent="menu_pay" action="action_ceramic_payslip" sequence="20" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager"/>
+
+    <menuitem id="menu_ceramic_loan" name="Loans and Advances" parent="menu_pay" action="action_ceramic_loan" sequence="40" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager"/>
+
+    <menuitem id="menu_ceramic_deduction" name="Monthly Deductions" parent="menu_pay" action="action_ceramic_deduction" sequence="50" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager"/>
+
+    <menuitem id="menu_ceramic_settlement" name="Final Settlements" parent="menu_pay" action="action_ceramic_settlement" sequence="60" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager"/>
+
+    <menuitem id="menu_ceramic_bonus" name="Yearly Bonus" parent="menu_pay" action="action_ceramic_bonus" sequence="70" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager"/>
+
+    <menuitem id="menu_ceramic_salary" name="Salary Setup" parent="menu_hr_config" action="action_ceramic_salary" sequence="10" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager"/>
+
+    <menuitem id="menu_ceramic_piece_rate" name="Piece Rates" parent="menu_hr_config" action="action_ceramic_piece_rate" sequence="20" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager,ceramic_base.group_production_manager"/>
+
+    <menuitem id="menu_ceramic_statutory_rate" name="Statutory Rates" parent="menu_hr_config" action="action_ceramic_statutory_rate" sequence="30" groups="ceramic_payroll.group_hr_user,ceramic_payroll.group_hr_manager"/>
+
+    <menuitem id="menu_pf_esi" name="PF, ESI and Pay Summary" parent="menu_pay" action="action_pf_esi" sequence="80"/>
+</odoo>

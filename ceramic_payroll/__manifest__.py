@@ -1,0 +1,22 @@
+{
+    'name': 'Ceramic HR and Payroll',
+    'version': '20.0.1.0.0',
+    'category': 'Supply Chain/Manufacturing',
+    'summary': 'Shift roster, contract labour, piece rate, overtime, PF, ESI, payslips and final settlement',
+    'author': 'Ceramic Industry Suite',
+    'license': 'LGPL-3',
+    'depends': ['ceramic_base', 'hr_holidays', 'hr_attendance', 'hr_recruitment', 'hr_skills', 'hr_expense'],
+    'data': [
+        'security/groups.xml',
+        'security/ir.access.csv',
+        'data/rates.xml',
+        'views/views.xml',
+        'views/inherit.xml',
+        'report/reports.xml',
+        'data/data.xml',
+        'views/menus.xml',
+    ],
+    'demo': ['data/demo.xml'],
+    'application': False,
+    'installable': True,
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_form_sanitary" model="ir.ui.view">
+        <field name="name">product.template.product_form_sanitary</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="ceramic_base.product_template_form_ceramic"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='ceramic']/group" position="inside">
+                <group string="Segment Details" invisible="ceramic_segment != 'sanitary'">
+                    <field name="sanitary_type"/>
+                    <field name="sanitary_trap"/>
+                    <field name="sanitary_trap_size"/>
+                    <field name="sanitary_flush"/>
+                    <field name="sanitary_colour"/>
+                    <field name="sanitary_fittings"/>
+                    <field name="sanitary_cast_minutes"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="kiln_run_form_sanitary" model="ir.ui.view">
+        <field name="name">ceramic.kiln.run.kiln_run_form_sanitary</field>
+        <field name="model">ceramic.kiln.run</field>
+        <field name="inherit_id" ref="ceramic_base.view_ceramic_kiln_run_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']/list/field[@name='position']" position="before">
+                <field name="car_id" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='position']" position="after">
+                <field name="car_in" optional="hide"/>
+                <field name="car_out" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

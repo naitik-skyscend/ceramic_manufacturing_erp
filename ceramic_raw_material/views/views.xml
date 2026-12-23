@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ceramic_mine_list" model="ir.ui.view">
+        <field name="name">ceramic.mine.list</field>
+        <field name="model">ceramic.mine</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="mineral"/>
+                <field name="place"/>
+                <field name="lease_no"/>
+                <field name="lease_expiry" widget="remaining_days"/>
+                <field name="total_tonnes"/>
+                <field name="total_royalty"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_mine_form" model="ir.ui.view">
+        <field name="name">ceramic.mine.form</field>
+        <field name="model">ceramic.mine</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                      <group name="left">
+                        <field name="name"/>
+                        <field name="mineral"/>
+                        <field name="place"/>
+                        <field name="partner_id"/>
+                      </group>
+                      <group name="right">
+                        <field name="lease_no"/>
+                        <field name="lease_expiry"/>
+                        <field name="royalty_rate"/>
+                        <field name="total_tonnes"/>
+                        <field name="total_royalty"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Trips" name="dispatch_ids">
+                            <field name="dispatch_ids">
+                                <list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="royalty_pass"/>
+                                    <field name="vehicle_no"/>
+                                    <field name="heap"/>
+                                    <field name="tonnes" sum="Total"/>
+                                    <field name="royalty" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_mine_search" model="ir.ui.view">
+        <field name="name">ceramic.mine.search</field>
+        <field name="model">ceramic.mine</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_mine" model="ir.actions.act_window">
+        <field name="name">Mines</field>
+        <field name="res_model">ceramic.mine</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_processing_list" model="ir.ui.view">
+        <field name="name">ceramic.processing.list</field>
+        <field name="model">ceramic.processing</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="source_product_id"/>
+                <field name="input_qty"/>
+                <field name="product_id"/>
+                <field name="output_qty" sum="Total"/>
+                <field name="yield_pct"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_processing_form" model="ir.ui.view">
+        <field name="name">ceramic.processing.form</field>
+        <field name="model">ceramic.processing</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" string="Start" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_done" string="Finish" type="object" class="btn-primary" invisible="state != 'running'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,running,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="source_lot_id" readonly="state != 'draft'"/>
+                        <field name="source_product_id" readonly="state != 'draft'"/>
+                        <field name="source_location_id" readonly="state != 'draft'"/>
+                        <field name="input_qty" readonly="state != 'draft'"/>
+                        <field name="product_id" readonly="state != 'draft'"/>
+                        <field name="dest_location_id" readonly="state != 'draft'"/>
+                        <field name="date" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="output_qty" readonly="state == 'done'"/>
+                        <field name="yield_pct" readonly="state != 'draft'"/>
+                        <field name="process_cost" readonly="state == 'done'"/>
+                        <field name="lot_id" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Steps" name="step_ids">
+                            <field name="step_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="kind"/>
+                                    <field name="workcenter_id"/>
+                                    <field name="hours"/>
+                                    <field name="output_qty"/>
+                                    <field name="remark"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Analysis" name="analysis">
+                            <group>
+                              <group>
+                        <field name="sio2" readonly="state == 'done'"/>
+                        <field name="al2o3" readonly="state == 'done'"/>
+                        <field name="fe2o3" readonly="state == 'done'"/>
+                              </group>
+                              <group>
+                        <field name="loi" readonly="state == 'done'"/>
+                        <field name="whiteness" readonly="state == 'done'"/>
+                              </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_processing_search" model="ir.ui.view">
+        <field name="name">ceramic.processing.search</field>
+        <field name="model">ceramic.processing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="product_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ceramic_processing_pivot" model="ir.ui.view">
+        <field name="name">ceramic.processing.pivot</field>
+        <field name="model">ceramic.processing</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="product_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="output_qty" type="measure"/>
+                <field name="yield_pct" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ceramic_processing_graph" model="ir.ui.view">
+        <field name="name">ceramic.processing.graph</field>
+        <field name="model">ceramic.processing</field>
+        <field name="arch" type="xml">
+            <graph sample="1">
+                <field name="product_id"/>
+                <field name="output_qty" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_ceramic_processing" model="ir.actions.act_window">
+        <field name="name">Processing</field>
+        <field name="res_model">ceramic.processing</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_blend_list" model="ir.ui.view">
+        <field name="name">ceramic.blend.list</field>
+        <field name="model">ceramic.blend</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="product_id"/>
+                <field name="quantity" sum="Total"/>
+                <field name="mix_al2o3"/>
+                <field name="mix_fe2o3"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_blend_form" model="ir.ui.view">
+        <field name="name">ceramic.blend.form</field>
+        <field name="model">ceramic.blend</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_suggest" string="Suggest Shares" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_done" string="Blend" type="object" class="btn-primary" invisible="state != 'draft'" confirm="Use these lots and create the blended lot?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="product_id" readonly="state != 'draft'"/>
+                        <field name="location_id" readonly="state != 'draft'"/>
+                        <field name="quantity" readonly="state != 'draft'"/>
+                        <field name="date" readonly="state != 'draft'"/>
+                        <field name="lot_id" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="target_sio2" readonly="state != 'draft'"/>
+                        <field name="target_al2o3" readonly="state != 'draft'"/>
+                        <field name="max_fe2o3" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Lots" name="line_ids">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="lot_id"/>
+                                    <field name="available"/>
+                                    <field name="sio2"/>
+                                    <field name="al2o3"/>
+                                    <field name="fe2o3"/>
+                                    <field name="share" sum="Total"/>
+                                    <field name="quantity" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Result" name="result">
+                            <group>
+                              <group>
+                        <field name="mix_sio2" readonly="state != 'draft'"/>
+                        <field name="mix_al2o3" readonly="state != 'draft'"/>
+                        <field name="mix_fe2o3" readonly="state != 'draft'"/>
+                        <field name="total_share" readonly="state != 'draft'"/>
+                              </group>
+                              <group>
+                        <field name="mix_loi" readonly="state != 'draft'"/>
+                        <field name="mix_whiteness" readonly="state != 'draft'"/>
+                        <field name="mix_cost" readonly="state != 'draft'"/>
+                              </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_blend_search" model="ir.ui.view">
+        <field name="name">ceramic.blend.search</field>
+        <field name="model">ceramic.blend</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="product_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_blend" model="ir.actions.act_window">
+        <field name="name">Blending</field>
+        <field name="res_model">ceramic.blend</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+</odoo>

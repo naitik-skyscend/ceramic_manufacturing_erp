@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="stage_cut" model="ceramic.stage">
+        <field name="name">Block Cutting</field>
+        <field name="segment">stone</field>
+        <field name="sequence">10</field>
+        <field name="waste_type">fired</field>
+    </record>
+    <record id="stage_resin" model="ceramic.stage">
+        <field name="name">Resin and Net</field>
+        <field name="segment">stone</field>
+        <field name="sequence">20</field>
+        <field name="waste_type">fired</field>
+    </record>
+    <record id="stage_polish" model="ceramic.stage">
+        <field name="name">Polishing</field>
+        <field name="segment">stone</field>
+        <field name="sequence">30</field>
+        <field name="waste_type">fired</field>
+    </record>
+    <record id="stage_polish_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_polish"/>
+        <field name="name">Gloss</field>
+        <field name="unit">GU</field>
+        <field name="minimum">70</field>
+        <field name="maximum">100</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="defect_stone_0" model="ceramic.defect">
+        <field name="name">Crack</field>
+        <field name="segment">stone</field>
+        <field name="stage_id" ref="stage_cut"/>
+        <field name="likely_cause">Natural line in the block</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_stone_1" model="ceramic.defect">
+        <field name="name">Chipped Corner</field>
+        <field name="segment">stone</field>
+        <field name="stage_id" ref="stage_polish"/>
+        <field name="likely_cause">Handling</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_stone_2" model="ceramic.defect">
+        <field name="name">Low Gloss</field>
+        <field name="segment">stone</field>
+        <field name="stage_id" ref="stage_polish"/>
+        <field name="likely_cause">Worn polishing heads</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="plan_final_stone" model="ceramic.quality.plan">
+        <field name="name">Slab Inspection</field>
+        <field name="segment">stone</field>
+        <field name="stage">final</field>
+        <field name="standard">Buyer sample</field>
+        <field name="frequency">Every slab</field>
+    </record>
+    <record id="plan_final_stone_0" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_stone"/>
+        <field name="name">Gloss</field>
+        <field name="unit">GU</field>
+        <field name="kind">measure</field>
+        <field name="minimum">70</field>
+        <field name="maximum">0</field>
+        <field name="method">Gloss meter</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="plan_final_stone_1" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_stone"/>
+        <field name="name">Thickness</field>
+        <field name="unit">mm</field>
+        <field name="kind">measure</field>
+        <field name="minimum">17</field>
+        <field name="maximum">19</field>
+        <field name="method">Caliper</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="plan_final_stone_2" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_stone"/>
+        <field name="name">No Open Crack</field>
+        <field name="unit"></field>
+        <field name="kind">check</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0</field>
+        <field name="method">Visual</field>
+        <field name="sequence">2</field>
+    </record>
+</odoo>

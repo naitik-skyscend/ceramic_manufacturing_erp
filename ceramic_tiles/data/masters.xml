@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="stage_mill" model="ceramic.stage">
+        <field name="name">Body Milling</field>
+        <field name="segment">tile</field>
+        <field name="sequence">10</field>
+        <field name="waste_type">unfired</field>
+    </record>
+    <record id="stage_mill_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_mill"/>
+        <field name="name">Slurry Density</field>
+        <field name="unit">kg/l</field>
+        <field name="minimum">1.6</field>
+        <field name="maximum">1.75</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="stage_mill_1" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_mill"/>
+        <field name="name">Residue</field>
+        <field name="unit">%</field>
+        <field name="minimum">0.4</field>
+        <field name="maximum">1.5</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="stage_spray" model="ceramic.stage">
+        <field name="name">Spray Drying</field>
+        <field name="segment">tile</field>
+        <field name="sequence">20</field>
+        <field name="waste_type">unfired</field>
+    </record>
+    <record id="stage_spray_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_spray"/>
+        <field name="name">Powder Moisture</field>
+        <field name="unit">%</field>
+        <field name="minimum">5</field>
+        <field name="maximum">7</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="stage_press" model="ceramic.stage">
+        <field name="name">Pressing and Drying</field>
+        <field name="segment">tile</field>
+        <field name="sequence">30</field>
+        <field name="waste_type">unfired</field>
+    </record>
+    <record id="stage_press_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_press"/>
+        <field name="name">Pressure</field>
+        <field name="unit">bar</field>
+        <field name="minimum">280</field>
+        <field name="maximum">420</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="stage_press_1" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_press"/>
+        <field name="name">Piece Weight</field>
+        <field name="unit">kg</field>
+        <field name="minimum">15</field>
+        <field name="maximum">16.5</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="stage_press_2" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_press"/>
+        <field name="name">Thickness</field>
+        <field name="unit">mm</field>
+        <field name="minimum">9</field>
+        <field name="maximum">9.8</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="stage_press_3" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_press"/>
+        <field name="name">Moisture after Dryer</field>
+        <field name="unit">%</field>
+        <field name="minimum">0</field>
+        <field name="maximum">1</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="stage_glaze" model="ceramic.stage">
+        <field name="name">Engobe, Glaze and Print</field>
+        <field name="segment">tile</field>
+        <field name="sequence">40</field>
+        <field name="waste_type">glazed</field>
+    </record>
+    <record id="stage_glaze_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_glaze"/>
+        <field name="name">Engobe Weight</field>
+        <field name="unit">g/m²</field>
+        <field name="minimum">350</field>
+        <field name="maximum">500</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="stage_glaze_1" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_glaze"/>
+        <field name="name">Glaze Weight</field>
+        <field name="unit">g/m²</field>
+        <field name="minimum">450</field>
+        <field name="maximum">700</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="stage_glaze_2" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_glaze"/>
+        <field name="name">Glaze Density</field>
+        <field name="unit">kg/l</field>
+        <field name="minimum">1.75</field>
+        <field name="maximum">1.9</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="stage_glaze_3" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_glaze"/>
+        <field name="name">Flow Time</field>
+        <field name="unit">s</field>
+        <field name="minimum">25</field>
+        <field name="maximum">45</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="stage_kiln" model="ceramic.stage">
+        <field name="name">Firing</field>
+        <field name="segment">tile</field>
+        <field name="sequence">50</field>
+        <field name="waste_type">fired</field>
+    </record>
+    <record id="stage_kiln_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_kiln"/>
+        <field name="name">Cycle Time</field>
+        <field name="unit">min</field>
+        <field name="minimum">45</field>
+        <field name="maximum">60</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="stage_kiln_1" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_kiln"/>
+        <field name="name">Peak Temperature</field>
+        <field name="unit">°C</field>
+        <field name="minimum">1190</field>
+        <field name="maximum">1215</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="stage_polish" model="ceramic.stage">
+        <field name="name">Sizing and Polishing</field>
+        <field name="segment">tile</field>
+        <field name="sequence">60</field>
+        <field name="waste_type">fired</field>
+    </record>
+    <record id="stage_polish_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_polish"/>
+        <field name="name">Gloss</field>
+        <field name="unit">GU</field>
+        <field name="minimum">85</field>
+        <field name="maximum">100</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="stage_polish_1" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_polish"/>
+        <field name="name">Size</field>
+        <field name="unit">mm</field>
+        <field name="minimum">599</field>
+        <field name="maximum">601</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="defect_tile_0" model="ceramic.defect">
+        <field name="name">Crack</field>
+        <field name="segment">tile</field>
+        <field name="stage_id" ref="stage_kiln"/>
+        <field name="likely_cause">Fast heating, or high moisture before the kiln</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_tile_1" model="ceramic.defect">
+        <field name="name">Pinhole</field>
+        <field name="segment">tile</field>
+        <field name="stage_id" ref="stage_glaze"/>
+        <field name="likely_cause">Gas from the body, or dust on the surface</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_tile_2" model="ceramic.defect">
+        <field name="name">Black Spot</field>
+        <field name="segment">tile</field>
+        <field name="stage_id" ref="stage_spray"/>
+        <field name="likely_cause">Iron or carbon in the body</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_tile_3" model="ceramic.defect">
+        <field name="name">Warpage</field>
+        <field name="segment">tile</field>
+        <field name="stage_id" ref="stage_kiln"/>
+        <field name="likely_cause">Uneven roller temperature</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_tile_4" model="ceramic.defect">
+        <field name="name">Chipped Edge</field>
+        <field name="segment">tile</field>
+        <field name="stage_id" ref="stage_polish"/>
+        <field name="likely_cause">Handling or worn squaring wheels</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_tile_5" model="ceramic.defect">
+        <field name="name">Glaze Crawl</field>
+        <field name="segment">tile</field>
+        <field name="stage_id" ref="stage_glaze"/>
+        <field name="likely_cause">Grease or thick glaze</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_tile_6" model="ceramic.defect">
+        <field name="name">Shade Variation</field>
+        <field name="segment">tile</field>
+        <field name="stage_id" ref="stage_glaze"/>
+        <field name="likely_cause">Change in ink, glaze or firing</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_tile_7" model="ceramic.defect">
+        <field name="name">Print Line</field>
+        <field name="segment">tile</field>
+        <field name="stage_id" ref="stage_glaze"/>
+        <field name="likely_cause">Blocked printer head</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="plan_final_tile" model="ceramic.quality.plan">
+        <field name="name">Tile Final Test</field>
+        <field name="segment">tile</field>
+        <field name="stage">final</field>
+        <field name="standard">ISO 13006, group BIa</field>
+        <field name="frequency">Every lot</field>
+    </record>
+    <record id="plan_final_tile_0" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_tile"/>
+        <field name="name">Length and Width</field>
+        <field name="unit">mm deviation</field>
+        <field name="kind">measure</field>
+        <field name="minimum">-0.6</field>
+        <field name="maximum">0.6</field>
+        <field name="method">ISO 10545-2</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="plan_final_tile_1" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_tile"/>
+        <field name="name">Surface Flatness</field>
+        <field name="unit">% deviation</field>
+        <field name="kind">measure</field>
+        <field name="minimum">-0.5</field>
+        <field name="maximum">0.5</field>
+        <field name="method">ISO 10545-2</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="plan_final_tile_2" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_tile"/>
+        <field name="name">Water Absorption</field>
+        <field name="unit">%</field>
+        <field name="kind">measure</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0.5</field>
+        <field name="method">ISO 10545-3</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="plan_final_tile_3" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_tile"/>
+        <field name="name">Breaking Strength</field>
+        <field name="unit">N</field>
+        <field name="kind">measure</field>
+        <field name="minimum">1300</field>
+        <field name="maximum">0</field>
+        <field name="method">ISO 10545-4</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="plan_final_tile_4" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_tile"/>
+        <field name="name">Modulus of Rupture</field>
+        <field name="unit">N/mm²</field>
+        <field name="kind">measure</field>
+        <field name="minimum">35</field>
+        <field name="maximum">0</field>
+        <field name="method">ISO 10545-4</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="plan_final_tile_5" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_tile"/>
+        <field name="name">Chemical Resistance</field>
+        <field name="unit"></field>
+        <field name="kind">check</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0</field>
+        <field name="method">ISO 10545-13</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="plan_final_tile_6" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_tile"/>
+        <field name="name">Stain Resistance</field>
+        <field name="unit"></field>
+        <field name="kind">check</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0</field>
+        <field name="method">ISO 10545-14</field>
+        <field name="sequence">6</field>
+    </record>
+    <record id="plan_final_tile_7" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_tile"/>
+        <field name="name">Shade Matches Master</field>
+        <field name="unit"></field>
+        <field name="kind">check</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0</field>
+        <field name="method">Visual</field>
+        <field name="sequence">7</field>
+    </record>
+    <record id="plan_dispatch_tile" model="ceramic.quality.plan">
+        <field name="name">Tile Pre-dispatch Check</field>
+        <field name="segment">tile</field>
+        <field name="stage">dispatch</field>
+        <field name="standard"></field>
+        <field name="frequency">Every load</field>
+    </record>
+    <record id="plan_dispatch_tile_0" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_dispatch_tile"/>
+        <field name="name">Box and Label Correct</field>
+        <field name="unit"></field>
+        <field name="kind">check</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0</field>
+        <field name="method">Visual</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="plan_dispatch_tile_1" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_dispatch_tile"/>
+        <field name="name">One Shade and Caliber</field>
+        <field name="unit"></field>
+        <field name="kind">check</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0</field>
+        <field name="method">Label check</field>
+        <field name="sequence">1</field>
+    </record>
+</odoo>

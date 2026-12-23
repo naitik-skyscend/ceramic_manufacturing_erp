@@ -1,0 +1,17 @@
+.o_ceramic_kpis {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+.o_ceramic_card {
+    background-color: var(--o-ceramic-card, #{$o-view-background-color});
+    color: inherit;
+}
+button.o_ceramic_card:hover,
+button.o_ceramic_card:focus-visible {
+    outline: 2px solid var(--primary, #{$primary});
+}
+.o_ceramic_chart {
+    height: 260px;
+    position: relative;
+}

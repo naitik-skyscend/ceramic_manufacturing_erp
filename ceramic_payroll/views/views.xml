@@ -1,0 +1,1219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ceramic_roster_list" model="ir.ui.view">
+        <field name="name">ceramic.roster.list</field>
+        <field name="model">ceramic.roster</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="department_id"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_roster_form" model="ir.ui.view">
+        <field name="name">ceramic.roster.form</field>
+        <field name="model">ceramic.roster</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_fill" string="Add Workers" type="object" invisible="state != 'draft'"/>
+                    <button name="action_publish" string="Publish" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="department_id" readonly="state != 'draft'"/>
+                        <field name="rotate" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="date_from" readonly="state != 'draft'"/>
+                        <field name="date_to" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Workers" name="line_ids">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="shift_id"/>
+                                    <field name="workcenter_id"/>
+                                    <field name="weekly_off"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_roster_search" model="ir.ui.view">
+        <field name="name">ceramic.roster.search</field>
+        <field name="model">ceramic.roster</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="department_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ceramic_roster_calendar" model="ir.ui.view">
+        <field name="name">ceramic.roster.calendar</field>
+        <field name="model">ceramic.roster</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date_from" date_stop="date_to" color="department_id">
+                <field name="name"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_ceramic_roster" model="ir.actions.act_window">
+        <field name="name">Shift Rosters</field>
+        <field name="res_model">ceramic.roster</field>
+        <field name="view_mode">list,form,calendar</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_overtime_list" model="ir.ui.view">
+        <field name="name">ceramic.overtime.list</field>
+        <field name="model">ceramic.overtime</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="date"/>
+                <field name="hours" sum="Total"/>
+                <field name="reason"/>
+                <field name="consent"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_overtime_form" model="ir.ui.view">
+        <field name="name">ceramic.overtime.form</field>
+        <field name="model">ceramic.overtime</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" string="Approve" type="object" class="btn-primary" invisible="state != 'draft'" groups="ceramic_payroll.group_hr_manager,ceramic_base.group_production_manager"/>
+                    <button name="action_refuse" string="Refuse" type="object" invisible="state != 'draft'" groups="ceramic_payroll.group_hr_manager,ceramic_base.group_production_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="employee_id" readonly="state != 'draft'"/>
+                        <field name="date" readonly="state != 'draft'"/>
+                        <field name="hours" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="reason" readonly="state != 'draft'"/>
+                        <field name="consent" readonly="state != 'draft'"/>
+                        <field name="approved_by_id" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_overtime_search" model="ir.ui.view">
+        <field name="name">ceramic.overtime.search</field>
+        <field name="model">ceramic.overtime</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <filter name="to_approve" string="Requested" domain="[('state', '=', 'draft')]"/>
+                <group>
+                    <filter name="group_employee_id" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_date_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ceramic_overtime_pivot" model="ir.ui.view">
+        <field name="name">ceramic.overtime.pivot</field>
+        <field name="model">ceramic.overtime</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="employee_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ceramic_overtime_graph" model="ir.ui.view">
+        <field name="name">ceramic.overtime.graph</field>
+        <field name="model">ceramic.overtime</field>
+        <field name="arch" type="xml">
+            <graph sample="1">
+                <field name="employee_id"/>
+                <field name="hours" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_ceramic_overtime" model="ir.actions.act_window">
+        <field name="name">Overtime</field>
+        <field name="res_model">ceramic.overtime</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_issue_list" model="ir.ui.view">
+        <field name="name">ceramic.issue.list</field>
+        <field name="model">ceramic.issue</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" sample="1">
+                <field name="employee_id"/>
+                <field name="item"/>
+                <field name="description"/>
+                <field name="quantity"/>
+                <field name="date"/>
+                <field name="must_return"/>
+                <field name="returned_on"/>
+                <field name="value"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_issue_search" model="ir.ui.view">
+        <field name="name">ceramic.issue.search</field>
+        <field name="model">ceramic.issue</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="item"/>
+                <group>
+                    <filter name="group_employee_id" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_item" string="Item" context="{'group_by': 'item'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_issue" model="ir.actions.act_window">
+        <field name="name">Issued Items</field>
+        <field name="res_model">ceramic.issue</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_worker_record_list" model="ir.ui.view">
+        <field name="name">ceramic.worker.record.list</field>
+        <field name="model">ceramic.worker.record</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" sample="1">
+                <field name="employee_id"/>
+                <field name="kind"/>
+                <field name="date"/>
+                <field name="date_next" widget="remaining_days"/>
+                <field name="result"/>
+                <field name="score"/>
+                <field name="note"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_worker_record_search" model="ir.ui.view">
+        <field name="name">ceramic.worker.record.search</field>
+        <field name="model">ceramic.worker.record</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="kind"/>
+                <filter name="due" string="Overdue" domain="[('date_next', '&lt;', 'today')]"/>
+                <group>
+                    <filter name="group_employee_id" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_worker_record" model="ir.actions.act_window">
+        <field name="name">Training, Medical and Conduct</field>
+        <field name="res_model">ceramic.worker.record</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_contractor_attendance_list" model="ir.ui.view">
+        <field name="name">ceramic.contractor.attendance.list</field>
+        <field name="model">ceramic.contractor.attendance</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" sample="1">
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="shift_id"/>
+                <field name="stage_id"/>
+                <field name="skilled" sum="Total"/>
+                <field name="unskilled" sum="Total"/>
+                <field name="total" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_contractor_attendance_search" model="ir.ui.view">
+        <field name="name">ceramic.contractor.attendance.search</field>
+        <field name="model">ceramic.contractor.attendance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <group>
+                    <filter name="group_partner_id" string="Contractor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_date_week" string="Week" context="{'group_by': 'date:week'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ceramic_contractor_attendance_pivot" model="ir.ui.view">
+        <field name="name">ceramic.contractor.attendance.pivot</field>
+        <field name="model">ceramic.contractor.attendance</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="partner_id" type="row"/>
+                <field name="date" interval="week" type="col"/>
+                <field name="total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ceramic_contractor_attendance_graph" model="ir.ui.view">
+        <field name="name">ceramic.contractor.attendance.graph</field>
+        <field name="model">ceramic.contractor.attendance</field>
+        <field name="arch" type="xml">
+            <graph sample="1">
+                <field name="partner_id"/>
+                <field name="total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_ceramic_contractor_attendance" model="ir.actions.act_window">
+        <field name="name">Contract Worker Count</field>
+        <field name="res_model">ceramic.contractor.attendance</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_contractor_bill_list" model="ir.ui.view">
+        <field name="name">ceramic.contractor.bill.list</field>
+        <field name="model">ceramic.contractor.bill</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="total" sum="Total"/>
+                <field name="move_id"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_contractor_bill_form" model="ir.ui.view">
+        <field name="name">ceramic.contractor.bill.form</field>
+        <field name="model">ceramic.contractor.bill</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_read_output" string="Read Accepted Output" type="object" invisible="state != 'draft'"/>
+                    <button name="action_check" string="Checked" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" string="Approve and Make Bill" type="object" class="btn-primary" invisible="state != 'checked'" groups="ceramic_payroll.group_hr_manager"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state not in ('draft', 'checked')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,checked,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="partner_id" readonly="state != 'draft'"/>
+                        <field name="date_from" readonly="state != 'draft'"/>
+                        <field name="date_to" readonly="state != 'draft'"/>
+                        <field name="tax_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="currency_id" invisible="1" readonly="state != 'draft'"/>
+                        <field name="service_pct" readonly="state != 'draft'"/>
+                        <field name="subtotal" readonly="state != 'draft'"/>
+                        <field name="service_amount" readonly="state != 'draft'"/>
+                        <field name="total" readonly="state != 'draft'"/>
+                        <field name="pf_proof" readonly="state != 'draft'"/>
+                        <field name="esi_proof" readonly="state != 'draft'"/>
+                        <field name="proof_checked" readonly="state != 'draft'"/>
+                        <field name="approved_by_id" readonly="state != 'draft'"/>
+                        <field name="move_id" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Work" name="line_ids">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="basis"/>
+                                    <field name="quantity" sum="Total"/>
+                                    <field name="rate"/>
+                                    <field name="amount" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_contractor_bill_search" model="ir.ui.view">
+        <field name="name">ceramic.contractor.bill.search</field>
+        <field name="model">ceramic.contractor.bill</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <group>
+                    <filter name="group_partner_id" string="Contractor" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ceramic_contractor_bill_pivot" model="ir.ui.view">
+        <field name="name">ceramic.contractor.bill.pivot</field>
+        <field name="model">ceramic.contractor.bill</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="partner_id" type="row"/>
+                <field name="date_to" interval="month" type="col"/>
+                <field name="total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ceramic_contractor_bill_graph" model="ir.ui.view">
+        <field name="name">ceramic.contractor.bill.graph</field>
+        <field name="model">ceramic.contractor.bill</field>
+        <field name="arch" type="xml">
+            <graph sample="1">
+                <field name="partner_id"/>
+                <field name="total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_ceramic_contractor_bill" model="ir.actions.act_window">
+        <field name="name">Contractor Bills</field>
+        <field name="res_model">ceramic.contractor.bill</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_piece_entry_list" model="ir.ui.view">
+        <field name="name">ceramic.piece.entry.list</field>
+        <field name="model">ceramic.piece.entry</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="log_id"/>
+                <field name="stage_id"/>
+                <field name="product_id"/>
+                <field name="accepted_qty"/>
+                <field name="divided_qty"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_piece_entry_form" model="ir.ui.view">
+        <field name="name">ceramic.piece.entry.form</field>
+        <field name="model">ceramic.piece.entry</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="log_id" readonly="state != 'draft'"/>
+                        <field name="stage_id" readonly="state != 'draft'"/>
+                        <field name="product_id" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="date" readonly="state != 'draft'"/>
+                        <field name="accepted_qty" readonly="state != 'draft'"/>
+                        <field name="divided_qty" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Workers" name="line_ids">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="quantity" sum="Total"/>
+                                    <field name="rate"/>
+                                    <field name="amount" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_piece_entry_search" model="ir.ui.view">
+        <field name="name">ceramic.piece.entry.search</field>
+        <field name="model">ceramic.piece.entry</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="log_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_piece_entry" model="ir.actions.act_window">
+        <field name="name">Piece Work</field>
+        <field name="res_model">ceramic.piece.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_payroll_run_list" model="ir.ui.view">
+        <field name="name">ceramic.payroll.run.list</field>
+        <field name="model">ceramic.payroll.run</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="department_id"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="gross" sum="Total"/>
+                <field name="net" sum="Total"/>
+                <field name="employer_cost" sum="Total"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_payroll_run_form" model="ir.ui.view">
+        <field name="name">ceramic.payroll.run.form</field>
+        <field name="model">ceramic.payroll.run</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_calculate" string="Calculate" type="object" class="btn-primary" invisible="state not in ('draft', 'calculated')"/>
+                    <button name="action_approve" string="Approve" type="object" class="btn-primary" invisible="state != 'calculated'" groups="ceramic_payroll.group_hr_manager"/>
+                    <button name="action_send" string="Email Payslips" type="object" invisible="state not in ('approved', 'paid')"/>
+                    <button name="action_paid" string="Paid" type="object" class="btn-primary" invisible="state != 'approved'" groups="ceramic_payroll.group_hr_manager"/>
+                    <button name="action_lock" string="Lock Month" type="object" class="btn-primary" invisible="state != 'paid'" groups="ceramic_payroll.group_hr_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,calculated,approved,paid,locked"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="action_view_slips" type="object" icon="receipt_long"><field name="slip_count" widget="statinfo" string="Payslips"/></button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="date_from" readonly="state != 'draft'"/>
+                        <field name="date_to" readonly="state != 'draft'"/>
+                        <field name="department_id" readonly="state != 'draft'"/>
+                        <field name="approved_by_id" readonly="state != 'draft'"/>
+                        <field name="bank_file" filename="bank_file_name" readonly="state != 'draft'"/>
+                        <field name="bank_file_name" invisible="1" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="currency_id" invisible="1" readonly="state != 'draft'"/>
+                        <field name="gross" readonly="state != 'draft'"/>
+                        <field name="net" readonly="state != 'draft'"/>
+                        <field name="employer_cost" readonly="state != 'draft'"/>
+                        <field name="journal_id" readonly="state not in ('draft', 'calculated')"/>
+                        <field name="expense_account_id" readonly="state not in ('draft', 'calculated')"/>
+                        <field name="payable_account_id" readonly="state not in ('draft', 'calculated')"/>
+                        <field name="statutory_account_id" readonly="state not in ('draft', 'calculated')"/>
+                        <field name="move_id" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Payslips" name="slip_ids">
+                            <field name="slip_ids" readonly="1">
+                                <list decoration-warning="change_pct &gt; 25 or change_pct &lt; -25">
+                                    <field name="employee_id"/>
+                                    <field name="pay_type"/>
+                                    <field name="present_days"/>
+                                    <field name="absent_days"/>
+                                    <field name="overtime_hours"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="gross" sum="Total"/>
+                                    <field name="deductions" sum="Total"/>
+                                    <field name="net" sum="Total"/>
+                                    <field name="last_net"/>
+                                    <field name="change_pct"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_payroll_run_search" model="ir.ui.view">
+        <field name="name">ceramic.payroll.run.search</field>
+        <field name="model">ceramic.payroll.run</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_payroll_run" model="ir.actions.act_window">
+        <field name="name">Monthly Payroll</field>
+        <field name="res_model">ceramic.payroll.run</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_payslip_list" model="ir.ui.view">
+        <field name="name">ceramic.payslip.list</field>
+        <field name="model">ceramic.payslip</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="date_from"/>
+                <field name="pay_type"/>
+                <field name="present_days"/>
+                <field name="absent_days"/>
+                <field name="overtime_hours"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="gross" sum="Total"/>
+                <field name="deductions" sum="Total"/>
+                <field name="net" sum="Total"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_payslip_form" model="ir.ui.view">
+        <field name="name">ceramic.payslip.form</field>
+        <field name="model">ceramic.payslip</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,calculated,approved,paid,locked"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="employee_id" readonly="1"/>
+                        <field name="department_id" readonly="1"/>
+                        <field name="salary_id" readonly="1"/>
+                        <field name="pay_type" readonly="1"/>
+                        <field name="workcenter_id" readonly="1"/>
+                        <field name="run_id" readonly="1"/>
+                        <field name="date_from" readonly="1"/>
+                        <field name="date_to" readonly="1"/>
+                      </group>
+                      <group name="right">
+                        <field name="month_days" readonly="1"/>
+                        <field name="present_days" readonly="1"/>
+                        <field name="leave_days" readonly="1"/>
+                        <field name="off_days" readonly="1"/>
+                        <field name="absent_days" readonly="1"/>
+                        <field name="worked_hours" readonly="1"/>
+                        <field name="overtime_hours" readonly="1"/>
+                        <field name="night_shifts" readonly="1"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Pay" name="line_ids">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="kind"/>
+                                    <field name="name"/>
+                                    <field name="amount"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Totals" name="totals">
+                            <group>
+                              <group>
+                        <field name="currency_id" invisible="1" readonly="1"/>
+                        <field name="gross" readonly="1"/>
+                        <field name="deductions" readonly="1"/>
+                        <field name="net" readonly="1"/>
+                              </group>
+                              <group>
+                        <field name="statutory_wage" readonly="1"/>
+                        <field name="employer_part" readonly="1"/>
+                        <field name="employer_cost" readonly="1"/>
+                              </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_payslip_search" model="ir.ui.view">
+        <field name="name">ceramic.payslip.search</field>
+        <field name="model">ceramic.payslip</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <group>
+                    <filter name="group_department_id" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_workcenter_id" string="Machine or Line" context="{'group_by': 'workcenter_id'}"/>
+                    <filter name="group_warehouse_id" string="Plant" context="{'group_by': 'warehouse_id'}"/>
+                    <filter name="group_date_from_month" string="Month" context="{'group_by': 'date_from:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ceramic_payslip_pivot" model="ir.ui.view">
+        <field name="name">ceramic.payslip.pivot</field>
+        <field name="model">ceramic.payslip</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="department_id" type="row"/>
+                <field name="workcenter_id" type="row"/>
+                <field name="date_from" interval="month" type="col"/>
+                <field name="gross" type="measure"/>
+                <field name="net" type="measure"/>
+                <field name="employer_cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ceramic_payslip_graph" model="ir.ui.view">
+        <field name="name">ceramic.payslip.graph</field>
+        <field name="model">ceramic.payslip</field>
+        <field name="arch" type="xml">
+            <graph sample="1">
+                <field name="workcenter_id"/>
+                <field name="employer_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_ceramic_payslip" model="ir.actions.act_window">
+        <field name="name">Payslips</field>
+        <field name="res_model">ceramic.payslip</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_loan_list" model="ir.ui.view">
+        <field name="name">ceramic.loan.list</field>
+        <field name="model">ceramic.loan</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="date"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount" sum="Total"/>
+                <field name="instalment"/>
+                <field name="recovered"/>
+                <field name="balance"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_loan_form" model="ir.ui.view">
+        <field name="name">ceramic.loan.form</field>
+        <field name="model">ceramic.loan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" string="Approve" type="object" class="btn-primary" invisible="state != 'draft'" groups="ceramic_payroll.group_hr_manager"/>
+                    <button name="action_refuse" string="Refuse" type="object" invisible="state != 'draft'" groups="ceramic_payroll.group_hr_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="employee_id" readonly="state != 'draft'"/>
+                        <field name="date" readonly="state != 'draft'"/>
+                        <field name="reason" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="currency_id" invisible="1" readonly="state != 'draft'"/>
+                        <field name="amount" readonly="state != 'draft'"/>
+                        <field name="instalment" readonly="state != 'draft'"/>
+                        <field name="recovery_from" readonly="state != 'draft'"/>
+                        <field name="recovered" readonly="state != 'draft'"/>
+                        <field name="balance" readonly="state != 'draft'"/>
+                        <field name="approved_by_id" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_loan_search" model="ir.ui.view">
+        <field name="name">ceramic.loan.search</field>
+        <field name="model">ceramic.loan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="employee_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_loan" model="ir.actions.act_window">
+        <field name="name">Loans and Advances</field>
+        <field name="res_model">ceramic.loan</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_deduction_list" model="ir.ui.view">
+        <field name="name">ceramic.deduction.list</field>
+        <field name="model">ceramic.deduction</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" sample="1">
+                <field name="employee_id"/>
+                <field name="date"/>
+                <field name="kind"/>
+                <field name="amount" sum="Total"/>
+                <field name="remark"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_deduction_search" model="ir.ui.view">
+        <field name="name">ceramic.deduction.search</field>
+        <field name="model">ceramic.deduction</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="kind"/>
+                <group>
+                    <filter name="group_employee_id" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_deduction" model="ir.actions.act_window">
+        <field name="name">Monthly Deductions</field>
+        <field name="res_model">ceramic.deduction</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_settlement_list" model="ir.ui.view">
+        <field name="name">ceramic.settlement.list</field>
+        <field name="model">ceramic.settlement</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="last_day"/>
+                <field name="date_due" widget="remaining_days"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="total"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_settlement_form" model="ir.ui.view">
+        <field name="name">ceramic.settlement.form</field>
+        <field name="model">ceramic.settlement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" string="Approve" type="object" class="btn-primary" invisible="state != 'draft'" groups="ceramic_payroll.group_hr_manager"/>
+                    <button name="action_paid" string="Paid" type="object" class="btn-primary" invisible="state != 'approved'" groups="ceramic_payroll.group_hr_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="employee_id" readonly="state != 'draft'"/>
+                        <field name="reason" readonly="state != 'draft'"/>
+                        <field name="joined_on" readonly="state != 'draft'"/>
+                        <field name="last_day" readonly="state != 'draft'"/>
+                        <field name="date_due" readonly="state != 'draft'"/>
+                        <field name="years" readonly="state != 'draft'"/>
+                        <field name="wage" readonly="state != 'draft'"/>
+                        <field name="clear_store" readonly="state != 'draft'"/>
+                        <field name="clear_accounts" readonly="state != 'draft'"/>
+                        <field name="clear_it" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="currency_id" invisible="1" readonly="state != 'draft'"/>
+                        <field name="pending_salary" readonly="state != 'draft'"/>
+                        <field name="leave_days" readonly="state != 'draft'"/>
+                        <field name="leave_amount" readonly="state != 'draft'"/>
+                        <field name="bonus_months" readonly="state != 'draft'"/>
+                        <field name="bonus_amount" readonly="state != 'draft'"/>
+                        <field name="gratuity_years" readonly="state != 'draft'"/>
+                        <field name="gratuity" readonly="state != 'draft'"/>
+                        <field name="loan_balance" readonly="state != 'draft'"/>
+                        <field name="item_value" readonly="state != 'draft'"/>
+                        <field name="other_deduction" readonly="state != 'draft'"/>
+                        <field name="total" readonly="state != 'draft'"/>
+                        <field name="approved_by_id" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_settlement_search" model="ir.ui.view">
+        <field name="name">ceramic.settlement.search</field>
+        <field name="model">ceramic.settlement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="employee_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_settlement" model="ir.actions.act_window">
+        <field name="name">Final Settlements</field>
+        <field name="res_model">ceramic.settlement</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_bonus_list" model="ir.ui.view">
+        <field name="name">ceramic.bonus.list</field>
+        <field name="model">ceramic.bonus</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="percent"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="total"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_bonus_form" model="ir.ui.view">
+        <field name="name">ceramic.bonus.form</field>
+        <field name="model">ceramic.bonus</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_calculate" string="Calculate" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" string="Approve" type="object" class="btn-primary" invisible="state != 'draft' or not line_ids" groups="ceramic_payroll.group_hr_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="date_from" readonly="state != 'draft'"/>
+                        <field name="date_to" readonly="state != 'draft'"/>
+                        <field name="percent" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="currency_id" invisible="1" readonly="state != 'draft'"/>
+                        <field name="total" readonly="state != 'draft'"/>
+                        <field name="approved_by_id" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Employees" name="line_ids">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list>
+                                    <field name="employee_id"/>
+                                    <field name="wage"/>
+                                    <field name="amount" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_bonus_search" model="ir.ui.view">
+        <field name="name">ceramic.bonus.search</field>
+        <field name="model">ceramic.bonus</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_bonus" model="ir.actions.act_window">
+        <field name="name">Yearly Bonus</field>
+        <field name="res_model">ceramic.bonus</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_salary_list" model="ir.ui.view">
+        <field name="name">ceramic.salary.list</field>
+        <field name="model">ceramic.salary</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="employee_id"/>
+                <field name="worker_type"/>
+                <field name="pay_type"/>
+                <field name="date_from"/>
+                <field name="total"/>
+                <field name="day_rate"/>
+                <field name="hour_rate"/>
+                <field name="workcenter_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_salary_form" model="ir.ui.view">
+        <field name="name">ceramic.salary.form</field>
+        <field name="model">ceramic.salary</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                      <group name="left">
+                        <field name="employee_id"/>
+                        <field name="worker_type"/>
+                        <field name="date_from"/>
+                        <field name="pay_type"/>
+                        <field name="weekly_off"/>
+                        <field name="warehouse_id"/>
+                        <field name="workcenter_id"/>
+                      </group>
+                      <group name="right">
+                        <field name="basic" invisible="pay_type != 'month'"/>
+                        <field name="da" invisible="pay_type != 'month'"/>
+                        <field name="hra" invisible="pay_type != 'month'"/>
+                        <field name="travel" invisible="pay_type != 'month'"/>
+                        <field name="other" invisible="pay_type != 'month'"/>
+                        <field name="incentive" invisible="pay_type != 'month'"/>
+                        <field name="total" invisible="pay_type != 'month'"/>
+                        <field name="day_rate" invisible="pay_type != 'day'"/>
+                        <field name="hour_rate" invisible="pay_type != 'hour'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Statutory and Bank" name="statutory">
+                            <group>
+                              <group>
+                        <field name="pf"/>
+                        <field name="uan"/>
+                        <field name="esi"/>
+                        <field name="esi_no"/>
+                        <field name="pt"/>
+                        <field name="tds_month"/>
+                              </group>
+                              <group>
+                        <field name="bank_account"/>
+                        <field name="bank_ifsc"/>
+                              </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_salary_search" model="ir.ui.view">
+        <field name="name">ceramic.salary.search</field>
+        <field name="model">ceramic.salary</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="pay_type"/>
+                <group>
+                    <filter name="group_pay_type" string="Pay Type" context="{'group_by': 'pay_type'}"/>
+                    <filter name="group_worker_type" string="Worker Type" context="{'group_by': 'worker_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_salary" model="ir.actions.act_window">
+        <field name="name">Salary Setup</field>
+        <field name="res_model">ceramic.salary</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_piece_rate_list" model="ir.ui.view">
+        <field name="name">ceramic.piece.rate.list</field>
+        <field name="model">ceramic.piece.rate</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" sample="1">
+                <field name="stage_id"/>
+                <field name="product_tmpl_id"/>
+                <field name="per"/>
+                <field name="rate"/>
+                <field name="date_from"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_piece_rate_search" model="ir.ui.view">
+        <field name="name">ceramic.piece.rate.search</field>
+        <field name="model">ceramic.piece.rate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="stage_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_piece_rate" model="ir.actions.act_window">
+        <field name="name">Piece Rates</field>
+        <field name="res_model">ceramic.piece.rate</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_statutory_rate_list" model="ir.ui.view">
+        <field name="name">ceramic.statutory.rate.list</field>
+        <field name="model">ceramic.statutory.rate</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" sample="1">
+                <field name="code"/>
+                <field name="date_from"/>
+                <field name="value"/>
+                <field name="state_id"/>
+                <field name="note"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_statutory_rate_search" model="ir.ui.view">
+        <field name="name">ceramic.statutory.rate.search</field>
+        <field name="model">ceramic.statutory.rate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code"/>
+                <group>
+                    <filter name="group_code" string="Rate" context="{'group_by': 'code'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_statutory_rate" model="ir.actions.act_window">
+        <field name="name">Statutory Rates</field>
+        <field name="res_model">ceramic.statutory.rate</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_attendance_import" model="ir.ui.view">
+        <field name="name">ceramic.attendance.import.form</field>
+        <field name="model">ceramic.attendance.import</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <p>Choose a CSV file with the columns <b>barcode</b>, <b>check_in</b> and <b>check_out</b>. Write date and time as 2026-12-23 06:05.</p>
+                    <group><field name="file" filename="file_name"/><field name="file_name" invisible="1"/></group>
+                </sheet>
+                <footer><button name="action_import" type="object" string="Import" class="btn-primary"/><button special="cancel" string="Cancel"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_attendance_import" model="ir.actions.act_window">
+        <field name="name">Import Device File</field>
+        <field name="res_model">ceramic.attendance.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="view_payslip_line_pivot" model="ir.ui.view">
+        <field name="name">ceramic.payslip.line.pivot</field>
+        <field name="model">ceramic.payslip.line</field>
+        <field name="arch" type="xml"><pivot><field name="kind" type="row"/><field name="name" type="row"/><field name="date_from" interval="month" type="col"/><field name="amount" type="measure"/></pivot></field>
+    </record>
+    <record id="action_pf_esi" model="ir.actions.act_window">
+        <field name="name">PF, ESI and Pay Summary</field>
+        <field name="res_model">ceramic.payslip.line</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="domain">[('payslip_id.state', 'in', ('approved', 'paid', 'locked'))]</field>
+    </record>
+</odoo>

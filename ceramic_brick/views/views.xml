@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ceramic_drying_row_list" model="ir.ui.view">
+        <field name="name">ceramic.drying.row.list</field>
+        <field name="model">ceramic.drying.row</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="row"/>
+                <field name="place"/>
+                <field name="production_id"/>
+                <field name="date_in"/>
+                <field name="date_expected"/>
+                <field name="laid_qty" sum="Total"/>
+                <field name="rain_qty" sum="Total"/>
+                <field name="broken_qty" sum="Total"/>
+                <field name="good_qty" sum="Total"/>
+                <field name="moisture"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_drying_row_form" model="ir.ui.view">
+        <field name="name">ceramic.drying.row.form</field>
+        <field name="model">ceramic.drying.row</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_dry" string="Dry, Ready for Kiln" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done,loaded"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="production_id" readonly="state != 'draft'"/>
+                        <field name="product_id" readonly="state != 'draft'"/>
+                        <field name="place" readonly="state != 'draft'"/>
+                        <field name="row" readonly="state != 'draft'"/>
+                        <field name="date_in" readonly="state != 'draft'"/>
+                        <field name="days_needed" readonly="state != 'draft'"/>
+                        <field name="date_expected" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="laid_qty" readonly="state != 'draft'"/>
+                        <field name="rain_qty" readonly="state != 'draft'"/>
+                        <field name="broken_qty" readonly="state != 'draft'"/>
+                        <field name="good_qty" readonly="state != 'draft'"/>
+                        <field name="moisture" readonly="state != 'draft'"/>
+                        <field name="max_moisture" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_drying_row_search" model="ir.ui.view">
+        <field name="name">ceramic.drying.row.search</field>
+        <field name="model">ceramic.drying.row</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="row"/>
+                <field name="production_id"/>
+                <filter name="drying" string="Drying" domain="[('state', '=', 'draft')]"/>
+                <filter name="due" string="Should Be Dry" domain="[('state', '=', 'draft'), ('date_expected', '&lt;=', 'today')]"/>
+                <group>
+                    <filter name="group_place" string="Place" context="{'group_by': 'place'}"/>
+                    <filter name="group_production_id" string="Order" context="{'group_by': 'production_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ceramic_drying_row_pivot" model="ir.ui.view">
+        <field name="name">ceramic.drying.row.pivot</field>
+        <field name="model">ceramic.drying.row</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="place" type="row"/>
+                <field name="date_in" interval="month" type="col"/>
+                <field name="laid_qty" type="measure"/>
+                <field name="rain_qty" type="measure"/>
+                <field name="good_qty" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ceramic_drying_row_graph" model="ir.ui.view">
+        <field name="name">ceramic.drying.row.graph</field>
+        <field name="model">ceramic.drying.row</field>
+        <field name="arch" type="xml">
+            <graph sample="1">
+                <field name="place"/>
+                <field name="laid_qty" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_ceramic_drying_row_calendar" model="ir.ui.view">
+        <field name="name">ceramic.drying.row.calendar</field>
+        <field name="model">ceramic.drying.row</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date_in" date_stop="date_expected" color="place">
+                <field name="row"/>
+                <field name="laid_qty"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_ceramic_drying_row" model="ir.actions.act_window">
+        <field name="name">Drying Rows</field>
+        <field name="res_model">ceramic.drying.row</field>
+        <field name="view_mode">list,form,pivot,graph,calendar</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_chamber_cycle_list" model="ir.ui.view">
+        <field name="name">ceramic.chamber.cycle.list</field>
+        <field name="model">ceramic.chamber.cycle</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="workcenter_id"/>
+                <field name="chamber"/>
+                <field name="production_id"/>
+                <field name="date_load"/>
+                <field name="date_fire"/>
+                <field name="date_cool"/>
+                <field name="date_unload"/>
+                <field name="loaded_qty" sum="Total"/>
+                <field name="unloaded_qty" sum="Total"/>
+                <field name="cycle_days"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_chamber_cycle_form" model="ir.ui.view">
+        <field name="name">ceramic.chamber.cycle.form</field>
+        <field name="model">ceramic.chamber.cycle</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_fire" string="Start Firing" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cool" string="Start Cooling" type="object" class="btn-primary" invisible="state != 'firing'"/>
+                    <button name="action_unload" string="Unloaded" type="object" class="btn-primary" invisible="state != 'cooling'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,firing,cooling,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="workcenter_id" readonly="state != 'draft'"/>
+                        <field name="chamber" readonly="state != 'draft'"/>
+                        <field name="production_id" readonly="state != 'draft'"/>
+                        <field name="kiln_run_id" readonly="0"/>
+                        <field name="row_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                        <field name="team_id" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="date_load" readonly="state != 'draft'"/>
+                        <field name="date_fire" readonly="state == 'done'"/>
+                        <field name="date_cool" readonly="state == 'done'"/>
+                        <field name="date_unload" readonly="state == 'done'"/>
+                        <field name="loaded_qty" readonly="state != 'draft'"/>
+                        <field name="unloaded_qty" readonly="state == 'done'"/>
+                        <field name="cycle_days" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_chamber_cycle_search" model="ir.ui.view">
+        <field name="name">ceramic.chamber.cycle.search</field>
+        <field name="model">ceramic.chamber.cycle</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="chamber"/>
+                <field name="production_id"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_workcenter_id" string="Kiln" context="{'group_by': 'workcenter_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ceramic_chamber_cycle_kanban" model="ir.ui.view">
+        <field name="name">ceramic.chamber.cycle.kanban</field>
+        <field name="model">ceramic.chamber.cycle</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" sample="1">
+                <templates>
+                    <t t-name="card">
+                        <field name="chamber" class="fw-bold"/>
+                        <field name="production_id"/>
+                        <field name="loaded_qty"/>
+                        <field name="date_load"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_ceramic_chamber_cycle" model="ir.actions.act_window">
+        <field name="name">Kiln Chambers</field>
+        <field name="res_model">ceramic.chamber.cycle</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+</odoo>

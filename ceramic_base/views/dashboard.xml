@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_ceramic_dashboard" model="ir.actions.client">
+        <field name="name">Ceramic Dashboard</field>
+        <field name="tag">ceramic_dashboard</field>
+    </record>
+</odoo>

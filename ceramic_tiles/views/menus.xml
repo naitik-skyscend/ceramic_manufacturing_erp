@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_tiles" name="Tile Body Preparation" parent="ceramic_base.menu_production" sequence="5" groups="ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_mill_batch" name="Mill Batches" parent="menu_tiles" action="action_ceramic_mill_batch" sequence="10" groups="ceramic_base.group_operator,ceramic_base.group_production_manager,ceramic_base.group_quality_user"/>
+
+    <menuitem id="menu_ceramic_tank" name="Slurry Tanks" parent="menu_tiles" action="action_ceramic_tank" sequence="20" groups="ceramic_base.group_operator,ceramic_base.group_production_manager,ceramic_base.group_quality_user"/>
+
+    <menuitem id="menu_ceramic_powder_batch" name="Powder Batches" parent="menu_tiles" action="action_ceramic_powder_batch" sequence="30" groups="ceramic_base.group_operator,ceramic_base.group_production_manager,ceramic_base.group_quality_user"/>
+</odoo>

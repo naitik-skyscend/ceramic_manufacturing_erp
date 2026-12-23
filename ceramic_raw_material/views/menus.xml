@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_raw" name="Raw Material Processing" parent="ceramic_base.menu_production" sequence="4" groups="ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_store,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_mine" name="Mines" parent="menu_raw" action="action_ceramic_mine" sequence="10" groups="ceramic_base.group_store,ceramic_base.group_production_manager,ceramic_base.group_purchase_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_processing" name="Processing" parent="menu_raw" action="action_ceramic_processing" sequence="20" groups="ceramic_base.group_operator,ceramic_base.group_production_manager,ceramic_base.group_quality_user,ceramic_base.group_store"/>
+
+    <menuitem id="menu_ceramic_blend" name="Blending" parent="menu_raw" action="action_ceramic_blend" sequence="30" groups="ceramic_base.group_operator,ceramic_base.group_production_manager,ceramic_base.group_quality_user,ceramic_base.group_store"/>
+</odoo>

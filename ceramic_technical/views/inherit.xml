@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="production_form_technical" model="ir.ui.view">
+        <field name="name">mrp.production.production_form_technical</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="ceramic_base.production_form_ceramic"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ceramic_is_trial']" position="after">
+                <field name="technical_drawing_id" invisible="ceramic_segment != 'technical'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="kiln_form_technical" model="ir.ui.view">
+        <field name="name">ceramic.kiln.run.kiln_form_technical</field>
+        <field name="model">ceramic.kiln.run</field>
+        <field name="inherit_id" ref="ceramic_base.view_ceramic_kiln_run_form"/>
+        <field name="arch" type="xml">
+            <field name="atmosphere" position="after">
+                <field name="sinter_program_id" invisible="segment != 'technical'"/>
+            </field>
+        </field>
+    </record>
+    <record id="stage_form_technical" model="ir.ui.view">
+        <field name="name">ceramic.stage.stage_form_technical</field>
+        <field name="model">ceramic.stage</field>
+        <field name="inherit_id" ref="ceramic_base.view_ceramic_stage_form"/>
+        <field name="arch" type="xml">
+            <field name="waste_type" position="after">
+                <field name="after_first_piece" invisible="segment != 'technical'"/>
+            </field>
+        </field>
+    </record>
+</odoo>

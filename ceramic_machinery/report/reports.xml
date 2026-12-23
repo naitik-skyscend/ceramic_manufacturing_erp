@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_installation" model="ir.actions.report">
+        <field name="name">Installation Report</field>
+        <field name="model">ceramic.machine.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_machinery.report_installation</field>
+        <field name="print_report_name">'Installation Report - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_machinery.model_ceramic_machine_order"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_installation">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Installation Report <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Customer</td><td><strong><span t-field="doc.partner_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Machine</td><td><strong><span t-field="doc.product_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Serial Number</td><td><strong><span t-field="doc.serial_no"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Dispatched</td><td><strong><span t-field="doc.dispatch_date"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Installed</td><td><strong><span t-field="doc.install_date"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Warranty Until</td><td><strong><span t-field="doc.warranty_end"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <h4>Factory Trial</h4><p t-field="doc.trial_result"/>
+                        <h4>Installation</h4><p t-field="doc.install_report"/>
+                        <h4>Customer Trial</h4><p t-field="doc.site_trial_result"/>
+                        <p>Signed by: <strong t-field="doc.signed_by"/></p>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Service Engineer</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Customer</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_service_visit" model="ir.actions.report">
+        <field name="name">Service Report</field>
+        <field name="model">ceramic.service.visit</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_machinery.report_service_visit</field>
+        <field name="print_report_name">'Service Report - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_machinery.model_ceramic_service_visit"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_service_visit">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Service Report <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Customer</td><td><strong><span t-field="doc.partner_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Machine</td><td><strong><span t-field="doc.machine_id.serial_no"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Date</td><td><strong><span t-field="doc.date"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Engineer</td><td><strong><span t-field="doc.engineer_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Type</td><td><strong><span t-field="doc.kind"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Hours</td><td><strong><span t-field="doc.hours" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <h4 class="mt-3">Parts</h4>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Part</th><th class="text-end">Quantity</th><th class="text-end">Amount</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids" t-as="l"><td class=""><span t-field="l.product_id"/></td><td class="text-end"><span t-field="l.quantity"/></td><td class="text-end"><span t-field="l.amount"/></td></tr>
+                            </tbody>
+                        </table>
+                        <h4>Problem</h4><p t-field="doc.problem"/>
+                        <h4>Work Done</h4><p t-field="doc.work_done"/>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Engineer</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Customer</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

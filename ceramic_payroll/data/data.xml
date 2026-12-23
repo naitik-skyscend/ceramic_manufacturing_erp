@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_payslip" model="mail.template">
+        <field name="name">Ceramic: Payslip</field>
+        <field name="model_id" ref="model_ceramic_payslip"/>
+        <field name="subject">Payslip {{ object.date_from.strftime('%B %Y') }}</field>
+        <field name="email_to">{{ object.employee_id.work_email }}</field>
+        <field name="body_html" type="html"><p>Dear <t t-out="object.employee_id.name"/>,</p><p>Your payslip for <t t-out="object.date_from.strftime('%B %Y')"/> is attached. Please contact HR if anything looks wrong.</p></field>
+        <field name="report_template_ids" eval="[(4, ref('action_report_payslip'))]"/>
+    </record>
+</odoo>

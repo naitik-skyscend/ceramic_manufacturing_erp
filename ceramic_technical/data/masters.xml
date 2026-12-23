@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="stage_powder" model="ceramic.stage">
+        <field name="name">Powder Preparation</field>
+        <field name="segment">technical</field>
+        <field name="sequence">10</field>
+        <field name="waste_type">unfired</field>
+    </record>
+    <record id="stage_shape" model="ceramic.stage">
+        <field name="name">Shaping</field>
+        <field name="segment">technical</field>
+        <field name="sequence">20</field>
+        <field name="waste_type">unfired</field>
+    </record>
+    <record id="stage_shape_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_shape"/>
+        <field name="name">Pressure</field>
+        <field name="unit">MPa</field>
+        <field name="minimum">120</field>
+        <field name="maximum">200</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="stage_sinter" model="ceramic.stage">
+        <field name="after_first_piece" eval="True"/>
+        <field name="name">Binder Removal and Sintering</field>
+        <field name="segment">technical</field>
+        <field name="sequence">30</field>
+        <field name="waste_type">fired</field>
+    </record>
+    <record id="stage_grind" model="ceramic.stage">
+        <field name="after_first_piece" eval="True"/>
+        <field name="name">Grinding and Lapping</field>
+        <field name="segment">technical</field>
+        <field name="sequence">40</field>
+        <field name="waste_type">fired</field>
+    </record>
+    <record id="stage_coat" model="ceramic.stage">
+        <field name="after_first_piece" eval="True"/>
+        <field name="name">Metal Coating and Joining</field>
+        <field name="segment">technical</field>
+        <field name="sequence">50</field>
+        <field name="waste_type">fired</field>
+    </record>
+    <record id="defect_technical_0" model="ceramic.defect">
+        <field name="name">Internal Crack</field>
+        <field name="segment">technical</field>
+        <field name="stage_id" ref="stage_sinter"/>
+        <field name="likely_cause">Fast binder removal</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_technical_1" model="ceramic.defect">
+        <field name="name">Out of Size</field>
+        <field name="segment">technical</field>
+        <field name="stage_id" ref="stage_grind"/>
+        <field name="likely_cause">Wrong shrinkage or grinding</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_technical_2" model="ceramic.defect">
+        <field name="name">Low Density</field>
+        <field name="segment">technical</field>
+        <field name="stage_id" ref="stage_sinter"/>
+        <field name="likely_cause">Low temperature or short hold</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_technical_3" model="ceramic.defect">
+        <field name="name">Edge Chip</field>
+        <field name="segment">technical</field>
+        <field name="stage_id" ref="stage_grind"/>
+        <field name="likely_cause">Handling</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="plan_final_tech" model="ceramic.quality.plan">
+        <field name="name">Technical Ceramics Certificate</field>
+        <field name="segment">technical</field>
+        <field name="stage">final</field>
+        <field name="standard">Customer drawing</field>
+        <field name="frequency">Every batch</field>
+    </record>
+    <record id="plan_final_tech_0" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_tech"/>
+        <field name="name">Density</field>
+        <field name="unit">g/cm³</field>
+        <field name="kind">measure</field>
+        <field name="minimum">3.85</field>
+        <field name="maximum">0</field>
+        <field name="method">Archimedes</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="plan_final_tech_1" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_tech"/>
+        <field name="name">Hardness</field>
+        <field name="unit">HV10</field>
+        <field name="kind">measure</field>
+        <field name="minimum">1500</field>
+        <field name="maximum">0</field>
+        <field name="method">Vickers</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="plan_final_tech_2" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_tech"/>
+        <field name="name">Bending Strength</field>
+        <field name="unit">MPa</field>
+        <field name="kind">measure</field>
+        <field name="minimum">300</field>
+        <field name="maximum">0</field>
+        <field name="method">3-point bending</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="plan_final_tech_3" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_tech"/>
+        <field name="name">Dielectric Strength</field>
+        <field name="unit">kV/mm</field>
+        <field name="kind">measure</field>
+        <field name="minimum">15</field>
+        <field name="maximum">0</field>
+        <field name="method">IEC 60243</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="plan_final_tech_4" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_tech"/>
+        <field name="name">Surface Roughness</field>
+        <field name="unit">µm Ra</field>
+        <field name="kind">measure</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0.8</field>
+        <field name="method">Profile meter</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="plan_final_tech_5" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_tech"/>
+        <field name="name">Critical Sizes</field>
+        <field name="unit"></field>
+        <field name="kind">check</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0</field>
+        <field name="method">Measuring machine</field>
+        <field name="sequence">5</field>
+    </record>
+</odoo>

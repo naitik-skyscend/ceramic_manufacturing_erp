@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+access_ceramic_drying_row_op,Drying Rows op,ceramic.drying.row,ceramic_base.group_operator,cru,
+access_ceramic_drying_row_pr,Drying Rows pr,ceramic.drying.row,ceramic_base.group_production_manager,crud,
+access_ceramic_drying_row_qu,Drying Rows qu,ceramic.drying.row,ceramic_base.group_quality_user,r,
+access_ceramic_drying_row_ow,Drying Rows ow,ceramic.drying.row,ceramic_base.group_owner,r,
+access_ceramic_drying_row_ad,Drying Rows ad,ceramic.drying.row,ceramic_base.group_admin,crud,
+rule_ceramic_drying_row_company,Drying Rows: company,ceramic.drying.row,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_chamber_cycle_op,Kiln Chambers op,ceramic.chamber.cycle,ceramic_base.group_operator,cru,
+access_ceramic_chamber_cycle_pr,Kiln Chambers pr,ceramic.chamber.cycle,ceramic_base.group_production_manager,crud,
+access_ceramic_chamber_cycle_qu,Kiln Chambers qu,ceramic.chamber.cycle,ceramic_base.group_quality_user,r,
+access_ceramic_chamber_cycle_ow,Kiln Chambers ow,ceramic.chamber.cycle,ceramic_base.group_owner,r,
+access_ceramic_chamber_cycle_ad,Kiln Chambers ad,ceramic.chamber.cycle,ceramic_base.group_admin,crud,
+rule_ceramic_chamber_cycle_company,Kiln Chambers: company,ceramic.chamber.cycle,,crud,"[('company_id', 'in', company_ids + [False])]"

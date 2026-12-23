@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="lot_form_raw" model="ir.ui.view">
+        <field name="name">stock.lot.lot_form_raw</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="ceramic_base.lot_form_ceramic"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='ceramic']" position="after">
+                <group name="analysis" string="Chemical Analysis" invisible="ceramic_segment != 'raw'">
+                    <group>
+                        <field name="raw_sio2"/>
+                        <field name="raw_al2o3"/>
+                        <field name="raw_fe2o3"/>
+                    </group>
+                    <group>
+                        <field name="raw_loi"/>
+                        <field name="raw_whiteness"/>
+                        <field name="raw_mine_id"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

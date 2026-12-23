@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ceramic_machine_order_list" model="ir.ui.view">
+        <field name="name">ceramic.machine.order.list</field>
+        <field name="model">ceramic.machine.order</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="serial_no"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount" sum="Total"/>
+                <field name="dispatch_date"/>
+                <field name="warranty_end"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_machine_order_form" model="ir.ui.view">
+        <field name="name">ceramic.machine.order.form</field>
+        <field name="model">ceramic.machine.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" string="Start Project" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_trial" string="Ready for Factory Trial" type="object" class="btn-primary" invisible="state != 'build'"/>
+                    <button name="action_dispatch" string="Dispatch" type="object" class="btn-primary" invisible="state != 'trial'"/>
+                    <button name="action_trial_failed" string="Trial Failed" type="object" invisible="state != 'trial'"/>
+                    <button name="action_install" string="Installed" type="object" class="btn-primary" invisible="state != 'dispatched'"/>
+                    <button name="action_accept" string="Customer Accepted" type="object" class="btn-primary" invisible="state != 'installed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,build,trial,dispatched,installed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="order_id" readonly="state != 'draft'"/>
+                        <field name="partner_id" readonly="state != 'draft'"/>
+                        <field name="product_id" readonly="state != 'draft'"/>
+                        <field name="serial_no" readonly="state != 'draft'"/>
+                        <field name="currency_id" invisible="1" readonly="state != 'draft'"/>
+                        <field name="amount" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="project_id" readonly="state != 'draft'"/>
+                        <field name="dispatch_date" readonly="state == 'done'"/>
+                        <field name="install_date" readonly="state == 'done'"/>
+                        <field name="warranty_start" readonly="state == 'done'"/>
+                        <field name="warranty_end" readonly="state != 'draft'"/>
+                        <field name="under_warranty" readonly="state != 'draft'"/>
+                        <field name="share_total" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Payment Stages" name="milestone_ids">
+                            <field name="milestone_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="stage"/>
+                                    <field name="percent" sum="Total"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="invoice_id"/>
+                                    <field name="is_paid"/>
+                                </list>
+                                <form>
+                                <group>
+                                <group>
+                                <field name="name"/>
+                                <field name="stage"/>
+                                <field name="percent"/>
+                                </group>
+                                <group>
+                                <field name="amount"/>
+                                <field name="invoice_id"/>
+                                <field name="is_paid"/>
+                                </group>
+                                </group>
+                                <button name="action_invoice" type="object" string="Create Invoice" class="btn-primary" invisible="invoice_id"/>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Factory Trial" name="trial">
+                            <group>
+                              <group>
+                        <field name="trial_date" readonly="state == 'done'"/>
+                        <field name="trial_passed" readonly="state == 'done'"/>
+                              </group>
+                              <group>
+                              </group>
+                            </group>
+                            <separator string="Result"/>
+                            <field name="trial_result" nolabel="1"/>
+                        </page>
+                        <page string="Installation" name="install">
+                            <group>
+                              <group>
+                        <field name="signed_by" readonly="state == 'done'"/>
+                              </group>
+                              <group>
+                              </group>
+                            </group>
+                            <separator string="Installation Report"/>
+                            <field name="install_report" nolabel="1"/>
+                            <separator string="Customer Trial Result"/>
+                            <field name="site_trial_result" nolabel="1"/>
+                        </page>
+                        <page string="Service Visits" name="visit_ids">
+                            <field name="visit_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="kind"/>
+                                    <field name="engineer_id"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_machine_order_search" model="ir.ui.view">
+        <field name="name">ceramic.machine.order.search</field>
+        <field name="model">ceramic.machine.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="serial_no"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <group>
+                    <filter name="group_state" string="Stage" context="{'group_by': 'state'}"/>
+                    <filter name="group_partner_id" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_product_id" string="Machine" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ceramic_machine_order_kanban" model="ir.ui.view">
+        <field name="name">ceramic.machine.order.kanban</field>
+        <field name="model">ceramic.machine.order</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" sample="1">
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <field name="partner_id"/>
+                        <field name="product_id"/>
+                        <field name="serial_no"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_ceramic_machine_order" model="ir.actions.act_window">
+        <field name="name">Machine Orders</field>
+        <field name="res_model">ceramic.machine.order</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_service_contract_list" model="ir.ui.view">
+        <field name="name">ceramic.service.contract.list</field>
+        <field name="model">ceramic.service.contract</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="machine_id"/>
+                <field name="partner_id"/>
+                <field name="kind"/>
+                <field name="date_start"/>
+                <field name="date_end" widget="remaining_days"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount" sum="Total"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_service_contract_form" model="ir.ui.view">
+        <field name="name">ceramic.service.contract.form</field>
+        <field name="model">ceramic.service.contract</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" string="Start and Plan Visits" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_end" string="End" type="object" invisible="state != 'running'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,running,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="machine_id" readonly="state != 'draft'"/>
+                        <field name="partner_id" readonly="state != 'draft'"/>
+                        <field name="kind" readonly="state != 'draft'"/>
+                        <field name="visits" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="date_start" readonly="state != 'draft'"/>
+                        <field name="date_end" readonly="state != 'draft'"/>
+                        <field name="currency_id" invisible="1" readonly="state != 'draft'"/>
+                        <field name="amount" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Visits" name="visit_ids">
+                            <field name="visit_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="engineer_id"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_service_contract_search" model="ir.ui.view">
+        <field name="name">ceramic.service.contract.search</field>
+        <field name="model">ceramic.service.contract</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="machine_id"/>
+                <field name="partner_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_service_contract" model="ir.actions.act_window">
+        <field name="name">Service Contracts</field>
+        <field name="res_model">ceramic.service.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_service_visit_list" model="ir.ui.view">
+        <field name="name">ceramic.service.visit.list</field>
+        <field name="model">ceramic.service.visit</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="machine_id"/>
+                <field name="partner_id"/>
+                <field name="kind"/>
+                <field name="engineer_id"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="total" sum="Total"/>
+                <field name="invoice_id"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_service_visit_form" model="ir.ui.view">
+        <field name="name">ceramic.service.visit.form</field>
+        <field name="model">ceramic.service.visit</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_done" string="Complete" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="machine_id" readonly="state != 'draft'"/>
+                        <field name="partner_id" readonly="state != 'draft'"/>
+                        <field name="kind" readonly="state != 'draft'"/>
+                        <field name="contract_id" readonly="state != 'draft'"/>
+                        <field name="date" readonly="state != 'draft'"/>
+                        <field name="engineer_id" readonly="state != 'draft'"/>
+                        <field name="signed_by" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="hours" readonly="state != 'draft'"/>
+                        <field name="currency_id" invisible="1" readonly="state != 'draft'"/>
+                        <field name="labour_charge" readonly="state != 'draft'"/>
+                        <field name="travel_charge" readonly="state != 'draft'"/>
+                        <field name="parts_amount" readonly="state != 'draft'"/>
+                        <field name="total" readonly="state != 'draft'"/>
+                        <field name="invoice_id" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Parts Used" name="line_ids">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="price"/>
+                                    <field name="amount" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Work" name="work">
+                            <separator string="Problem"/>
+                            <field name="problem" nolabel="1"/>
+                            <separator string="Work Done"/>
+                            <field name="work_done" nolabel="1"/>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_service_visit_search" model="ir.ui.view">
+        <field name="name">ceramic.service.visit.search</field>
+        <field name="model">ceramic.service.visit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="machine_id"/>
+                <field name="partner_id"/>
+                <filter name="open" string="Planned" domain="[('state', '=', 'draft')]"/>
+                <group>
+                    <filter name="group_engineer_id" string="Engineer" context="{'group_by': 'engineer_id'}"/>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'kind'}"/>
+                    <filter name="group_date_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ceramic_service_visit_calendar" model="ir.ui.view">
+        <field name="name">ceramic.service.visit.calendar</field>
+        <field name="model">ceramic.service.visit</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date" color="engineer_id">
+                <field name="machine_id"/>
+                <field name="kind"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_ceramic_service_visit" model="ir.actions.act_window">
+        <field name="name">Service Visits</field>
+        <field name="res_model">ceramic.service.visit</field>
+        <field name="view_mode">list,form,calendar</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+</odoo>

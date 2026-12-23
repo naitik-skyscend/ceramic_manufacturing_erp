@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_sale_offer" model="ir.actions.report">
+        <field name="name">Ceramic Quotation</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_sale_offer</field>
+        <field name="print_report_name">'Ceramic Quotation - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_sale_offer">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Ceramic Quotation <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Customer</td><td><strong><span t-field="doc.partner_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Date</td><td><strong><span t-field="doc.date_order"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Valid Until</td><td><strong><span t-field="doc.validity_date"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Payment Terms</td><td><strong><span t-field="doc.payment_term_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Freight</td><td><strong><span t-field="doc.ceramic_freight_type"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Salesperson</td><td><strong><span t-field="doc.user_id"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Photo</th><th class="">Product</th><th class="">Size</th><th class="">Shade</th><th class="text-end">Quantity</th><th class="ps-3">Unit</th><th class="text-end">m²</th><th class="text-end">Rate</th><th class="text-end">Disc. %</th><th class="text-end">Amount</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.order_line.filtered(lambda x: x.product_id)" t-as="l"><td class=""><img t-if="l.product_id.image_256" t-att-src="image_data_uri(l.product_id.image_256)" style="height:52px"/></td><td class=""><span t-field="l.product_id"/></td><td class=""><span t-field="l.product_id.ceramic_size_id"/></td><td class=""><span t-field="l.ceramic_shade_id"/></td><td class="text-end"><span t-field="l.product_uom_qty"/></td><td class="ps-3"><span t-field="l.product_uom_id"/></td><td class="text-end"><span t-field="l.ceramic_area" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.price_unit"/></td><td class="text-end"><span t-field="l.discount"/></td><td class="text-end"><span t-field="l.price_subtotal"/></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="row"><div class="col-6"><p>Total area: <span t-field="doc.ceramic_area"/> m²<br/>Total boxes: <span t-field="doc.ceramic_boxes"/><br/>Total weight: <span t-field="doc.ceramic_weight"/> kg</p></div>
+                        <div class="col-6"><table class="table table-sm"><tr><td>Untaxed</td><td class="text-end"><span t-field="doc.amount_untaxed"/></td></tr><tr><td>Tax</td><td class="text-end"><span t-field="doc.amount_tax"/></td></tr><tr><td><strong>Total</strong></td><td class="text-end"><strong><span t-field="doc.amount_total"/></strong></td></tr></table></div></div>
+                        <div t-if="doc.note" t-field="doc.note"/>
+                        <p class="text-muted small">Slight colour variation between production lots is natural in ceramic products. Please check shade and caliber before laying.</p>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Prepared By</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Accepted By Customer</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_sample" model="ir.actions.report">
+        <field name="name">Sample Note</field>
+        <field name="model">ceramic.sample.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_sample</field>
+        <field name="print_report_name">'Sample Note - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_sample_request"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_sample">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Sample Note <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Customer</td><td><strong><span t-field="doc.partner_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Date</td><td><strong><span t-field="doc.date"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Type</td><td><strong><span t-field="doc.kind"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Courier</td><td><strong><span t-field="doc.courier"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Item</th><th class="text-end">Quantity</th><th class="ps-3">Remark</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids" t-as="l"><td class=""><span t-field="l.product_id"/></td><td class="text-end"><span t-field="l.quantity"/></td><td class="ps-3"><span t-field="l.remark"/></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Sent By</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Received By</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_proforma" model="ir.actions.report">
+        <field name="name">Proforma Invoice</field>
+        <field name="model">ceramic.export.shipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_proforma</field>
+        <field name="print_report_name">'Proforma Invoice - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_export_shipment"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_proforma">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Proforma Invoice <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Buyer</td><td><strong><span t-field="doc.partner_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Notify Party</td><td><strong><span t-field="doc.notify_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Delivery Term</td><td><strong><span t-field="doc.incoterm_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Country of Origin</td><td><strong><span t-field="doc.origin_country_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Port of Loading</td><td><strong><span t-field="doc.port_loading"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Port of Discharge</td><td><strong><span t-field="doc.port_discharge"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Vessel</td><td><strong><span t-field="doc.vessel"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Final Destination</td><td><strong><span t-field="doc.final_destination"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Letter of Credit</td><td><strong><span t-field="doc.lc_no"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Product</th><th class="">HSN</th><th class="text-end">Boxes</th><th class="text-end">m²</th><th class="text-end">Rate</th><th class="text-end">Amount</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.order_ids.order_line.filtered(lambda x: x.product_id)" t-as="l"><td class=""><span t-field="l.product_id"/></td><td class=""><span t-field="l.product_id.l10n_in_hsn_code"/></td><td class="text-end"><span t-field="l.product_uom_qty"/></td><td class="text-end"><span t-field="l.ceramic_area" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.price_unit"/></td><td class="text-end"><span t-field="l.price_subtotal"/></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="text-end"><strong>Total: <span t-out="sum(doc.sudo().order_ids.mapped('amount_untaxed'))" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></strong></p>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">For Exporter</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Accepted By Buyer</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_commercial" model="ir.actions.report">
+        <field name="name">Commercial Invoice</field>
+        <field name="model">ceramic.export.shipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_commercial</field>
+        <field name="print_report_name">'Commercial Invoice - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_export_shipment"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_commercial">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Commercial Invoice <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Buyer</td><td><strong><span t-field="doc.partner_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Notify Party</td><td><strong><span t-field="doc.notify_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Delivery Term</td><td><strong><span t-field="doc.incoterm_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Country of Origin</td><td><strong><span t-field="doc.origin_country_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Port of Loading</td><td><strong><span t-field="doc.port_loading"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Port of Discharge</td><td><strong><span t-field="doc.port_discharge"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Vessel</td><td><strong><span t-field="doc.vessel"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Final Destination</td><td><strong><span t-field="doc.final_destination"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Shipping Bill</td><td><strong><span t-field="doc.shipping_bill_no"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Bill of Lading</td><td><strong><span t-field="doc.bl_no"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">LUT Number</td><td><strong><span t-field="doc.lut_no"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Marks</td><td><strong><span t-field="doc.marks"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Product</th><th class="">HSN</th><th class="text-end">Boxes</th><th class="text-end">m²</th><th class="text-end">Rate</th><th class="text-end">Amount</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.order_ids.order_line.filtered(lambda x: x.product_id)" t-as="l"><td class=""><span t-field="l.product_id"/></td><td class=""><span t-field="l.product_id.l10n_in_hsn_code"/></td><td class="text-end"><span t-field="l.product_uom_qty"/></td><td class="text-end"><span t-field="l.ceramic_area" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.price_unit"/></td><td class="text-end"><span t-field="l.price_subtotal"/></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="text-end"><strong>Total: <span t-out="sum(doc.sudo().order_ids.mapped('amount_untaxed'))" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></strong></p>
+                        <p t-if="doc.tax_route == 'lut'">Supply meant for export under bond or letter of undertaking without payment of integrated tax.</p>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">For Exporter</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_packing" model="ir.actions.report">
+        <field name="name">Packing List</field>
+        <field name="model">ceramic.export.shipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_packing</field>
+        <field name="print_report_name">'Packing List - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_export_shipment"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_packing">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Packing List <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Buyer</td><td><strong><span t-field="doc.partner_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Notify Party</td><td><strong><span t-field="doc.notify_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Delivery Term</td><td><strong><span t-field="doc.incoterm_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Country of Origin</td><td><strong><span t-field="doc.origin_country_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Port of Loading</td><td><strong><span t-field="doc.port_loading"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Port of Discharge</td><td><strong><span t-field="doc.port_discharge"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Vessel</td><td><strong><span t-field="doc.vessel"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Final Destination</td><td><strong><span t-field="doc.final_destination"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Bill of Lading</td><td><strong><span t-field="doc.bl_no"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Marks</td><td><strong><span t-field="doc.marks"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Container</th><th class="">Seal</th><th class="">Product</th><th class="">Lot</th><th class="text-end">Boxes</th><th class="text-end">Pallets</th><th class="text-end">m²</th><th class="text-end">Net kg</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.container_ids.line_ids" t-as="l"><td class=""><span t-field="l.container_id.container_no"/></td><td class=""><span t-field="l.container_id.seal_no"/></td><td class=""><span t-field="l.product_id"/></td><td class=""><span t-field="l.lot_id"/></td><td class="text-end"><span t-field="l.boxes" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.pallets"/></td><td class="text-end"><span t-field="l.area"/></td><td class="text-end"><span t-field="l.weight"/></td></tr>
+                            </tbody>
+                            <tfoot><tr><td class=""><strong></strong></td><td class=""><strong></strong></td><td class=""><strong></strong></td><td class=""><strong><span t-out="'Total'"/></strong></td><td class="text-end"><strong><span t-out="doc.total_boxes"/></strong></td><td class="text-end"><strong><span t-out="sum(doc.container_ids.mapped('pallets'))"/></strong></td><td class="text-end"><strong><span t-out="round(sum(doc.container_ids.mapped('area')), 2)"/></strong></td><td class="text-end"><strong><span t-out="round(doc.net_weight, 2)"/></strong></td></tr></tfoot>
+                        </table>
+                        <p class="text-end">Gross weight: <strong><span t-field="doc.gross_weight"/> kg</strong></p>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">For Exporter</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_container_plan" model="ir.actions.report">
+        <field name="name">Container Plan</field>
+        <field name="model">ceramic.export.shipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_container_plan</field>
+        <field name="print_report_name">'Container Plan - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_export_shipment"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_container_plan">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Container Plan <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Buyer</td><td><strong><span t-field="doc.partner_id"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Sailing Date</td><td><strong><span t-field="doc.date_sail"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Container</th><th class="">Type</th><th class="text-end">Boxes</th><th class="text-end">Pallets</th><th class="text-end">Net kg</th><th class="text-end">Gross kg</th><th class="text-end">Limit kg</th><th class="ps-3">Over Limit</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.container_ids" t-as="l"><td class=""><span t-field="l.container_no"/></td><td class=""><span t-field="l.kind"/></td><td class="text-end"><span t-field="l.boxes" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.pallets"/></td><td class="text-end"><span t-field="l.net_weight"/></td><td class="text-end"><span t-field="l.gross_weight"/></td><td class="text-end"><span t-field="l.max_weight" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="ps-3"><span t-field="l.is_heavy"/></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Planned By</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Loading Supervisor</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_certificate_request" model="ir.actions.report">
+        <field name="name">Certificate Request Letter</field>
+        <field name="model">ceramic.export.shipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_certificate_request</field>
+        <field name="print_report_name">'Certificate Request Letter - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_export_shipment"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_certificate_request">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Certificate Request Letter <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Date</td><td><strong><span t-out="time.strftime('%d-%m-%Y')"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Shipment</td><td><strong><span t-field="doc.name"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <p>To: The Issuing Authority</p>
+                        <p>Please issue the certificate of origin and related export certificates for the goods below.</p>
+                        <table class="table table-sm"><tr><td>Exporter</td><td><span t-field="doc.company_id"/></td></tr><tr><td>Buyer</td><td><span t-field="doc.partner_id"/></td></tr><tr><td>Port of loading</td><td><span t-field="doc.port_loading"/></td></tr><tr><td>Port of discharge</td><td><span t-field="doc.port_discharge"/></td></tr><tr><td>Vessel</td><td><span t-field="doc.vessel"/></td></tr><tr><td>Net weight</td><td><span t-field="doc.net_weight"/> kg</td></tr><tr><td>Gross weight</td><td><span t-field="doc.gross_weight"/> kg</td></tr></table>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">For Exporter</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_purchase_request" model="ir.actions.report">
+        <field name="name">Purchase Request</field>
+        <field name="model">ceramic.purchase.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_purchase_request</field>
+        <field name="print_report_name">'Purchase Request - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_purchase_request"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_purchase_request">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Purchase Request <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Department</td><td><strong><span t-field="doc.department"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Needed By</td><td><strong><span t-field="doc.date_needed"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Requested By</td><td><strong><span t-field="doc.user_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Reason</td><td><strong><span t-field="doc.reason"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Item</th><th class="text-end">Quantity</th><th class="ps-3">Unit</th><th class="">Remark</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids" t-as="l"><td class=""><span t-field="l.product_id"/></td><td class="text-end"><span t-field="l.quantity"/></td><td class="ps-3"><span t-field="l.uom_id"/></td><td class=""><span t-field="l.remark"/></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Requested By</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Approved By</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_weighbridge" model="ir.actions.report">
+        <field name="name">Weighment Slip</field>
+        <field name="model">ceramic.weighbridge</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_weighbridge</field>
+        <field name="print_report_name">'Weighment Slip - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_weighbridge"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_weighbridge">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Weighment Slip <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Vendor</td><td><strong><span t-field="doc.partner_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Material</td><td><strong><span t-field="doc.product_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Purchase Order</td><td><strong><span t-field="doc.purchase_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Vehicle</td><td><strong><span t-field="doc.vehicle_no"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Driver</td><td><strong><span t-field="doc.driver"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Challan</td><td><strong><span t-field="doc.challan_no"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Royalty Pass</td><td><strong><span t-field="doc.royalty_pass"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Arrived</td><td><strong><span t-field="doc.date_in"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm"><tr><td>Loaded weight (t)</td><td class="text-end"><span t-field="doc.gross_weight"/></td></tr><tr><td>Empty weight (t)</td><td class="text-end"><span t-field="doc.tare_weight"/></td></tr><tr><td><strong>Net weight (t)</strong></td><td class="text-end"><strong><span t-field="doc.net_weight"/></strong></td></tr>
+                        <tr><td>Agreed moisture (%)</td><td class="text-end"><span t-field="doc.agreed_moisture"/></td></tr><tr><td>Tested moisture (%)</td><td class="text-end"><span t-field="doc.tested_moisture"/></td></tr><tr><td>Quality deduction (%)</td><td class="text-end"><span t-field="doc.quality_deduction"/></td></tr><tr><td><strong>Payable weight (t)</strong></td><td class="text-end"><strong><span t-field="doc.payable_weight"/></strong></td></tr></table>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Weighbridge</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Laboratory</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Vendor or Driver</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_breakage" model="ir.actions.report">
+        <field name="name">Breakage Note</field>
+        <field name="model">ceramic.breakage</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_breakage</field>
+        <field name="print_report_name">'Breakage Note - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_breakage"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_breakage">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Breakage Note <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Date</td><td><strong><span t-field="doc.date"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Product</td><td><strong><span t-field="doc.product_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Lot</td><td><strong><span t-field="doc.lot_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Quantity</td><td><strong><span t-field="doc.quantity"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Place</td><td><strong><span t-field="doc.place"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Cause</td><td><strong><span t-field="doc.cause"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Responsible</td><td><strong><span t-field="doc.responsible_id"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Prepared By</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Checked By</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Authorised By</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_production_card" model="ir.actions.report">
+        <field name="name">Production Card</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_production_card</field>
+        <field name="print_report_name">'Production Card - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_production_card">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Production Card <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Product</td><td><strong><span t-field="doc.product_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Quantity</td><td><strong><span t-field="doc.product_qty"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Start</td><td><strong><span t-field="doc.date_start"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Recipe</td><td><strong><span t-field="doc.bom_id"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Shift</td><td><strong><span t-field="doc.ceramic_shift_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Design</td><td><strong><span t-field="doc.product_id.ceramic_design_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Print File</td><td><strong><span t-field="doc.product_id.ceramic_design_id.print_file"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Firing Temperature</td><td><strong><span t-field="doc.product_id.ceramic_firing_temp" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <h4 class="mt-3">Materials</h4>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Material</th><th class="text-end">Quantity</th><th class="ps-3">Unit</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.move_raw_ids if doc.env.user.has_group('mrp.group_mrp_manager') else doc.move_raw_ids.browse()" t-as="l"><td class=""><span t-field="l.product_id"/></td><td class="text-end"><span t-field="l.product_uom_qty"/></td><td class="ps-3"><span t-field="l.uom_id"/></td></tr>
+                            </tbody>
+                        </table>
+                        <h4 class="mt-3">Stages</h4>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Stage</th><th class="">Date</th><th class="text-end">Input</th><th class="text-end">Good</th><th class="text-end">Loss</th><th class="ps-3">Operator</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.ceramic_stage_ids.sorted(lambda s: s.stage_id.sequence)" t-as="l"><td class=""><span t-field="l.stage_id.name"/></td><td class=""><span t-field="l.date"/></td><td class="text-end"><span t-field="l.input_qty" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.good_qty" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.loss_qty" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="ps-3"><span t-field="l.operator"/></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Planner</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Supervisor</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_kiln" model="ir.actions.report">
+        <field name="name">Kiln Sheet</field>
+        <field name="model">ceramic.kiln.run</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_kiln</field>
+        <field name="print_report_name">'Kiln Sheet - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_kiln_run"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_kiln">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Kiln Sheet <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Kiln</td><td><strong><span t-field="doc.workcenter_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Started</td><td><strong><span t-field="doc.date_start"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Finished</td><td><strong><span t-field="doc.date_end"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Shift</td><td><strong><span t-field="doc.shift_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Cycle (min)</td><td><strong><span t-field="doc.cycle_minutes" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Peak Temperature</td><td><strong><span t-field="doc.peak_temp" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Fuel</td><td><strong><span t-field="doc.fuel_type"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Fuel Used</td><td><strong><span t-field="doc.fuel_used" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Fuel per m²</td><td><strong><span t-field="doc.fuel_per_area"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <h4 class="mt-3">Load</h4>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Order</th><th class="">Product</th><th class="">Position</th><th class="text-end">Loaded</th><th class="text-end">Good</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids" t-as="l"><td class=""><span t-field="l.production_id"/></td><td class=""><span t-field="l.product_id"/></td><td class=""><span t-field="l.position"/></td><td class="text-end"><span t-field="l.input_pieces" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.good_pieces" t-options="{'precision': 2, 'min_precision': 0}"/></td></tr>
+                            </tbody>
+                        </table>
+                        <h4 class="mt-3">Zone Readings</h4>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Reading</th><th class="">Unit</th><th class="text-end">Minimum</th><th class="text-end">Maximum</th><th class="text-end">Value</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.reading_ids" t-as="l"><td class=""><span t-field="l.name"/></td><td class=""><span t-field="l.unit"/></td><td class="text-end"><span t-field="l.minimum"/></td><td class="text-end"><span t-out="l.maximum or ''"/></td><td class="text-end"><span t-field="l.value"/></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Kiln Operator</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Supervisor</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_shift" model="ir.actions.report">
+        <field name="name">Shift Report</field>
+        <field name="model">ceramic.shift.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_shift</field>
+        <field name="print_report_name">'Shift Report - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_shift_report"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_shift">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Shift Report <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Date</td><td><strong><span t-field="doc.date"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Shift</td><td><strong><span t-field="doc.shift_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Machine</td><td><strong><span t-field="doc.workcenter_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Supervisor</td><td><strong><span t-field="doc.supervisor_id"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Output</td><td><strong><span t-field="doc.output_qty" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Good Output</td><td><strong><span t-field="doc.good_qty" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Stopped Minutes</td><td><strong><span t-field="doc.stop_minutes" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Efficiency (OEE %)</td><td><strong><span t-field="doc.oee" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <h4>Handover</h4><p t-field="doc.handover"/>
+                        <h4>Pending Work</h4><p t-field="doc.pending_work"/>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Outgoing Supervisor</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Incoming Supervisor</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_certificate" model="ir.actions.report">
+        <field name="name">Test Certificate</field>
+        <field name="model">ceramic.quality.test</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_certificate</field>
+        <field name="print_report_name">'Test Certificate - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_quality_test"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Test Certificate <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Product</td><td><strong><span t-field="doc.product_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Lot</td><td><strong><span t-field="doc.lot_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Shade</td><td><strong><span t-field="doc.lot_id.ceramic_shade_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Caliber</td><td><strong><span t-field="doc.lot_id.ceramic_caliber_id"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Test Date</td><td><strong><span t-field="doc.date"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Standard</td><td><strong><span t-field="doc.plan_id.standard" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Sample Size</td><td><strong><span t-field="doc.sample_size"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Result</td><td><strong><span t-field="doc.state"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Test</th><th class="">Method</th><th class="">Unit</th><th class="text-end">Minimum</th><th class="text-end">Maximum</th><th class="text-end">Result</th><th class="ps-3">Passed</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids" t-as="l"><td class=""><span t-field="l.name"/></td><td class=""><span t-field="l.method"/></td><td class=""><span t-field="l.unit"/></td><td class="text-end"><span t-field="l.minimum"/></td><td class="text-end"><span t-out="l.maximum or ''"/></td><td class="text-end"><span t-out="l.value if l.kind == 'measure' else ('OK' if l.ok else 'Not OK')"/></td><td class="ps-3"><span t-out="'Yes' if l.passed else 'No'"/></td></tr>
+                            </tbody>
+                        </table>
+                        <p t-if="doc.state == 'deviation'">Accepted with deviation: <span t-field="doc.deviation_reason"/> (limit: <span t-field="doc.deviation_limit"/>)</p>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Tested By</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Quality Manager</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_ncr" model="ir.actions.report">
+        <field name="name">Failure Report</field>
+        <field name="model">ceramic.nonconformity</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_ncr</field>
+        <field name="print_report_name">'Failure Report - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_nonconformity"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_ncr">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Failure Report <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Product</td><td><strong><span t-field="doc.product_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Lot</td><td><strong><span t-field="doc.lot_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Defect</td><td><strong><span t-field="doc.defect_id"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Decision</td><td><strong><span t-field="doc.decision"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Owner</td><td><strong><span t-field="doc.owner_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Due Date</td><td><strong><span t-field="doc.date_due"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <h4>Problem</h4><p t-field="doc.description"/>
+                        <h4>Root Cause</h4><p t-field="doc.root_cause"/>
+                        <h4>Corrective Action</h4><p t-field="doc.correction"/>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Action Owner</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Quality Manager</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_trace" model="ir.actions.report">
+        <field name="name">Lot Trace Report</field>
+        <field name="model">stock.lot</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_trace</field>
+        <field name="print_report_name">'Lot Trace Report - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="stock.model_stock_lot"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_trace">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Lot Trace Report <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Product</td><td><strong><span t-field="doc.product_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Shade</td><td><strong><span t-field="doc.ceramic_shade_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Caliber</td><td><strong><span t-field="doc.ceramic_caliber_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Quality</td><td><strong><span t-field="doc.ceramic_quality"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Produced On</td><td><strong><span t-field="doc.ceramic_production_date"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Shift</td><td><strong><span t-field="doc.ceramic_shift_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Production Order</td><td><strong><span t-field="doc.ceramic_production_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Kiln Run</td><td><strong><span t-field="doc.ceramic_kiln_run_id"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <h4 class="mt-3">Raw Materials Used</h4>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Material</th><th class="">Lot</th><th class="">Source</th><th class="text-end">Moisture %</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc._ceramic_trace()['raw']" t-as="l"><td class=""><span t-field="l.product_id"/></td><td class=""><span t-field="l.name"/></td><td class=""><span t-field="l.ceramic_source"/></td><td class="text-end"><span t-field="l.ceramic_moisture" t-options="{'precision': 2, 'min_precision': 0}"/></td></tr>
+                            </tbody>
+                        </table>
+                        <h4 class="mt-3">Quality Tests</h4>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Test</th><th class="">Date</th><th class="">Result</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.ceramic_test_ids" t-as="l"><td class=""><span t-field="l.name"/></td><td class=""><span t-field="l.date"/></td><td class=""><span t-field="l.state"/></td></tr>
+                            </tbody>
+                        </table>
+                        <h4 class="mt-3">Delivered To</h4>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Customer</th><th class="">Delivery</th><th class="">Date</th><th class="text-end">Quantity</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc._ceramic_trace()['deliveries']" t-as="l"><td class=""><span t-field="l.picking_id.partner_id"/></td><td class=""><span t-field="l.picking_id"/></td><td class=""><span t-field="l.date"/></td><td class="text-end"><span t-field="l.quantity"/></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_loading" model="ir.actions.report">
+        <field name="name">Loading Slip</field>
+        <field name="model">ceramic.gate.pass</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_loading</field>
+        <field name="print_report_name">'Loading Slip - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_gate_pass"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_loading">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Loading Slip <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Vehicle</td><td><strong><span t-field="doc.vehicle_no"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Driver</td><td><strong><span t-field="doc.driver"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Transporter</td><td><strong><span t-field="doc.transporter_id"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Loading Team</td><td><strong><span t-field="doc.loading_team_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Calculated Weight</td><td><strong><span t-field="doc.calculated_weight" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Boxes</td><td><strong><span t-field="doc.loaded_boxes" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Delivery</th><th class="">Product</th><th class="">Lot</th><th class="">Shade</th><th class="">Caliber</th><th class="">Location</th><th class="text-end">Quantity</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.sudo().picking_ids.move_ids.move_line_ids" t-as="l"><td class=""><span t-field="l.picking_id"/></td><td class=""><span t-field="l.product_id"/></td><td class=""><span t-field="l.lot_id"/></td><td class=""><span t-field="l.lot_id.ceramic_shade_id"/></td><td class=""><span t-field="l.lot_id.ceramic_caliber_id"/></td><td class=""><span t-field="l.location_id"/></td><td class="text-end"><span t-field="l.quantity"/></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Loader</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Dispatch</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Driver</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_gate" model="ir.actions.report">
+        <field name="name">Gate Pass</field>
+        <field name="model">ceramic.gate.pass</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_gate</field>
+        <field name="print_report_name">'Gate Pass - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_gate_pass"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_gate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Gate Pass <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Type</td><td><strong><span t-field="doc.kind"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Vehicle</td><td><strong><span t-field="doc.vehicle_no"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Driver or Visitor</td><td><strong><span t-field="doc.driver"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Transporter</td><td><strong><span t-field="doc.transporter_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Transport Receipt</td><td><strong><span t-field="doc.lr_no"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">E-way Bill</td><td><strong><span t-field="doc.eway_no"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Arrived</td><td><strong><span t-field="doc.date_in"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Left</td><td><strong><span t-field="doc.date_out"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Empty Weight</td><td><strong><span t-field="doc.empty_weight" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Loaded Weight</td><td><strong><span t-field="doc.loaded_weight" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <h4 class="mt-3">Deliveries</h4>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Delivery</th><th class="">Customer</th><th class="">Order</th><th class="text-end">Weight (kg)</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.sudo().picking_ids" t-as="l"><td class=""><span t-field="l.name"/></td><td class=""><span t-field="l.partner_id"/></td><td class=""><span t-field="l.origin"/></td><td class="text-end"><span t-field="l.ceramic_weight" t-options="{'precision': 2, 'min_precision': 0}"/></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Security</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Dispatch</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Driver</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_delivery_proof" model="ir.actions.report">
+        <field name="name">Delivery Proof</field>
+        <field name="model">ceramic.gate.pass</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_delivery_proof</field>
+        <field name="print_report_name">'Delivery Proof - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_gate_pass"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_delivery_proof">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Delivery Proof <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Vehicle</td><td><strong><span t-field="doc.vehicle_no"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Transporter</td><td><strong><span t-field="doc.transporter_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Boxes Sent</td><td><strong><span t-field="doc.loaded_boxes" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Received On</td><td><strong><span t-field="doc.received_on"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Received By</td><td><strong><span t-field="doc.received_by"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Short Boxes</td><td><strong><span t-field="doc.shortage_boxes" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Broken Boxes</td><td><strong><span t-field="doc.broken_boxes" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Driver</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Customer Signature and Stamp</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_complaint" model="ir.actions.report">
+        <field name="name">Complaint Report</field>
+        <field name="model">ceramic.complaint</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_complaint</field>
+        <field name="print_report_name">'Complaint Report - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_complaint"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_complaint">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Complaint Report <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Customer</td><td><strong><span t-field="doc.partner_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Date</td><td><strong><span t-field="doc.date"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Invoice</td><td><strong><span t-field="doc.invoice_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Lot</td><td><strong><span t-field="doc.lot_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Product</td><td><strong><span t-field="doc.product_id"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Quantity</td><td><strong><span t-field="doc.quantity"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Reason</td><td><strong><span t-field="doc.kind"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Already Laid</td><td><strong><span t-field="doc.already_laid"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Decision</td><td><strong><span t-field="doc.decision"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Amount</td><td><strong><span t-field="doc.amount"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <h4>Description</h4><p t-field="doc.description"/>
+                        <h4>Technical Opinion</h4><p t-field="doc.opinion"/>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Handled By</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Approved By</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Customer</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_cost_sheet" model="ir.actions.report">
+        <field name="name">Cost Sheet</field>
+        <field name="model">ceramic.cost.sheet</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_cost_sheet</field>
+        <field name="print_report_name">'Cost Sheet - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_cost_sheet"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_cost_sheet">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Cost Sheet <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Product</td><td><strong><span t-field="doc.product_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Order</td><td><strong><span t-field="doc.production_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Good Units</td><td><strong><span t-field="doc.good_qty" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Good Area (m²)</td><td><strong><span t-field="doc.good_area" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Standard Cost</td><td><strong><span t-field="doc.standard_total"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Actual Cost</td><td><strong><span t-field="doc.actual_total"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Cost per Unit</td><td><strong><span t-field="doc.cost_unit"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Cost per m²</td><td><strong><span t-field="doc.cost_area"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Selling Value</td><td><strong><span t-field="doc.sales_value" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Margin</td><td><strong><span t-field="doc.margin"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Type</th><th class="">Item</th><th class="text-end">Standard</th><th class="text-end">Actual</th><th class="text-end">Due to Price</th><th class="text-end">Due to Usage</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids" t-as="l"><td class=""><span t-field="l.cost_type"/></td><td class=""><span t-field="l.name"/></td><td class="text-end"><span t-field="l.standard" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.actual" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.price_difference" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.usage_difference" t-options="{'precision': 2, 'min_precision': 0}"/></td></tr>
+                            </tbody>
+                        </table>
+                        <h4 class="mt-3">Cost by Grade</h4>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Product</th><th class="text-end">Quantity</th><th class="text-end">Selling Value</th><th class="text-end">Share %</th><th class="text-end">Cost</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.grade_ids" t-as="l"><td class=""><span t-field="l.product_id"/></td><td class="text-end"><span t-field="l.quantity"/></td><td class="text-end"><span t-field="l.value"/></td><td class="text-end"><span t-field="l.share" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.cost" t-options="{'precision': 2, 'min_precision': 0}"/></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Costing</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Finance Manager</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_claim" model="ir.actions.report">
+        <field name="name">Transit Claim</field>
+        <field name="model">ceramic.transit.claim</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_claim</field>
+        <field name="print_report_name">'Transit Claim - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_base.model_ceramic_transit_claim"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_claim">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Transit Claim <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Claim From</td><td><strong><span t-field="doc.partner_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Gate Pass</td><td><strong><span t-field="doc.gate_pass_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Short Boxes</td><td><strong><span t-field="doc.shortage_boxes" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Broken Boxes</td><td><strong><span t-field="doc.broken_boxes" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Amount</td><td><strong><span t-field="doc.amount"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">For Company</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_box_label" model="ir.actions.report">
+        <field name="name">Box Label</field>
+        <field name="model">stock.lot</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_box_label</field>
+        <field name="paperformat_id" ref="ceramic_base.paperformat_label"/>
+        <field name="binding_model_id" ref="stock.model_stock_lot"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_box_label">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="article" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id"><div class="page" style="page-break-after: always">
+                    <div style="border:1px solid #000;padding:6px;font-size:13px">
+                    <div style="font-size:18px;font-weight:bold"><span t-field="doc.product_id.name"/></div>
+                    <div><span t-field="doc.product_id.ceramic_size_id"/> <span t-field="doc.ceramic_grade"/></div>
+                    <div style="font-size:16px"><strong>Shade <span t-field="doc.ceramic_shade_id"/> | Cal <span t-field="doc.ceramic_caliber_id"/></strong></div>
+                    <div>Lot <span t-field="doc.name"/> | <span t-field="doc.ceramic_production_date"/></div>
+                    <div><span t-field="doc.product_id.ceramic_pieces_per_box"/> pieces | <span t-field="doc.product_id.ceramic_area_per_box"/> m²</div>
+                    <div t-field="doc.name" t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 600, 'height': 100, 'img_style': 'width:100%;height:40px'}"/>
+                    <t t-set="bis" t-value="doc.env['ceramic.licence'].sudo().search([('kind', '=', 'bis'), ('print_mark', '=', True), ('segment', '=', doc.ceramic_segment)], limit=1)"/>
+                    <div t-if="bis"><span t-field="bis.standard"/> CM/L <span t-field="bis.name"/></div>
+                    </div>
+                </div></div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_pallet_label" model="ir.actions.report">
+        <field name="name">Pallet Label</field>
+        <field name="model">stock.lot</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_base.report_pallet_label</field>
+        <field name="paperformat_id" ref="ceramic_base.paperformat_label"/>
+        <field name="binding_model_id" ref="stock.model_stock_lot"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_pallet_label">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="article" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id"><div class="page" style="page-break-after: always">
+                    <div style="border:1px solid #000;padding:6px;font-size:13px">
+                    <div style="font-size:18px;font-weight:bold"><span t-field="doc.product_id.name"/></div>
+                    <div><span t-field="doc.product_id.ceramic_size_id"/> <span t-field="doc.ceramic_grade"/></div>
+                    <div style="font-size:16px"><strong>Shade <span t-field="doc.ceramic_shade_id"/> | Cal <span t-field="doc.ceramic_caliber_id"/></strong></div>
+                    <div>Lot <span t-field="doc.name"/> | <span t-field="doc.ceramic_production_date"/></div>
+                    <div><span t-field="doc.product_id.ceramic_boxes_per_pallet"/> boxes per pallet | <span t-out="round(doc.product_id.ceramic_boxes_per_pallet * doc.product_id.ceramic_area_per_box, 2)"/> m²</div>
+                    <div t-field="doc.name" t-options="{'widget': 'barcode', 'symbology': 'Code128', 'width': 600, 'height': 100, 'img_style': 'width:100%;height:40px'}"/>
+                    <t t-set="bis" t-value="doc.env['ceramic.licence'].sudo().search([('kind', '=', 'bis'), ('print_mark', '=', True), ('segment', '=', doc.ceramic_segment)], limit=1)"/>
+                    <div t-if="bis"><span t-field="bis.standard"/> CM/L <span t-field="bis.name"/></div>
+                    </div>
+                </div></div>
+            </t>
+        </t>
+    </template>
+</odoo>

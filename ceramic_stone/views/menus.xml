@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_stone" name="Stone" parent="ceramic_base.menu_production" sequence="8" groups="ceramic_base.group_operator,ceramic_base.group_store,ceramic_base.group_quality_user,ceramic_base.group_salesperson,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_stone_block" name="Blocks" parent="menu_stone" action="action_ceramic_stone_block" sequence="10" groups="ceramic_base.group_store,ceramic_base.group_purchase_user,ceramic_base.group_operator,ceramic_base.group_production_manager,ceramic_base.group_salesperson,ceramic_base.group_quality_user,ceramic_base.group_accounts"/>
+
+    <menuitem id="menu_ceramic_stone_cutting" name="Block Cutting" parent="menu_stone" action="action_ceramic_stone_cutting" sequence="20" groups="ceramic_base.group_operator,ceramic_base.group_production_manager,ceramic_base.group_quality_user,ceramic_base.group_store"/>
+
+    <menuitem id="menu_ceramic_stone_sizing" name="Cut to Size" parent="menu_stone" action="action_ceramic_stone_sizing" sequence="30" groups="ceramic_base.group_operator,ceramic_base.group_production_manager,ceramic_base.group_quality_user,ceramic_base.group_store"/>
+
+    <menuitem id="menu_slabs" name="Slab Gallery" parent="menu_stone" action="action_stone_slabs" sequence="5"/>
+</odoo>

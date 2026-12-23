@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="partner_form_contractor" model="ir.ui.view">
+        <field name="name">res.partner.partner_form_contractor</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="ceramic_base.partner_form_ceramic"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='ceramic']/group" position="inside">
+                <group string="Labour Contractor" invisible="ceramic_type != 'contractor'">
+                    <field name="contractor_licence"/>
+                    <field name="contractor_licence_expiry"/>
+                    <field name="contractor_workers"/>
+                    <field name="contractor_pf"/>
+                    <field name="contractor_esi"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

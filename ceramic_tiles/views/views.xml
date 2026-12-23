@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ceramic_mill_batch_list" model="ir.ui.view">
+        <field name="name">ceramic.mill.batch.list</field>
+        <field name="model">ceramic.mill.batch</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="workcenter_id"/>
+                <field name="dry_weight" sum="Total"/>
+                <field name="wet_weight" sum="Total"/>
+                <field name="density"/>
+                <field name="viscosity"/>
+                <field name="residue"/>
+                <field name="tank_id"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_mill_batch_form" model="ir.ui.view">
+        <field name="name">ceramic.mill.batch.form</field>
+        <field name="model">ceramic.mill.batch</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" string="Start Grinding" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_discharge" string="Discharge to Tank" type="object" class="btn-primary" invisible="state != 'grinding'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,grinding,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="workcenter_id" readonly="state != 'draft'"/>
+                        <field name="date" readonly="state != 'draft'"/>
+                        <field name="shift_id" readonly="state != 'draft'"/>
+                        <field name="operator" readonly="state != 'draft'"/>
+                        <field name="water_target" readonly="state != 'draft'"/>
+                        <field name="chemicals" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="dry_weight" readonly="state != 'draft'"/>
+                        <field name="wet_weight" readonly="state != 'draft'"/>
+                        <field name="water_in_material" readonly="state != 'draft'"/>
+                        <field name="water_to_add" readonly="state != 'draft'"/>
+                        <field name="hours" readonly="state == 'done'"/>
+                        <field name="density" readonly="state == 'done'"/>
+                        <field name="viscosity" readonly="state == 'done'"/>
+                        <field name="residue" readonly="state == 'done'"/>
+                        <field name="solid_density" readonly="state == 'done'"/>
+                        <field name="volume" readonly="state == 'done'"/>
+                        <field name="slurry_dry" readonly="state != 'draft'"/>
+                        <field name="tank_id" readonly="state == 'done'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Materials" name="line_ids">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="lot_id"/>
+                                    <field name="dry_qty" sum="Total"/>
+                                    <field name="moisture"/>
+                                    <field name="wet_qty" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_mill_batch_search" model="ir.ui.view">
+        <field name="name">ceramic.mill.batch.search</field>
+        <field name="model">ceramic.mill.batch</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="workcenter_id"/>
+                <group>
+                    <filter name="group_workcenter_id" string="Mill" context="{'group_by': 'workcenter_id'}"/>
+                    <filter name="group_date_week" string="Week" context="{'group_by': 'date:week'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ceramic_mill_batch_pivot" model="ir.ui.view">
+        <field name="name">ceramic.mill.batch.pivot</field>
+        <field name="model">ceramic.mill.batch</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="workcenter_id" type="row"/>
+                <field name="date" interval="week" type="col"/>
+                <field name="dry_weight" type="measure"/>
+                <field name="residue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ceramic_mill_batch_graph" model="ir.ui.view">
+        <field name="name">ceramic.mill.batch.graph</field>
+        <field name="model">ceramic.mill.batch</field>
+        <field name="arch" type="xml">
+            <graph sample="1">
+                <field name="workcenter_id"/>
+                <field name="dry_weight" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_ceramic_mill_batch" model="ir.actions.act_window">
+        <field name="name">Mill Batches</field>
+        <field name="res_model">ceramic.mill.batch</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_tank_list" model="ir.ui.view">
+        <field name="name">ceramic.tank.list</field>
+        <field name="model">ceramic.tank</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="capacity"/>
+                <field name="volume"/>
+                <field name="fill_pct" widget="progressbar"/>
+                <field name="dry_weight"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_tank_form" model="ir.ui.view">
+        <field name="name">ceramic.tank.form</field>
+        <field name="model">ceramic.tank</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                      <group name="left">
+                        <field name="name"/>
+                        <field name="capacity"/>
+                      </group>
+                      <group name="right">
+                        <field name="volume"/>
+                        <field name="dry_weight"/>
+                        <field name="fill_pct" widget="progressbar"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="History" name="move_ids">
+                            <field name="move_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="document"/>
+                                    <field name="volume"/>
+                                    <field name="dry_weight"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_tank_search" model="ir.ui.view">
+        <field name="name">ceramic.tank.search</field>
+        <field name="model">ceramic.tank</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_tank" model="ir.actions.act_window">
+        <field name="name">Slurry Tanks</field>
+        <field name="res_model">ceramic.tank</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_powder_batch_list" model="ir.ui.view">
+        <field name="name">ceramic.powder.batch.list</field>
+        <field name="model">ceramic.powder.batch</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="date_made"/>
+                <field name="tank_id"/>
+                <field name="powder_qty" sum="Total"/>
+                <field name="moisture"/>
+                <field name="silo_id"/>
+                <field name="date_ready"/>
+                <field name="loss_pct"/>
+                <field name="state" widget="badge" decoration-success="state == 'ready'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_powder_batch_form" model="ir.ui.view">
+        <field name="name">ceramic.powder.batch.form</field>
+        <field name="model">ceramic.powder.batch</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_store" string="Store in Silo" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_ready" string="Release to Press" type="object" class="btn-primary" invisible="state != 'resting'"/>
+                    <button name="action_used" string="Finished" type="object" invisible="state != 'ready'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,resting,ready,used"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="workcenter_id" readonly="state != 'draft'"/>
+                        <field name="shift_id" readonly="state != 'draft'"/>
+                        <field name="tank_id" readonly="state != 'draft'"/>
+                        <field name="slurry_used" readonly="state != 'draft'"/>
+                        <field name="dry_used" readonly="state != 'draft'"/>
+                        <field name="powder_qty" readonly="state != 'draft'"/>
+                        <field name="moisture" readonly="state != 'draft'"/>
+                        <field name="loss_pct" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="silo_id" readonly="state != 'draft'"/>
+                        <field name="date_made" readonly="state != 'draft'"/>
+                        <field name="rest_hours" readonly="state != 'draft'"/>
+                        <field name="date_ready" readonly="state != 'draft'"/>
+                        <field name="coarse" readonly="state != 'draft'"/>
+                        <field name="medium" readonly="state != 'draft'"/>
+                        <field name="fine" readonly="state != 'draft'"/>
+                        <field name="fuel_used" readonly="state != 'draft'"/>
+                        <field name="fuel_per_tonne" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_powder_batch_search" model="ir.ui.view">
+        <field name="name">ceramic.powder.batch.search</field>
+        <field name="model">ceramic.powder.batch</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="silo_id"/>
+                <filter name="ready" string="Ready to Press" domain="[('state', '=', 'ready')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_powder_batch" model="ir.actions.act_window">
+        <field name="name">Powder Batches</field>
+        <field name="res_model">ceramic.powder.batch</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+</odoo>

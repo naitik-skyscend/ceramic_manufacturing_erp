@@ -1,0 +1,18 @@
+id,name,model_id,group_id/id,operation,domain
+access_ceramic_casting_op,Casting Entries op,ceramic.casting,ceramic_base.group_operator,cru,
+access_ceramic_casting_pr,Casting Entries pr,ceramic.casting,ceramic_base.group_production_manager,crud,
+access_ceramic_casting_qu,Casting Entries qu,ceramic.casting,ceramic_base.group_quality_user,r,
+access_ceramic_casting_ow,Casting Entries ow,ceramic.casting,ceramic_base.group_owner,r,
+access_ceramic_casting_ad,Casting Entries ad,ceramic.casting,ceramic_base.group_admin,crud,
+rule_ceramic_casting_company,Casting Entries: company,ceramic.casting,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_casting_line_op,Casting Entries line op,ceramic.casting.line,ceramic_base.group_operator,cru,
+access_ceramic_casting_line_pr,Casting Entries line pr,ceramic.casting.line,ceramic_base.group_production_manager,crud,
+access_ceramic_casting_line_qu,Casting Entries line qu,ceramic.casting.line,ceramic_base.group_quality_user,r,
+access_ceramic_casting_line_ow,Casting Entries line ow,ceramic.casting.line,ceramic_base.group_owner,r,
+access_ceramic_casting_line_ad,Casting Entries line ad,ceramic.casting.line,ceramic_base.group_admin,crud,
+access_ceramic_kiln_car_op,Kiln Cars op,ceramic.kiln.car,ceramic_base.group_operator,cru,
+access_ceramic_kiln_car_pr,Kiln Cars pr,ceramic.kiln.car,ceramic_base.group_production_manager,crud,
+access_ceramic_kiln_car_qu,Kiln Cars qu,ceramic.kiln.car,ceramic_base.group_quality_user,r,
+access_ceramic_kiln_car_ow,Kiln Cars ow,ceramic.kiln.car,ceramic_base.group_owner,r,
+access_ceramic_kiln_car_ad,Kiln Cars ad,ceramic.kiln.car,ceramic_base.group_admin,crud,
+rule_ceramic_kiln_car_company,Kiln Cars: company,ceramic.kiln.car,,crud,"[('company_id', 'in', company_ids + [False])]"

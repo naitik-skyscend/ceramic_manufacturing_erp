@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_mill_card" model="ir.actions.report">
+        <field name="name">Mill Batch Card</field>
+        <field name="model">ceramic.mill.batch</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_tiles.report_mill_card</field>
+        <field name="print_report_name">'Mill Batch Card - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_tiles.model_ceramic_mill_batch"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_mill_card">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Mill Batch Card <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Mill</td><td><strong><span t-field="doc.workcenter_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Date</td><td><strong><span t-field="doc.date"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Operator</td><td><strong><span t-field="doc.operator"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Water to Add (kg)</td><td><strong><span t-field="doc.water_to_add" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Grinding Hours</td><td><strong><span t-field="doc.hours" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Density</td><td><strong><span t-field="doc.density"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Flow Time</td><td><strong><span t-field="doc.viscosity" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Residue %</td><td><strong><span t-field="doc.residue"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Material</th><th class="">Lot</th><th class="text-end">Dry kg</th><th class="text-end">Moisture %</th><th class="text-end">Load kg</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids" t-as="l"><td class=""><span t-field="l.product_id"/></td><td class=""><span t-field="l.lot_id"/></td><td class="text-end"><span t-field="l.dry_qty" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.moisture" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.wet_qty" t-options="{'precision': 2, 'min_precision': 0}"/></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Mill Operator</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Laboratory</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stage_log_form_tiles" model="ir.ui.view">
+        <field name="name">ceramic.stage.log.form.tiles</field>
+        <field name="model">ceramic.stage.log</field>
+        <field name="inherit_id" ref="ceramic_base.view_ceramic_stage_log_form"/>
+        <field name="arch" type="xml">
+            <field name="workcenter_id" position="after">
+                <field name="powder_batch_id" invisible="segment != 'tile'" readonly="state != 'draft'"/>
+            </field>
+        </field>
+    </record>
+</odoo>

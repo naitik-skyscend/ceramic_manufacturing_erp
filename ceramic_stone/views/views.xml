@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ceramic_stone_block_list" model="ir.ui.view">
+        <field name="name">ceramic.stone.block.list</field>
+        <field name="model">ceramic.stone.block</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="quarry"/>
+                <field name="colour"/>
+                <field name="date"/>
+                <field name="gross_volume"/>
+                <field name="weight" sum="Total"/>
+                <field name="slab_count"/>
+                <field name="slab_area"/>
+                <field name="yield_volume"/>
+                <field name="yield_tonne"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_stone_block_form" model="ir.ui.view">
+        <field name="name">ceramic.stone.block.form</field>
+        <field name="model">ceramic.stone.block</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_receive" string="Receive in Yard" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,stock,cutting,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="action_view_slabs" type="object" icon="layers"><field name="slab_count" widget="statinfo" string="Slabs"/></button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="product_id" readonly="state != 'draft'"/>
+                        <field name="partner_id" readonly="state != 'draft'"/>
+                        <field name="quarry" readonly="state != 'draft'"/>
+                        <field name="colour" readonly="state != 'draft'"/>
+                        <field name="date" readonly="state != 'draft'"/>
+                        <field name="location_id" readonly="state != 'draft'"/>
+                        <field name="price_tonne" readonly="state != 'draft'"/>
+                        <field name="cost" readonly="state != 'draft'"/>
+                        <field name="lot_id" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="length" readonly="state != 'draft'"/>
+                        <field name="width" readonly="state != 'draft'"/>
+                        <field name="height" readonly="state != 'draft'"/>
+                        <field name="allowance" readonly="state != 'draft'"/>
+                        <field name="gross_volume" readonly="state != 'draft'"/>
+                        <field name="net_volume" readonly="state != 'draft'"/>
+                        <field name="weight" readonly="state != 'draft'"/>
+                        <field name="photo" widget="image" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Result" name="result">
+                            <group>
+                              <group>
+                        <field name="slab_area" readonly="state != 'draft'"/>
+                        <field name="yield_volume" readonly="state != 'draft'"/>
+                        <field name="yield_tonne" readonly="state != 'draft'"/>
+                              </group>
+                              <group>
+                        <field name="sold_value" readonly="state != 'draft'"/>
+                        <field name="profit" readonly="state != 'draft'"/>
+                              </group>
+                            </group>
+                        </page>
+                        <page string="Cracks and Marks" name="crack_page">
+                            <separator string="Cracks and Marks"/>
+                            <field name="cracks" nolabel="1"/>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_stone_block_search" model="ir.ui.view">
+        <field name="name">ceramic.stone.block.search</field>
+        <field name="model">ceramic.stone.block</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="quarry"/>
+                <field name="colour"/>
+                <filter name="yard" string="In Yard" domain="[('state', '=', 'stock')]"/>
+                <group>
+                    <filter name="group_product_id" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_quarry" string="Quarry" context="{'group_by': 'quarry'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ceramic_stone_block_kanban" model="ir.ui.view">
+        <field name="name">ceramic.stone.block.kanban</field>
+        <field name="model">ceramic.stone.block</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <templates>
+                    <t t-name="card">
+                        <field name="photo" widget="image" class="w-100 mb-2" options="{'img_class': 'w-100 object-fit-cover', 'size': [0, 140]}"/>
+                        <field name="name" class="fw-bold"/>
+                        <field name="colour"/>
+                        <field name="quarry"/>
+                        <field name="weight"/>
+                        <field name="state" widget="badge"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_ceramic_stone_block" model="ir.actions.act_window">
+        <field name="name">Blocks</field>
+        <field name="res_model">ceramic.stone.block</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_stone_cutting_list" model="ir.ui.view">
+        <field name="name">ceramic.stone.cutting.list</field>
+        <field name="model">ceramic.stone.cutting</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="block_id"/>
+                <field name="slab_product_id"/>
+                <field name="workcenter_id"/>
+                <field name="hours"/>
+                <field name="total_area" sum="Total"/>
+                <field name="finish"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_stone_cutting_form" model="ir.ui.view">
+        <field name="name">ceramic.stone.cutting.form</field>
+        <field name="model">ceramic.stone.cutting</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" string="Start Cutting" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_fill" string="Create Slab Lines" type="object" class="btn-primary" invisible="state != 'cutting' or line_ids"/>
+                    <button name="action_done" string="Finish and Store Slabs" type="object" class="btn-primary" invisible="state != 'cutting' or not line_ids"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,cutting,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="block_id" readonly="state == 'done'"/>
+                        <field name="slab_product_id" readonly="state == 'done'"/>
+                        <field name="workcenter_id" readonly="state == 'done'"/>
+                        <field name="date" readonly="state == 'done'"/>
+                        <field name="hours" readonly="state == 'done'"/>
+                        <field name="tool_ids" widget="many2many_tags" readonly="state == 'done'"/>
+                        <field name="dest_id" readonly="state == 'done'"/>
+                        <field name="process_cost" readonly="state == 'done'"/>
+                      </group>
+                      <group name="right">
+                        <field name="thickness" readonly="state == 'done'"/>
+                        <field name="slab_qty" readonly="state == 'done'"/>
+                        <field name="length" readonly="state == 'done'"/>
+                        <field name="width" readonly="state == 'done'"/>
+                        <field name="finish" readonly="state == 'done'"/>
+                        <field name="resin" readonly="state == 'done'"/>
+                        <field name="netting" readonly="state == 'done'"/>
+                        <field name="bundle_size" readonly="state == 'done'"/>
+                        <field name="slurry_tonnes" readonly="state == 'done'"/>
+                        <field name="total_area" readonly="state == 'done'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Slabs" name="line_ids">
+                            <field name="line_ids" readonly="state == 'done'">
+                                <list editable="bottom">
+                                    <field name="sequence"/>
+                                    <field name="length"/>
+                                    <field name="width"/>
+                                    <field name="usable_pct"/>
+                                    <field name="gross_area" sum="Total"/>
+                                    <field name="net_area" sum="Total"/>
+                                    <field name="grade"/>
+                                    <field name="photo" widget="image" options='{"size": [40, 40]}'/>
+                                    <field name="lot_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_stone_cutting_search" model="ir.ui.view">
+        <field name="name">ceramic.stone.cutting.search</field>
+        <field name="model">ceramic.stone.cutting</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="block_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ceramic_stone_cutting_pivot" model="ir.ui.view">
+        <field name="name">ceramic.stone.cutting.pivot</field>
+        <field name="model">ceramic.stone.cutting</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="workcenter_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="total_area" type="measure"/>
+                <field name="hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ceramic_stone_cutting_graph" model="ir.ui.view">
+        <field name="name">ceramic.stone.cutting.graph</field>
+        <field name="model">ceramic.stone.cutting</field>
+        <field name="arch" type="xml">
+            <graph sample="1">
+                <field name="workcenter_id"/>
+                <field name="total_area" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_ceramic_stone_cutting" model="ir.actions.act_window">
+        <field name="name">Block Cutting</field>
+        <field name="res_model">ceramic.stone.cutting</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_stone_sizing_list" model="ir.ui.view">
+        <field name="name">ceramic.stone.sizing.list</field>
+        <field name="model">ceramic.stone.sizing</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="order_id"/>
+                <field name="slab_id"/>
+                <field name="product_id"/>
+                <field name="cut_area" sum="Total"/>
+                <field name="leftover_area"/>
+                <field name="waste_pct"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_stone_sizing_form" model="ir.ui.view">
+        <field name="name">ceramic.stone.sizing.form</field>
+        <field name="model">ceramic.stone.sizing</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_done" string="Finish" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="order_id" readonly="state != 'draft'"/>
+                        <field name="slab_id" readonly="state != 'draft'"/>
+                        <field name="slab_area" readonly="state != 'draft'"/>
+                        <field name="product_id" readonly="state != 'draft'"/>
+                        <field name="location_id" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="cut_area" readonly="state != 'draft'"/>
+                        <field name="leftover_length" readonly="state != 'draft'"/>
+                        <field name="leftover_width" readonly="state != 'draft'"/>
+                        <field name="leftover_area" readonly="state != 'draft'"/>
+                        <field name="waste_pct" readonly="state != 'draft'"/>
+                        <field name="cut_lot_id" readonly="state != 'draft'"/>
+                        <field name="leftover_id" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Size List" name="line_ids">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="length"/>
+                                    <field name="width"/>
+                                    <field name="quantity"/>
+                                    <field name="edge"/>
+                                    <field name="area" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_stone_sizing_search" model="ir.ui.view">
+        <field name="name">ceramic.stone.sizing.search</field>
+        <field name="model">ceramic.stone.sizing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="slab_id"/>
+                <field name="order_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_stone_sizing" model="ir.actions.act_window">
+        <field name="name">Cut to Size</field>
+        <field name="res_model">ceramic.stone.sizing</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_slab_kanban" model="ir.ui.view">
+        <field name="name">stock.lot.kanban.slab</field>
+        <field name="model">stock.lot</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <kanban create="0">
+                <field name="product_qty"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="stone_photo" widget="image" options="{'img_class': 'w-100 object-fit-cover', 'size': [0, 130]}"/>
+                        <div class="d-flex justify-content-between mt-2"><field name="name" class="fw-bold"/><field name="stone_finish"/></div>
+                        <span><field name="stone_length"/> x <field name="stone_width"/> mm</span>
+                        <span><field name="stone_net_area"/> m² usable</span>
+                        <field name="stone_bundle" class="text-muted"/>
+                        <span t-if="record.stone_hold_partner_id.raw_value" class="badge text-bg-warning">Held: <field name="stone_hold_partner_id"/></span>
+                        <span t-elif="record.product_qty.raw_value &lt;= 0" class="badge text-bg-secondary">Sold or used</span>
+                        <span t-else="" class="badge text-bg-success">Available</span>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_slab_list" model="ir.ui.view">
+        <field name="name">stock.lot.list.slab</field>
+        <field name="model">stock.lot</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="name"/><field name="product_id"/><field name="stone_block_id"/><field name="stone_bundle"/><field name="stone_length"/><field name="stone_width"/><field name="stone_thickness"/>
+                <field name="stone_net_area" sum="Total"/><field name="stone_finish"/><field name="product_qty"/><field name="stone_hold_partner_id"/><field name="stone_hold_until"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_stone_slabs" model="ir.actions.act_window">
+        <field name="name">Slabs</field>
+        <field name="res_model">stock.lot</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_slab_kanban')}), (0, 0, {'view_mode': 'list', 'view_id': ref('view_slab_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('stock.view_production_lot_form')})]"/>
+        <field name="domain">[('stone_block_id', '!=', False)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_first_piece" model="ir.actions.report">
+        <field name="name">First Piece Report</field>
+        <field name="model">ceramic.first.piece</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_technical.report_first_piece</field>
+        <field name="print_report_name">'First Piece Report - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_technical.model_ceramic_first_piece"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_first_piece">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>First Piece Report <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Order</td><td><strong><span t-field="doc.production_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Drawing</td><td><strong><span t-field="doc.drawing_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Density</td><td><strong><span t-field="doc.density"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Measured By</td><td><strong><span t-field="doc.inspector_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Approved By</td><td><strong><span t-field="doc.approved_by_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Status</td><td><strong><span t-field="doc.state"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Dimension</th><th class="text-end">Minimum</th><th class="text-end">Maximum</th><th class="text-end">Measured</th><th class="ps-3">Passed</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids" t-as="l"><td class=""><span t-field="l.name"/></td><td class="text-end"><span t-field="l.minimum"/></td><td class="text-end"><span t-field="l.maximum"/></td><td class="text-end"><span t-field="l.measured"/></td><td class="ps-3"><span t-out="'Yes' if l.passed else 'No'"/></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Inspector</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Quality Manager</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

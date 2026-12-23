@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_payslip" model="ir.actions.report">
+        <field name="name">Payslip</field>
+        <field name="model">ceramic.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_payroll.report_payslip</field>
+        <field name="print_report_name">'Payslip - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_payroll.model_ceramic_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_payslip">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Payslip <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Employee</td><td><strong><span t-field="doc.employee_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Department</td><td><strong><span t-field="doc.department_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Month</td><td><strong><span t-out='doc.date_from.strftime("%B %Y")'/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">PF Number</td><td><strong><span t-field="doc.salary_id.uan"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Month Days</td><td><strong><span t-field="doc.month_days"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Present</td><td><strong><span t-field="doc.present_days" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Paid Leave</td><td><strong><span t-field="doc.leave_days" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Weekly Offs</td><td><strong><span t-field="doc.off_days" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Unpaid Days</td><td><strong><span t-field="doc.absent_days" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Overtime Hours</td><td><strong><span t-field="doc.overtime_hours" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <h4 class="mt-3">Earnings</h4>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Item</th><th class="text-end">Amount</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids.filtered(lambda x: x.kind == 'earning')" t-as="l"><td class=""><span t-field="l.name"/></td><td class="text-end"><span t-field="l.amount"/></td></tr>
+                            </tbody>
+                            <tfoot><tr><td class=""><strong><span t-out="'Gross Pay'"/></strong></td><td class="text-end"><strong><span t-field="doc.gross"/></strong></td></tr></tfoot>
+                        </table>
+                        <h4 class="mt-3">Deductions</h4>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Item</th><th class="text-end">Amount</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids.filtered(lambda x: x.kind == 'deduction')" t-as="l"><td class=""><span t-field="l.name"/></td><td class="text-end"><span t-field="l.amount"/></td></tr>
+                            </tbody>
+                            <tfoot><tr><td class=""><strong><span t-out="'Total Deductions'"/></strong></td><td class="text-end"><strong><span t-field="doc.deductions"/></strong></td></tr></tfoot>
+                        </table>
+                        <h3 class="text-end">Net Pay: <span t-field="doc.net"/></h3>
+                        <p class="small text-muted">Statutory wage for PF: <span t-field="doc.statutory_wage"/></p>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Employee</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Authorised By</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_settlement" model="ir.actions.report">
+        <field name="name">Final Settlement</field>
+        <field name="model">ceramic.settlement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_payroll.report_settlement</field>
+        <field name="print_report_name">'Final Settlement - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_payroll.model_ceramic_settlement"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_settlement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Final Settlement <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Employee</td><td><strong><span t-field="doc.employee_id"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Reason</td><td><strong><span t-field="doc.reason"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Joined On</td><td><strong><span t-field="doc.joined_on"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Last Working Day</td><td><strong><span t-field="doc.last_day"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Payment Due By</td><td><strong><span t-field="doc.date_due"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Years of Service</td><td><strong><span t-field="doc.years" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm"><tr><td>Pending salary</td><td class="text-end"><span t-field="doc.pending_salary"/></td></tr><tr><td>Leave payment</td><td class="text-end"><span t-field="doc.leave_amount"/></td></tr><tr><td>Bonus</td><td class="text-end"><span t-field="doc.bonus_amount"/></td></tr><tr><td>Gratuity</td><td class="text-end"><span t-field="doc.gratuity"/></td></tr><tr><td>Less: loan balance</td><td class="text-end"><span t-field="doc.loan_balance"/></td></tr><tr><td>Less: items not returned</td><td class="text-end"><span t-field="doc.item_value"/></td></tr><tr><td>Less: other</td><td class="text-end"><span t-field="doc.other_deduction"/></td></tr><tr><td><strong>Net settlement</strong></td><td class="text-end"><span t-field="doc.total"/></td></tr></table>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Employee</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">HR</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Finance</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_appointment" model="ir.actions.report">
+        <field name="name">Appointment Letter</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_payroll.report_appointment</field>
+        <field name="print_report_name">'Appointment Letter - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_appointment">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Appointment Letter <span t-out="''"/></h2>
+                        <p>Date: <span t-out="time.strftime('%d-%m-%Y')"/></p>
+                        <p>Dear <strong t-field="doc.name"/>,</p>
+                        <t t-set="salary" t-value="doc.env['ceramic.salary'].search([('employee_id', '=', doc.id)], limit=1)"/>
+                        <p>We are pleased to appoint you as <strong t-field="doc.job_title"/> in our <span t-field="doc.department_id"/> department at <span t-field="doc.company_id"/>.</p>
+                        <p t-if="salary.pay_type == 'month'">Your total monthly pay is <strong t-field="salary.total"/>: basic <span t-field="salary.basic"/>, dearness allowance <span t-field="salary.da"/>, house rent <span t-field="salary.hra"/>, travel <span t-field="salary.travel"/> and other allowance <span t-field="salary.other"/>.</p>
+                        <p t-if="salary.pay_type == 'day'">Your daily wage is <strong t-field="salary.day_rate"/>.</p>
+                        <p t-if="salary.pay_type == 'piece'">You will be paid by accepted piece, with the notified minimum wage protected.</p>
+                        <p>Provident fund, state insurance and other statutory benefits apply as per law. Working hours are 8 hours a day and 48 hours a week. Overtime needs your consent.</p>
+                        <p>Please sign and return a copy of this letter.</p>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">For Company</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Employee</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

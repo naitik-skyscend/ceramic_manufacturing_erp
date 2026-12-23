@@ -1,0 +1,20 @@
+{
+    'name': 'Ceramic Tiles',
+    'version': '20.0.1.0.0',
+    'category': 'Supply Chain/Manufacturing',
+    'summary': 'Body preparation, pressing, glazing, firing, sorting by shade and caliber, and tile demo story',
+    'author': 'Ceramic Industry Suite',
+    'license': 'LGPL-3',
+    'depends': ['ceramic_base'],
+    'data': [
+        'security/ir.access.csv',
+        'data/masters.xml',
+        'views/views.xml',
+        'views/inherit.xml',
+        'report/reports.xml',
+        'views/menus.xml',
+    ],
+    'demo': ['data/demo.xml'],
+    'application': False,
+    'installable': True,
+}

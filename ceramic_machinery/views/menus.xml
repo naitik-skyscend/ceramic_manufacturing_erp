@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_machinery" name="Machinery" parent="ceramic_base.menu_ceramic_root" sequence="75" groups="ceramic_base.group_salesperson,ceramic_base.group_maintenance,ceramic_base.group_production_manager,ceramic_base.group_accounts,ceramic_base.group_owner,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_ceramic_machine_order" name="Machine Orders" parent="menu_machinery" action="action_ceramic_machine_order" sequence="10" groups="ceramic_base.group_salesperson,ceramic_base.group_sales_manager,ceramic_base.group_maintenance,ceramic_base.group_production_manager,ceramic_base.group_accounts"/>
+
+    <menuitem id="menu_ceramic_service_contract" name="Service Contracts" parent="menu_machinery" action="action_ceramic_service_contract" sequence="20" groups="ceramic_base.group_salesperson,ceramic_base.group_sales_manager,ceramic_base.group_maintenance,ceramic_base.group_accounts"/>
+
+    <menuitem id="menu_ceramic_service_visit" name="Service Visits" parent="menu_machinery" action="action_ceramic_service_visit" sequence="30" groups="ceramic_base.group_salesperson,ceramic_base.group_sales_manager,ceramic_base.group_maintenance,ceramic_base.group_production_manager,ceramic_base.group_accounts"/>
+</odoo>

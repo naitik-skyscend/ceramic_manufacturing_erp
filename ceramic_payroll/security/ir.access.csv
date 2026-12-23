@@ -1,0 +1,74 @@
+id,name,model_id,group_id/id,operation,domain
+access_ceramic_roster_hu,Shift Rosters hu,ceramic.roster,ceramic_payroll.group_hr_user,crud,
+access_ceramic_roster_hm,Shift Rosters hm,ceramic.roster,ceramic_payroll.group_hr_manager,crud,
+access_ceramic_roster_pr,Shift Rosters pr,ceramic.roster,ceramic_base.group_production_manager,cru,
+access_ceramic_roster_op,Shift Rosters op,ceramic.roster,ceramic_base.group_operator,r,
+rule_ceramic_roster_company,Shift Rosters: company,ceramic.roster,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_roster_line_hu,Shift Rosters line hu,ceramic.roster.line,ceramic_payroll.group_hr_user,crud,
+access_ceramic_roster_line_hm,Shift Rosters line hm,ceramic.roster.line,ceramic_payroll.group_hr_manager,crud,
+access_ceramic_roster_line_pr,Shift Rosters line pr,ceramic.roster.line,ceramic_base.group_production_manager,cru,
+access_ceramic_roster_line_op,Shift Rosters line op,ceramic.roster.line,ceramic_base.group_operator,r,
+access_ceramic_overtime_hu,Overtime hu,ceramic.overtime,ceramic_payroll.group_hr_user,crud,
+access_ceramic_overtime_hm,Overtime hm,ceramic.overtime,ceramic_payroll.group_hr_manager,crud,
+access_ceramic_overtime_pr,Overtime pr,ceramic.overtime,ceramic_base.group_production_manager,cru,
+access_ceramic_overtime_op,Overtime op,ceramic.overtime,ceramic_base.group_operator,cr,
+rule_ceramic_overtime_company,Overtime: company,ceramic.overtime,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_issue_hu,Issued Items hu,ceramic.issue,ceramic_payroll.group_hr_user,crud,
+access_ceramic_issue_hm,Issued Items hm,ceramic.issue,ceramic_payroll.group_hr_manager,crud,
+rule_ceramic_issue_company,Issued Items: company,ceramic.issue,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_worker_record_hu,Training Medical and Conduct hu,ceramic.worker.record,ceramic_payroll.group_hr_user,crud,
+access_ceramic_worker_record_hm,Training Medical and Conduct hm,ceramic.worker.record,ceramic_payroll.group_hr_manager,crud,
+rule_ceramic_worker_record_company,Training Medical and Conduct: company,ceramic.worker.record,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_contractor_attendance_hu,Contract Worker Count hu,ceramic.contractor.attendance,ceramic_payroll.group_hr_user,crud,
+access_ceramic_contractor_attendance_hm,Contract Worker Count hm,ceramic.contractor.attendance,ceramic_payroll.group_hr_manager,crud,
+access_ceramic_contractor_attendance_pr,Contract Worker Count pr,ceramic.contractor.attendance,ceramic_base.group_production_manager,cru,
+access_ceramic_contractor_attendance_op,Contract Worker Count op,ceramic.contractor.attendance,ceramic_base.group_operator,cr,
+rule_ceramic_contractor_attendance_company,Contract Worker Count: company,ceramic.contractor.attendance,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_contractor_bill_hu,Contractor Bills hu,ceramic.contractor.bill,ceramic_payroll.group_hr_user,crud,
+access_ceramic_contractor_bill_hm,Contractor Bills hm,ceramic.contractor.bill,ceramic_payroll.group_hr_manager,crud,
+access_ceramic_contractor_bill_ac,Contractor Bills ac,ceramic.contractor.bill,ceramic_base.group_accounts,r,
+rule_ceramic_contractor_bill_company,Contractor Bills: company,ceramic.contractor.bill,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_contractor_bill_line_hu,Contractor Bills line hu,ceramic.contractor.bill.line,ceramic_payroll.group_hr_user,crud,
+access_ceramic_contractor_bill_line_hm,Contractor Bills line hm,ceramic.contractor.bill.line,ceramic_payroll.group_hr_manager,crud,
+access_ceramic_contractor_bill_line_ac,Contractor Bills line ac,ceramic.contractor.bill.line,ceramic_base.group_accounts,r,
+access_ceramic_piece_entry_hu,Piece Work hu,ceramic.piece.entry,ceramic_payroll.group_hr_user,crud,
+access_ceramic_piece_entry_hm,Piece Work hm,ceramic.piece.entry,ceramic_payroll.group_hr_manager,crud,
+access_ceramic_piece_entry_pr,Piece Work pr,ceramic.piece.entry,ceramic_base.group_production_manager,cru,
+rule_ceramic_piece_entry_company,Piece Work: company,ceramic.piece.entry,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_piece_entry_line_hu,Piece Work line hu,ceramic.piece.entry.line,ceramic_payroll.group_hr_user,crud,
+access_ceramic_piece_entry_line_hm,Piece Work line hm,ceramic.piece.entry.line,ceramic_payroll.group_hr_manager,crud,
+access_ceramic_piece_entry_line_pr,Piece Work line pr,ceramic.piece.entry.line,ceramic_base.group_production_manager,cru,
+access_ceramic_payroll_run_hu,Monthly Payroll hu,ceramic.payroll.run,ceramic_payroll.group_hr_user,crud,
+access_ceramic_payroll_run_hm,Monthly Payroll hm,ceramic.payroll.run,ceramic_payroll.group_hr_manager,crud,
+rule_ceramic_payroll_run_company,Monthly Payroll: company,ceramic.payroll.run,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_payslip_hu,Payslips hu,ceramic.payslip,ceramic_payroll.group_hr_user,crud,
+access_ceramic_payslip_hm,Payslips hm,ceramic.payslip,ceramic_payroll.group_hr_manager,crud,
+rule_ceramic_payslip_company,Payslips: company,ceramic.payslip,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_loan_hu,Loans and Advances hu,ceramic.loan,ceramic_payroll.group_hr_user,crud,
+access_ceramic_loan_hm,Loans and Advances hm,ceramic.loan,ceramic_payroll.group_hr_manager,crud,
+rule_ceramic_loan_company,Loans and Advances: company,ceramic.loan,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_deduction_hu,Monthly Deductions hu,ceramic.deduction,ceramic_payroll.group_hr_user,crud,
+access_ceramic_deduction_hm,Monthly Deductions hm,ceramic.deduction,ceramic_payroll.group_hr_manager,crud,
+rule_ceramic_deduction_company,Monthly Deductions: company,ceramic.deduction,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_settlement_hu,Final Settlements hu,ceramic.settlement,ceramic_payroll.group_hr_user,crud,
+access_ceramic_settlement_hm,Final Settlements hm,ceramic.settlement,ceramic_payroll.group_hr_manager,crud,
+rule_ceramic_settlement_company,Final Settlements: company,ceramic.settlement,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_bonus_hu,Yearly Bonus hu,ceramic.bonus,ceramic_payroll.group_hr_user,crud,
+access_ceramic_bonus_hm,Yearly Bonus hm,ceramic.bonus,ceramic_payroll.group_hr_manager,crud,
+rule_ceramic_bonus_company,Yearly Bonus: company,ceramic.bonus,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_bonus_line_hu,Yearly Bonus line hu,ceramic.bonus.line,ceramic_payroll.group_hr_user,crud,
+access_ceramic_bonus_line_hm,Yearly Bonus line hm,ceramic.bonus.line,ceramic_payroll.group_hr_manager,crud,
+access_ceramic_salary_hu,Salary Setup hu,ceramic.salary,ceramic_payroll.group_hr_user,cru,
+access_ceramic_salary_hm,Salary Setup hm,ceramic.salary,ceramic_payroll.group_hr_manager,crud,
+rule_ceramic_salary_company,Salary Setup: company,ceramic.salary,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_piece_rate_hu,Piece Rates hu,ceramic.piece.rate,ceramic_payroll.group_hr_user,r,
+access_ceramic_piece_rate_hm,Piece Rates hm,ceramic.piece.rate,ceramic_payroll.group_hr_manager,crud,
+access_ceramic_piece_rate_pr,Piece Rates pr,ceramic.piece.rate,ceramic_base.group_production_manager,r,
+rule_ceramic_piece_rate_company,Piece Rates: company,ceramic.piece.rate,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_statutory_rate_hu,Statutory Rates hu,ceramic.statutory.rate,ceramic_payroll.group_hr_user,r,
+access_ceramic_statutory_rate_hm,Statutory Rates hm,ceramic.statutory.rate,ceramic_payroll.group_hr_manager,crud,
+access_ceramic_payslip_line_hu,Payslip line hu,ceramic.payslip.line,ceramic_payroll.group_hr_user,crud,
+access_ceramic_payslip_line_hm,Payslip line hm,ceramic.payslip.line,ceramic_payroll.group_hr_manager,crud,
+rule_ceramic_payslip_line_company,Payslip line: company,ceramic.payslip.line,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_ceramic_attendance_import_hu,Attendance import hu,ceramic.attendance.import,ceramic_payroll.group_hr_user,crud,
+access_ceramic_attendance_import_hm,Attendance import hm,ceramic.attendance.import,ceramic_payroll.group_hr_manager,crud,

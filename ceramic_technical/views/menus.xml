@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_technical" name="Technical Ceramics" parent="ceramic_base.menu_production" sequence="9" groups="ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_salesperson,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_drawing" name="Drawings" parent="menu_technical" action="action_ceramic_drawing" sequence="10" groups="ceramic_base.group_salesperson,ceramic_base.group_sales_manager,ceramic_base.group_operator,ceramic_base.group_production_manager,ceramic_base.group_quality_user"/>
+
+    <menuitem id="menu_ceramic_estimate" name="Estimates" parent="menu_technical" action="action_ceramic_estimate" sequence="20" groups="ceramic_base.group_salesperson,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_first_piece" name="First Piece Approval" parent="menu_technical" action="action_ceramic_first_piece" sequence="30" groups="ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_sinter_program" name="Furnace Programs" parent="menu_technical" action="action_ceramic_sinter_program" sequence="40" groups="ceramic_base.group_operator,ceramic_base.group_owner"/>
+</odoo>

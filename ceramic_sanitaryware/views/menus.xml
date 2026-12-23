@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_sanitary" name="Sanitaryware" parent="ceramic_base.menu_production" sequence="6" groups="ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_casting" name="Casting Entries" parent="menu_sanitary" action="action_ceramic_casting" sequence="10" groups="ceramic_base.group_operator,ceramic_base.group_production_manager,ceramic_base.group_quality_user"/>
+
+    <menuitem id="menu_moulds" name="Moulds" parent="menu_sanitary" action="action_moulds" sequence="20"/>
+
+    <menuitem id="menu_ceramic_kiln_car" name="Kiln Cars" parent="menu_sanitary" action="action_ceramic_kiln_car" sequence="30" groups="ceramic_base.group_operator,ceramic_base.group_production_manager,ceramic_base.group_quality_user"/>
+
+    <menuitem id="menu_caster_output" name="Output by Caster" parent="menu_sanitary" action="action_caster_output" sequence="40" groups="ceramic_base.group_production_manager,ceramic_base.group_owner"/>
+</odoo>

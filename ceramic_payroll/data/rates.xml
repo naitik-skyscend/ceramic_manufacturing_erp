@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="rate_0" model="ceramic.statutory.rate">
+        <field name="code">pf_employee</field>
+        <field name="date_from">2020-04-01</field>
+        <field name="value">12</field>
+        <field name="note">Confirm with your labour consultant</field>
+    </record>
+    <record id="rate_1" model="ceramic.statutory.rate">
+        <field name="code">pf_employer</field>
+        <field name="date_from">2020-04-01</field>
+        <field name="value">12</field>
+        <field name="note">Confirm split and admin charges</field>
+    </record>
+    <record id="rate_2" model="ceramic.statutory.rate">
+        <field name="code">pf_ceiling</field>
+        <field name="date_from">2014-09-01</field>
+        <field name="value">15000</field>
+        <field name="note">Before 17 September 2026</field>
+    </record>
+    <record id="rate_3" model="ceramic.statutory.rate">
+        <field name="code">pf_ceiling</field>
+        <field name="date_from">2026-09-17</field>
+        <field name="value">25000</field>
+        <field name="note">From 17 September 2026</field>
+    </record>
+    <record id="rate_4" model="ceramic.statutory.rate">
+        <field name="code">esi_employee</field>
+        <field name="date_from">2019-07-01</field>
+        <field name="value">0.75</field>
+        <field name="note"></field>
+    </record>
+    <record id="rate_5" model="ceramic.statutory.rate">
+        <field name="code">esi_employer</field>
+        <field name="date_from">2019-07-01</field>
+        <field name="value">3.25</field>
+        <field name="note"></field>
+    </record>
+    <record id="rate_6" model="ceramic.statutory.rate">
+        <field name="code">esi_limit</field>
+        <field name="date_from">2017-01-01</field>
+        <field name="value">21000</field>
+        <field name="note">Confirm the current limit</field>
+    </record>
+    <record id="rate_7" model="ceramic.statutory.rate">
+        <field name="code">wage_share</field>
+        <field name="date_from">2025-11-21</field>
+        <field name="value">50</field>
+        <field name="note">Code on Wages</field>
+    </record>
+    <record id="rate_8" model="ceramic.statutory.rate">
+        <field name="code">overtime</field>
+        <field name="date_from">2020-04-01</field>
+        <field name="value">2</field>
+        <field name="note">Twice the normal wage rate</field>
+    </record>
+    <record id="rate_9" model="ceramic.statutory.rate">
+        <field name="code">pt_limit</field>
+        <field name="date_from">2022-04-01</field>
+        <field name="value">12000</field>
+        <field name="note">Gujarat. Set your state</field>
+    </record>
+    <record id="rate_10" model="ceramic.statutory.rate">
+        <field name="code">pt_amount</field>
+        <field name="date_from">2022-04-01</field>
+        <field name="value">200</field>
+        <field name="note">Gujarat. Set your state</field>
+    </record>
+    <record id="rate_11" model="ceramic.statutory.rate">
+        <field name="code">minimum_day</field>
+        <field name="date_from">2026-04-01</field>
+        <field name="value">510</field>
+        <field name="note">Sample value. Enter the notified wage of your state</field>
+    </record>
+    <record id="rate_12" model="ceramic.statutory.rate">
+        <field name="code">night</field>
+        <field name="date_from">2020-04-01</field>
+        <field name="value">60</field>
+        <field name="note">Company policy</field>
+    </record>
+    <record id="rate_13" model="ceramic.statutory.rate">
+        <field name="code">attendance_bonus</field>
+        <field name="date_from">2020-04-01</field>
+        <field name="value">500</field>
+        <field name="note">Company policy</field>
+    </record>
+    <record id="rate_14" model="ceramic.statutory.rate">
+        <field name="code">bonus</field>
+        <field name="date_from">2015-04-01</field>
+        <field name="value">8.33</field>
+        <field name="note"></field>
+    </record>
+    <record id="rate_15" model="ceramic.statutory.rate">
+        <field name="code">settle_days</field>
+        <field name="date_from">2025-11-21</field>
+        <field name="value">2</field>
+        <field name="note">Code on Wages</field>
+    </record>
+</odoo>

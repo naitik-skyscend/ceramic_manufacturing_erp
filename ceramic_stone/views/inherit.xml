@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="lot_form_stone" model="ir.ui.view">
+        <field name="name">stock.lot.lot_form_stone</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="ceramic_base.lot_form_ceramic"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='ceramic']" position="after">
+                <group name="stone" string="Slab" invisible="not stone_block_id">
+                    <group>
+                        <field name="stone_block_id"/>
+                        <field name="stone_bundle"/>
+                        <field name="stone_sequence"/>
+                        <field name="stone_finish"/>
+                        <field name="stone_photo" widget="image"/>
+                    </group>
+                    <group>
+                        <field name="stone_length"/>
+                        <field name="stone_width"/>
+                        <field name="stone_thickness"/>
+                        <field name="stone_gross_area"/>
+                        <field name="stone_net_area"/>
+                        <field name="stone_hold_partner_id"/>
+                        <field name="stone_hold_until"/>
+                        <button name="action_stone_hold" type="object" string="Hold for Customer" class="btn-secondary" colspan="2" groups="ceramic_base.group_salesperson,ceramic_base.group_store"/>
+                        <button name="action_stone_release" type="object" string="Release Hold" class="btn-secondary" colspan="2" invisible="not stone_hold_partner_id" groups="ceramic_base.group_sales_manager,ceramic_base.group_store"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

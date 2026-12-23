@@ -1,0 +1,799 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Products -->
+    <record id="product_template_form_ceramic" model="ir.ui.view">
+        <field name="name">product.template.form.ceramic</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='general_information']" position="after">
+                <page string="Ceramic" name="ceramic">
+                    <group>
+                        <group string="Product">
+                            <field name="ceramic_segment"/>
+                            <field name="ceramic_is_raw"/>
+                            <field name="ceramic_design_id" invisible="ceramic_is_raw"/>
+                            <field name="ceramic_collection_id" invisible="not ceramic_design_id"/>
+                            <field name="ceramic_size_id" invisible="ceramic_is_raw"/>
+                            <field name="ceramic_surface_id" invisible="ceramic_is_raw"/>
+                            <field name="ceramic_body" invisible="ceramic_is_raw"/>
+                            <field name="ceramic_use" invisible="ceramic_segment != 'tile'"/>
+                            <field name="ceramic_absorption_group" invisible="ceramic_segment != 'tile'"/>
+                            <field name="ceramic_customer_code"/>
+                        </group>
+                        <group string="Packing" invisible="ceramic_is_raw">
+                            <field name="ceramic_pieces_per_box"/>
+                            <field name="ceramic_area_per_box"/>
+                            <field name="ceramic_boxes_per_pallet"/>
+                            <field name="ceramic_pallets_per_container"/>
+                            <field name="ceramic_matching_ids" widget="many2many_tags"/>
+                        </group>
+                        <group string="Production" invisible="ceramic_is_raw">
+                            <field name="ceramic_firing_temp"/>
+                            <field name="ceramic_expected_loss"/>
+                        </group>
+                        <group string="Control">
+                            <field name="ceramic_qc_required"/>
+                            <field name="ceramic_weighbridge" invisible="not ceramic_is_raw"/>
+                            <field name="ceramic_agreed_moisture" invisible="not ceramic_is_raw"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="product_search_ceramic" model="ir.ui.view">
+        <field name="name">product.template.search.ceramic</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="ceramic_design_id"/>
+                <field name="ceramic_size_id"/>
+                <filter name="ceramic_goods" string="Ceramic Products" domain="[('ceramic_segment', '!=', False), ('ceramic_is_raw', '=', False)]"/>
+                <filter name="ceramic_raw" string="Ceramic Raw Materials" domain="[('ceramic_is_raw', '=', True)]"/>
+                <filter name="group_ceramic_segment" string="Ceramic Segment" context="{'group_by': 'ceramic_segment'}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="attribute_value_ceramic" model="ir.ui.view">
+        <field name="name">product.attribute.form.ceramic</field>
+        <field name="model">product.attribute</field>
+        <field name="inherit_id" ref="product.product_attribute_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='value_ids']/list/field[@name='name']" position="after">
+                <field name="ceramic_grade" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Partners -->
+    <record id="partner_form_ceramic" model="ir.ui.view">
+        <field name="name">res.partner.form.ceramic</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']" position="after">
+                <page string="Ceramic" name="ceramic">
+                    <group>
+                        <group>
+                            <field name="ceramic_type"/>
+                            <field name="ceramic_territory"/>
+                            <field name="ceramic_parent_dealer_id" invisible="ceramic_type != 'subdealer'"/>
+                        </group>
+                        <group>
+                            <field name="ceramic_transporter_id"/>
+                            <field name="ceramic_overdue_days"/>
+                            <field name="ceramic_small_lots"/>
+                            <field name="ceramic_last_order"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="partner_search_ceramic" model="ir.ui.view">
+        <field name="name">res.partner.search.ceramic</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="ceramic_territory"/>
+                <filter name="ceramic_dealers" string="Dealers" domain="[('ceramic_type', 'in', ('dealer', 'subdealer', 'distributor'))]"/>
+                <filter name="ceramic_silent" string="Silent Dealers (60 Days)" domain="[('ceramic_type', 'in', ('dealer', 'subdealer', 'distributor')), ('ceramic_last_order', '&lt;', '-60d')]"/>
+                <filter name="ceramic_small" string="Accepts Small Lots" domain="[('ceramic_small_lots', '=', True)]"/>
+                <filter name="group_ceramic_territory" string="Territory" context="{'group_by': 'ceramic_territory'}"/>
+                <filter name="group_ceramic_type" string="Ceramic Role" context="{'group_by': 'ceramic_type'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Enquiries -->
+    <record id="lead_form_ceramic" model="ir.ui.view">
+        <field name="name">crm.lead.form.ceramic</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='internal_notes']" position="after">
+                <page string="Ceramic" name="ceramic">
+                    <group>
+                        <group string="Enquiry">
+                            <field name="ceramic_source"/>
+                            <field name="ceramic_expo_name" invisible="ceramic_source != 'expo'"/>
+                            <field name="ceramic_segment"/>
+                            <field name="ceramic_design_ids" widget="many2many_tags"/>
+                            <field name="ceramic_quantity"/>
+                            <field name="ceramic_next_step"/>
+                        </group>
+                        <group string="Project">
+                            <field name="ceramic_site"/>
+                            <field name="ceramic_architect_id"/>
+                            <field name="ceramic_competitor"/>
+                            <field name="ceramic_phase_note"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sales orders -->
+    <record id="sale_order_form_ceramic" model="ir.ui.view">
+        <field name="name">sale.order.form.ceramic</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_ceramic_approve" string="Approve" type="object" class="btn-primary" invisible="ceramic_approval != 'waiting'" groups="ceramic_base.group_sales_manager,ceramic_base.group_finance_manager"/>
+                <button name="action_ceramic_reject" string="Reject" type="object" invisible="ceramic_approval != 'waiting'" groups="ceramic_base.group_sales_manager,ceramic_base.group_finance_manager"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0" role="alert" invisible="ceramic_approval != 'waiting'">
+                    <strong>Waiting for approval. </strong><field name="ceramic_approval_reason" nolabel="1"/>
+                </div>
+                <div class="alert alert-danger mb-0" role="alert" invisible="ceramic_approval != 'rejected'">
+                    <strong>Not approved. </strong>Change the order and confirm it again.
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='order_lines']" position="after">
+                <page string="Ceramic" name="ceramic">
+                    <group>
+                        <group string="Dispatch">
+                            <field name="ceramic_freight_type"/>
+                            <field name="ceramic_transporter_id"/>
+                            <field name="ceramic_hold_until"/>
+                        </group>
+                        <group string="Totals">
+                            <field name="ceramic_area"/>
+                            <field name="ceramic_boxes"/>
+                            <field name="ceramic_weight"/>
+                        </group>
+                        <group string="Commission">
+                            <field name="ceramic_agent_id"/>
+                            <field name="ceramic_commission_pct"/>
+                        </group>
+                        <group string="Approval">
+                            <field name="ceramic_approval"/>
+                            <field name="ceramic_requested_by_id"/>
+                            <field name="ceramic_approved_by_id"/>
+                            <field name="ceramic_approval_date"/>
+                            <field name="ceramic_complaint_id" invisible="not ceramic_complaint_id"/>
+                        </group>
+                    </group>
+                    <separator string="Area, Shade and Rate"/>
+                    <field name="order_line" mode="list" nolabel="1" context="{'ceramic_lines': True}">
+                        <list editable="bottom" create="0" delete="0">
+                            <field name="product_id" readonly="1"/>
+                            <field name="ceramic_area_needed"/>
+                            <field name="ceramic_wastage"/>
+                            <field name="product_uom_qty"/>
+                            <field name="ceramic_area"/>
+                            <field name="ceramic_sqft" optional="hide"/>
+                            <field name="ceramic_pieces" optional="hide"/>
+                            <field name="ceramic_basis"/>
+                            <field name="ceramic_basis_price"/>
+                            <field name="price_unit"/>
+                            <field name="ceramic_shade_id"/>
+                            <field name="ceramic_caliber_id"/>
+                            <field name="ceramic_free"/>
+                            <field name="ceramic_lot_ids" widget="many2many_tags" optional="show"/>
+                            <field name="ceramic_mix_allowed" optional="show"/>
+                            <field name="ceramic_mix_consent" optional="show"/>
+                            <field name="ceramic_box_brand_id" optional="hide"/>
+                            <button name="action_ceramic_shade_stock" type="object" icon="inventory_2" title="Stock by shade"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="sale_order_search_ceramic" model="ir.ui.view">
+        <field name="name">sale.order.search.ceramic</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="ceramic_waiting" string="Waiting Approval" domain="[('ceramic_approval', '=', 'waiting')]"/>
+                <filter name="group_ceramic_segment" string="Ceramic Segment" context="{'group_by': 'ceramic_segment'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Purchase order -->
+    <record id="purchase_order_form_ceramic" model="ir.ui.view">
+        <field name="name">purchase.order.form.ceramic</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" name="action_ceramic_weighbridge" type="object" icon="scale" invisible="state != 'purchase'" groups="ceramic_base.group_purchase_user,ceramic_base.group_store,ceramic_base.group_quality_user">
+                    <field name="ceramic_weighbridge_count" widget="statinfo" string="Weighbridge"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Lots -->
+    <record id="lot_form_ceramic" model="ir.ui.view">
+        <field name="name">stock.lot.form.ceramic</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" name="action_ceramic_tests" type="object" icon="experiment">
+                    <field name="ceramic_test_count" widget="statinfo" string="Tests"/>
+                </button>
+            </xpath>
+            <xpath expr="//group[@name='main_group']" position="after">
+                <group name="ceramic" string="Ceramic" invisible="not ceramic_segment">
+                    <group>
+                        <field name="ceramic_segment" invisible="1"/>
+                        <field name="ceramic_grade" invisible="not ceramic_grade"/>
+                        <field name="ceramic_shade_id"/>
+                        <field name="ceramic_caliber_id"/>
+                        <field name="ceramic_quality" widget="badge" decoration-success="ceramic_quality == 'accepted'" decoration-warning="ceramic_quality in ('pending', 'deviation')" decoration-danger="ceramic_quality in ('hold', 'rejected')"/>
+                        <field name="ceramic_expiry"/>
+                    </group>
+                    <group>
+                        <field name="ceramic_production_date"/>
+                        <field name="ceramic_shift_id"/>
+                        <field name="ceramic_line_id"/>
+                        <field name="ceramic_production_id"/>
+                        <field name="ceramic_kiln_run_id"/>
+                        <field name="ceramic_source" invisible="not ceramic_source"/>
+                        <field name="ceramic_moisture" invisible="not ceramic_moisture"/>
+                        <field name="ceramic_weighbridge_id" invisible="not ceramic_weighbridge_id"/>
+                        <field name="ceramic_complaint_count" invisible="not ceramic_complaint_count"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="lot_list_ceramic" model="ir.ui.view">
+        <field name="name">stock.lot.list.ceramic</field>
+        <field name="model">stock.lot</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="ceramic_grade"/>
+                <field name="ceramic_shade_id"/>
+                <field name="ceramic_caliber_id"/>
+                <field name="ceramic_production_date"/>
+                <field name="ceramic_kiln_run_id" optional="hide"/>
+                <field name="product_qty"/>
+                <field name="uom_id"/>
+                <field name="ceramic_quality" widget="badge" decoration-success="ceramic_quality == 'accepted'" decoration-warning="ceramic_quality in ('pending', 'deviation')" decoration-danger="ceramic_quality in ('hold', 'rejected')"/>
+            </list>
+        </field>
+    </record>
+    <record id="lot_search_ceramic" model="ir.ui.view">
+        <field name="name">stock.lot.search.ceramic</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.search_product_lot_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="ceramic_shade_id"/>
+                <field name="ceramic_kiln_run_id"/>
+                <filter name="ceramic_blocked" string="Waiting or On Hold" domain="[('ceramic_quality', 'in', ('pending', 'hold'))]"/>
+                <filter name="group_ceramic_shade" string="Shade" context="{'group_by': 'ceramic_shade_id'}"/>
+                <filter name="group_ceramic_quality" string="Quality Status" context="{'group_by': 'ceramic_quality'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Production orders and recipes -->
+    <record id="production_form_ceramic" model="ir.ui.view">
+        <field name="name">mrp.production.form.ceramic</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_ceramic_close" string="Finish from Sorting" type="object" class="btn-primary" invisible="not ceramic_segment or not ceramic_sorting_ids or state in ('draft', 'done', 'cancel')"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" name="action_ceramic_stages" type="object" icon="conveyor_belt" invisible="not ceramic_segment or state == 'draft'">
+                    <div class="o_stat_info"><span class="o_stat_text">Stages</span></div>
+                </button>
+                <button class="oe_stat_button" name="action_ceramic_sorting" type="object" icon="category" invisible="not ceramic_segment or state == 'draft'">
+                    <div class="o_stat_info"><span class="o_stat_text">Sorting</span></div>
+                </button>
+                <button class="oe_stat_button" name="action_ceramic_cost_sheet" type="object" icon="calculate" invisible="not ceramic_segment or not ceramic_sorting_ids" groups="ceramic_base.group_finance_manager">
+                    <div class="o_stat_info"><span class="o_stat_text">Cost Sheet</span></div>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='miscellaneous']" position="before">
+                <page string="Ceramic" name="ceramic" invisible="not ceramic_segment">
+                    <group>
+                        <group>
+                            <field name="ceramic_segment"/>
+                            <field name="ceramic_shift_id"/>
+                            <field name="ceramic_is_trial"/>
+                            <field name="ceramic_plan_line_id" invisible="not ceramic_plan_line_id"/>
+                        </group>
+                        <group>
+                            <field name="ceramic_input"/>
+                            <field name="ceramic_saleable"/>
+                            <field name="ceramic_area_done"/>
+                            <field name="ceramic_yield"/>
+                            <field name="ceramic_premium_share"/>
+                            <field name="ceramic_first_pass"/>
+                        </group>
+                    </group>
+                    <field name="ceramic_stage_ids" readonly="1">
+                        <list>
+                            <field name="stage_id"/>
+                            <field name="date"/>
+                            <field name="input_qty"/>
+                            <field name="good_qty"/>
+                            <field name="loss_qty"/>
+                            <field name="yield_pct"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                    <field name="ceramic_sorting_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="kind"/>
+                            <field name="input_pieces"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="production_components_ceramic" model="ir.ui.view">
+        <field name="name">mrp.production.form.ceramic.recipe</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='components']" position="attributes">
+                <attribute name="groups">ceramic_base.group_production_manager,ceramic_base.group_store,mrp.group_mrp_manager</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="bom_form_ceramic" model="ir.ui.view">
+        <field name="name">mrp.bom.form.ceramic</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_ceramic_approve" string="Approve Recipe" type="object" class="btn-primary" invisible="ceramic_state != 'draft' or not id" groups="ceramic_base.group_production_manager"/>
+                    <button name="action_ceramic_new_version" string="New Version" type="object" invisible="ceramic_state != 'approved'" groups="ceramic_base.group_production_manager"/>
+                    <field name="ceramic_state" widget="statusbar"/>
+                </header>
+            </xpath>
+            <xpath expr="//page[@name='miscellaneous']" position="after">
+                <page string="Standard Cost" name="ceramic_cost" groups="ceramic_base.group_finance_manager">
+                    <group>
+                        <field name="ceramic_version"/>
+                        <field name="ceramic_approved_by_id"/>
+                    </group>
+                    <field name="ceramic_cost_ids">
+                        <list editable="bottom">
+                            <field name="cost_type"/>
+                            <field name="quantity"/>
+                            <field name="rate"/>
+                            <field name="amount" sum="Total"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="workcenter_form_ceramic" model="ir.ui.view">
+        <field name="name">mrp.workcenter.form.ceramic</field>
+        <field name="model">mrp.workcenter</field>
+        <field name="inherit_id" ref="mrp.mrp_workcenter_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <group string="Ceramic" name="ceramic">
+                    <group>
+                        <field name="ceramic_segment"/>
+                        <field name="ceramic_kind"/>
+                    </group>
+                    <group>
+                        <field name="ceramic_rate_hour"/>
+                        <field name="ceramic_warehouse_id"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="equipment_form_ceramic" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.ceramic</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Ceramic Service" name="ceramic">
+                    <group>
+                        <group>
+                            <field name="ceramic_workcenter_id"/>
+                            <field name="ceramic_service_qty"/>
+                        </group>
+                        <group>
+                            <field name="ceramic_output"/>
+                            <field name="ceramic_last_service_qty"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Stock by shade -->
+    <record id="quant_list_shade" model="ir.ui.view">
+        <field name="name">stock.quant.list.shade</field>
+        <field name="model">stock.quant</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" sample="1">
+                <field name="product_id"/>
+                <field name="ceramic_size_id" optional="show"/>
+                <field name="ceramic_grade"/>
+                <field name="ceramic_shade_id"/>
+                <field name="ceramic_caliber_id"/>
+                <field name="lot_id"/>
+                <field name="location_id"/>
+                <field name="quantity" sum="Total"/>
+                <field name="reserved_quantity" sum="Total"/>
+                <field name="ceramic_free" string="Free" sum="Total"/>
+                <field name="ceramic_area" sum="Total"/>
+                <field name="in_date" optional="hide"/>
+                <field name="ceramic_quality" widget="badge" decoration-success="ceramic_quality == 'accepted'" decoration-warning="ceramic_quality in ('pending', 'deviation')" decoration-danger="ceramic_quality in ('hold', 'rejected')"/>
+            </list>
+        </field>
+    </record>
+    <record id="quant_pivot_shade" model="ir.ui.view">
+        <field name="name">stock.quant.pivot.shade</field>
+        <field name="model">stock.quant</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="ceramic_design_id" type="row"/>
+                <field name="ceramic_grade" type="row"/>
+                <field name="ceramic_shade_id" type="col"/>
+                <field name="ceramic_caliber_id" type="col"/>
+                <field name="ceramic_free" type="measure" string="Free"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="quant_search_shade" model="ir.ui.view">
+        <field name="name">stock.quant.search.shade</field>
+        <field name="model">stock.quant</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="ceramic_design_id"/>
+                <field name="ceramic_shade_id"/>
+                <field name="ceramic_size_id"/>
+                <field name="lot_id"/>
+                <field name="location_id"/>
+                <filter name="finished" string="Finished Goods" domain="[('product_id.sale_ok', '=', True)]"/>
+                <filter name="free" string="Free to Sell" domain="[('ceramic_free', '>', 0)]"/>
+                <filter name="small" string="Small Leftover Lots" domain="[('ceramic_area', '>', 0), ('ceramic_area', '&lt;', 30)]"/>
+                <separator/>
+                <filter name="old90" string="Older than 90 Days" domain="[('in_date', '&lt;', '-90d')]"/>
+                <filter name="old180" string="Older than 180 Days" domain="[('in_date', '&lt;', '-180d')]"/>
+                <filter name="old365" string="Older than 365 Days" domain="[('in_date', '&lt;', '-365d')]"/>
+                <group>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_design" string="Design" context="{'group_by': 'ceramic_design_id'}"/>
+                    <filter name="group_shade" string="Shade" context="{'group_by': 'ceramic_shade_id'}"/>
+                    <filter name="group_grade" string="Grade" context="{'group_by': 'ceramic_grade'}"/>
+                    <filter name="group_segment" string="Segment" context="{'group_by': 'ceramic_segment'}"/>
+                    <filter name="group_location" string="Location" context="{'group_by': 'location_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_ceramic_shade_stock" model="ir.actions.act_window">
+        <field name="name">Stock by Shade</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'pivot', 'view_id': ref('quant_pivot_shade')}), (0, 0, {'view_mode': 'list', 'view_id': ref('quant_list_shade')})]"/>
+        <field name="search_view_id" ref="quant_search_shade"/>
+        <field name="domain">[('ceramic_segment', '!=', False), ('location_id.usage', '=', 'internal')]</field>
+        <field name="context">{'search_default_finished': 1}</field>
+    </record>
+    <record id="action_ceramic_lots" model="ir.actions.act_window">
+        <field name="name">Lots</field>
+        <field name="res_model">stock.lot</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('lot_list_ceramic')}), (0, 0, {'view_mode': 'form', 'view_id': ref('stock.view_production_lot_form')})]"/>
+        <field name="domain">[('ceramic_segment', '!=', False)]</field>
+    </record>
+
+    <!-- Actions on standard documents -->
+    <record id="action_ceramic_leads" model="ir.actions.act_window">
+        <field name="name">Enquiries</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">kanban,list,form,pivot,graph</field>
+        <field name="context">{'default_type': 'opportunity', 'default_ceramic_source': 'expo'}</field>
+    </record>
+    <record id="action_ceramic_quotes" model="ir.actions.act_window">
+        <field name="name">Quotations</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('state', 'in', ('draft', 'sent'))]</field>
+    </record>
+    <record id="action_ceramic_orders" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="domain">[('state', '=', 'sale')]</field>
+    </record>
+    <record id="action_ceramic_approvals" model="ir.actions.act_window">
+        <field name="name">Orders Waiting for Approval</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('ceramic_approval', '=', 'waiting')]</field>
+    </record>
+    <record id="action_ceramic_dealers" model="ir.actions.act_window">
+        <field name="name">Dealers and Customers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('ceramic_type', 'in', ('dealer', 'subdealer', 'distributor', 'builder', 'architect', 'government', 'retail', 'exporter', 'brand'))]</field>
+        <field name="context">{'default_ceramic_type': 'dealer', 'default_is_company': True}</field>
+    </record>
+    <record id="action_ceramic_production" model="ir.actions.act_window">
+        <field name="name">Production Orders</field>
+        <field name="res_model">mrp.production</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph</field>
+        <field name="domain">[('ceramic_segment', '!=', False)]</field>
+    </record>
+    <record id="action_ceramic_bom" model="ir.actions.act_window">
+        <field name="name">Recipes</field>
+        <field name="res_model">mrp.bom</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('product_tmpl_id.ceramic_segment', '!=', False)]</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+    <record id="action_ceramic_products" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_ceramic_goods': 1}</field>
+    </record>
+    <record id="action_ceramic_ready" model="ir.actions.act_window">
+        <field name="name">Ready to Dispatch</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('picking_type_code', '=', 'outgoing'), ('state', '=', 'assigned')]</field>
+    </record>
+    <record id="action_ceramic_outstanding" model="ir.actions.act_window">
+        <field name="name">Outstanding</field>
+        <field name="res_model">account.move.line</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="domain">[('account_id.account_type', '=', 'asset_receivable'), ('parent_state', '=', 'posted'), ('reconciled', '=', False)]</field>
+        <field name="context">{'group_by': 'partner_id'}</field>
+    </record>
+
+    <!-- Analysis -->
+    <record id="sale_line_pivot_ceramic" model="ir.ui.view">
+        <field name="name">sale.order.line.pivot.ceramic</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="product_id" type="row"/>
+                <field name="ceramic_area" type="measure"/>
+                <field name="price_subtotal" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="sale_line_list_pending" model="ir.ui.view">
+        <field name="name">sale.order.line.list.pending</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="order_id"/>
+                <field name="order_partner_id"/>
+                <field name="product_id"/>
+                <field name="ceramic_shade_id"/>
+                <field name="product_uom_qty" sum="Total"/>
+                <field name="qty_delivered" sum="Total"/>
+                <field name="product_uom_id"/>
+                <field name="scheduled_date"/>
+            </list>
+        </field>
+    </record>
+    <record id="sorting_line_pivot" model="ir.ui.view">
+        <field name="name">ceramic.sorting.line.pivot</field>
+        <field name="model">ceramic.sorting.line</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="grade" type="row"/>
+                <field name="shade_id" type="row"/>
+                <field name="caliber_id" type="col"/>
+                <field name="pieces" type="measure"/>
+                <field name="area" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="sorting_line_list" model="ir.ui.view">
+        <field name="name">ceramic.sorting.line.list</field>
+        <field name="model">ceramic.sorting.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="sorting_id"/>
+                <field name="date"/>
+                <field name="production_id"/>
+                <field name="result"/>
+                <field name="grade"/>
+                <field name="shade_id"/>
+                <field name="caliber_id"/>
+                <field name="pieces" sum="Total"/>
+                <field name="area" sum="Total"/>
+                <field name="defect_id"/>
+                <field name="lot_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="test_line_graph" model="ir.ui.view">
+        <field name="name">ceramic.quality.test.line.graph</field>
+        <field name="model">ceramic.quality.test.line</field>
+        <field name="arch" type="xml">
+            <graph type="line" sample="1">
+                <field name="date" interval="day"/>
+                <field name="name"/>
+                <field name="value" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="cost_line_pivot" model="ir.ui.view">
+        <field name="name">ceramic.cost.sheet.line.pivot</field>
+        <field name="model">ceramic.cost.sheet.line</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="product_id" type="row"/>
+                <field name="cost_type" type="row"/>
+                <field name="standard" type="measure"/>
+                <field name="actual" type="measure"/>
+                <field name="price_difference" type="measure"/>
+                <field name="usage_difference" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="production_pivot_yield" model="ir.ui.view">
+        <field name="name">mrp.production.pivot.yield</field>
+        <field name="model">mrp.production</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <pivot sample="1">
+                <field name="product_id" type="row"/>
+                <field name="ceramic_input" type="measure"/>
+                <field name="ceramic_saleable" type="measure"/>
+                <field name="ceramic_yield" type="measure"/>
+                <field name="ceramic_premium_share" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="action_report_view_sale" model="ir.actions.act_window">
+        <field name="name">Sales Analysis</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="view_id" ref="sale_line_pivot_ceramic"/>
+        <field name="domain">[('state', '=', 'sale'), ('product_id.ceramic_segment', '!=', False)]</field>
+    </record>
+    <record id="action_report_view_pending" model="ir.actions.act_window">
+        <field name="name">Pending Orders</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="sale_line_list_pending"/>
+        <field name="domain">[('state', '=', 'sale'), ('product_id.ceramic_segment', '!=', False), ('order_id.delivery_status', '!=', 'full')]</field>
+    </record>
+    <record id="action_report_view_loss" model="ir.actions.act_window">
+        <field name="name">Stage Loss</field>
+        <field name="res_model">ceramic.stage.log</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+    </record>
+    <record id="action_report_view_output" model="ir.actions.act_window">
+        <field name="name">Output by Grade and Shade</field>
+        <field name="res_model">ceramic.sorting.line</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="domain">[('sorting_id.state', '=', 'done')]</field>
+    </record>
+    <record id="action_report_view_yield" model="ir.actions.act_window">
+        <field name="name">Yield by Order</field>
+        <field name="res_model">mrp.production</field>
+        <field name="view_mode">pivot,list,form</field>
+        <field name="view_id" ref="production_pivot_yield"/>
+        <field name="domain">[('ceramic_input', '>', 0)]</field>
+    </record>
+    <record id="action_report_view_stock" model="ir.actions.act_window">
+        <field name="name">Stock Analysis</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'pivot', 'view_id': ref('quant_pivot_shade')}), (0, 0, {'view_mode': 'list', 'view_id': ref('quant_list_shade')})]"/>
+        <field name="search_view_id" ref="quant_search_shade"/>
+        <field name="domain">[('ceramic_segment', '!=', False), ('location_id.usage', '=', 'internal')]</field>
+    </record>
+    <record id="action_report_view_slow" model="ir.actions.act_window">
+        <field name="name">Slow Stock</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('quant_list_shade')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('quant_pivot_shade')})]"/>
+        <field name="search_view_id" ref="quant_search_shade"/>
+        <field name="domain">[('ceramic_segment', '!=', False), ('location_id.usage', '=', 'internal'), ('quantity', '>', 0)]</field>
+        <field name="context">{'search_default_old90': 1}</field>
+    </record>
+    <record id="action_report_view_trend" model="ir.actions.act_window">
+        <field name="name">Laboratory Trend</field>
+        <field name="res_model">ceramic.quality.test.line</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="domain">[('kind', '=', 'measure'), ('checked', '=', True)]</field>
+    </record>
+    <record id="action_report_view_cost" model="ir.actions.act_window">
+        <field name="name">Cost Analysis</field>
+        <field name="res_model">ceramic.cost.sheet.line</field>
+        <field name="view_mode">pivot,graph</field>
+    </record>
+
+    <!-- Settings -->
+    <record id="res_config_settings_ceramic" model="ir.ui.view">
+        <field name="name">res.config.settings.ceramic</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="40"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Ceramic" string="Ceramic" name="ceramic_base" groups="ceramic_base.group_admin">
+                    <block title="Sales Limits">
+                        <setting string="Discount Limit (%)" help="A higher discount needs approval."><field name="ceramic_discount_limit"/></setting>
+                        <setting string="Overdue Days Allowed" help="Orders of customers with older dues need approval."><field name="ceramic_overdue_days"/></setting>
+                        <setting string="Stock Hold Days" help="Chosen lots are released after this period."><field name="ceramic_hold_days"/></setting>
+                        <setting string="Slow Stock After (Days)" help="Used in the stock dashboard."><field name="ceramic_slow_days"/></setting>
+                    </block>
+                    <block title="Weight and Dispatch">
+                        <setting string="Weight Tolerance (%)" help="Weighbridge and gate differences above this need approval."><field name="ceramic_weight_tolerance"/></setting>
+                        <setting string="E-way Bill Limit" help="Consignment value above which gate-out needs an e-way bill."><field name="ceramic_eway_limit"/></setting>
+                        <setting string="Container Weight Limit (kg)" help="Default limit of a new container."><field name="ceramic_container_limit"/></setting>
+                    </block>
+                    <block title="Control">
+                        <setting string="Allow Self Approval" help="Keep this off, so no user approves their own request."><field name="ceramic_allow_self_approval"/></setting>
+                        <setting string="Low Yield Alert (%)" help="Orders finishing below this yield are reported to managers."><field name="ceramic_yield_alert"/></setting>
+                    </block>
+                    <block title="Demo" groups="base.group_system">
+                        <setting string="Demo Company" help="Creates a fictional ceramic company with sample transactions. Use this only on a test database.">
+                            <button name="action_ceramic_load_demo" type="object" string="Load Demo Data" class="btn-secondary" confirm="This adds a demo company and sample transactions. It cannot be undone. Continue?"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_ceramic_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'ceramic_base', 'bin_size': False}</field>
+    </record>
+</odoo>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ceramic_base.Chart">
+        <div class="card h-100 border-0 shadow-sm o_ceramic_card">
+            <div class="card-body">
+                <div class="d-flex align-items-baseline mb-2">
+                    <h5 class="mb-0 flex-grow-1" t-out="this.props.chart.title"/>
+                    <button t-if="!this.empty" class="btn btn-link btn-sm p-0 ms-2" t-on-click="() => { this.state.table = !this.state.table; }"><t t-if="this.state.table">Chart</t><t t-else="">Table</t></button>
+                    <button t-if="this.props.chart.model" class="btn btn-link btn-sm p-0 ms-3" t-on-click="() => this.props.onOpen(this.props.chart)">Records</button>
+                </div>
+                <div t-if="this.empty" class="text-muted text-center py-5">No data for this period</div>
+                <div t-elif="this.state.table" class="o_ceramic_chart overflow-auto">
+                    <table class="table table-sm mb-0">
+                        <thead><tr><th/><th t-foreach="this.props.chart.series" t-as="serie" t-key="serie_index" class="text-end" t-out="serie.name"/></tr></thead>
+                        <tbody>
+                            <tr t-foreach="this.props.chart.labels" t-as="label" t-key="label_index">
+                                <td t-out="label"/>
+                                <td t-foreach="this.props.chart.series" t-as="serie" t-key="serie_index" class="text-end" t-out="this.format(serie.data[label_index])"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div t-else="" class="o_ceramic_chart"><canvas t-ref="this.chart.ref" role="img" t-att-aria-label="this.props.chart.title"/></div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="ceramic_base.Dashboard">
+        <Layout display="this.display" className="'o_ceramic_dashboard overflow-auto'">
+            <div t-if="this.state.data and !this.state.data.boards.length" class="p-5 text-center text-muted" t-out="this.noAccess"/>
+            <div t-elif="this.state.data" class="container-fluid py-3">
+                <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                    <div class="btn-group flex-wrap" role="group" aria-label="Dashboards">
+                        <button t-foreach="this.state.data.boards" t-as="board" t-key="board.code" type="button" class="btn"
+                                t-att-class="board.code === this.state.data.board ? 'btn-primary' : 'btn-secondary'"
+                                t-att-aria-pressed="board.code === this.state.data.board ? 'true' : 'false'"
+                                t-on-click="() => this.load(board.code)" t-out="board.title"/>
+                    </div>
+                    <div class="ms-auto d-flex flex-wrap gap-2">
+                        <select class="form-select w-auto" aria-label="Segment" t-on-change="(ev) => this.setFilter('segment', ev.target.value)">
+                            <option value="">All segments</option>
+                            <option t-foreach="this.state.data.segments" t-as="segment" t-key="segment.code" t-att-value="segment.code" t-out="segment.title"/>
+                        </select>
+                        <select class="form-select w-auto" aria-label="Plant" t-on-change="(ev) => this.setFilter('warehouse_id', ev.target.value)">
+                            <option value="">All plants</option>
+                            <option t-foreach="this.state.data.warehouses" t-as="warehouse" t-key="warehouse.id" t-att-value="warehouse.id" t-out="warehouse.name"/>
+                        </select>
+                        <input type="date" class="form-control w-auto" aria-label="From date" t-att-value="this.state.data.date_from" t-on-change="(ev) => this.setFilter('date_from', ev.target.value)"/>
+                        <input type="date" class="form-control w-auto" aria-label="To date" t-att-value="this.state.data.date_to" t-on-change="(ev) => this.setFilter('date_to', ev.target.value)"/>
+                    </div>
+                </div>
+                <div class="o_ceramic_kpis mb-3">
+                    <button t-foreach="this.state.data.kpis" t-as="kpi" t-key="kpi.title" type="button" class="card border-0 shadow-sm text-start o_ceramic_card p-3" t-on-click="() => this.open(kpi)">
+                        <span class="text-muted small" t-out="kpi.title"/>
+                        <span class="fs-3 fw-bold text-truncate w-100" t-att-title="this.format(kpi)" t-out="this.format(kpi)"/>
+                        <span t-if="kpi.bad and kpi.value" class="small text-danger">Needs attention</span>
+                    </button>
+                </div>
+                <div class="row g-3">
+                    <div t-foreach="this.state.data.charts" t-as="chart" t-key="chart.title + this.state.version" class="col-12 col-xl-6">
+                        <CeramicChart chart="chart" onOpen="(item) => this.open(item)"/>
+                    </div>
+                </div>
+            </div>
+        </Layout>
+    </t>
+</templates>

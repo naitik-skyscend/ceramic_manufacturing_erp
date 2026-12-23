@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_form_brick" model="ir.ui.view">
+        <field name="name">product.template.product_form_brick</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="ceramic_base.product_template_form_ceramic"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='ceramic']/group" position="inside">
+                <group string="Segment Details" invisible="ceramic_segment != 'brick'">
+                    <field name="brick_class"/>
+                    <field name="brick_density"/>
+                    <field name="brick_alumina"/>
+                    <field name="brick_iron_max"/>
+                    <field name="brick_service_temp"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_slab_list" model="ir.actions.report">
+        <field name="name">Slab List</field>
+        <field name="model">ceramic.stone.block</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ceramic_stone.report_slab_list</field>
+        <field name="print_report_name">'Slab List - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="ceramic_stone.model_ceramic_stone_block"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_slab_list">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="doc"/>
+                    <div class="page">
+                        <h2>Slab List <span t-field="doc.name"/></h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Block</td><td><strong><span t-field="doc.name"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Quarry</td><td><strong><span t-field="doc.quarry"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Colour</td><td><strong><span t-field="doc.colour"/></strong></td></tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless">
+                                    <tr><td class="text-muted" style="width:45%">Weight (t)</td><td><strong><span t-field="doc.weight"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Volume (m³)</td><td><strong><span t-field="doc.gross_volume"/></strong></td></tr>
+                                    <tr><td class="text-muted" style="width:45%">Slab Area (m²)</td><td><strong><span t-field="doc.slab_area" t-options="{'precision': 2, 'min_precision': 0}"/></strong></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th class="">Slab</th><th class="">Bundle</th><th class="text-end">Length</th><th class="text-end">Width</th><th class="text-end">Gross m²</th><th class="text-end">Usable m²</th><th class="ps-3">Finish</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="doc.slab_ids.filtered(lambda x: not x.stone_cut_from_id).sorted('stone_sequence')" t-as="l"><td class=""><span t-field="l.name"/></td><td class=""><span t-field="l.stone_bundle"/></td><td class="text-end"><span t-field="l.stone_length" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.stone_width" t-options="{'precision': 2, 'min_precision': 0}"/></td><td class="text-end"><span t-field="l.stone_gross_area"/></td><td class="text-end"><span t-field="l.stone_net_area"/></td><td class="ps-3"><span t-field="l.stone_finish"/></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-5 pt-5">
+                            <div class="col text-center"><div class="border-top pt-1">Measured By</div></div>
+                            <div class="col text-center"><div class="border-top pt-1">Buyer</div></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ceramic_drawing_list" model="ir.ui.view">
+        <field name="name">ceramic.drawing.list</field>
+        <field name="model">ceramic.drawing</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="drawing_no"/>
+                <field name="revision"/>
+                <field name="title"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="material"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_drawing_form" model="ir.ui.view">
+        <field name="name">ceramic.drawing.form</field>
+        <field name="model">ceramic.drawing</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" string="Approve" type="object" class="btn-primary" invisible="state != 'draft'" groups="ceramic_base.group_quality_manager,ceramic_base.group_production_manager"/>
+                    <button name="action_revise" string="New Revision" type="object" invisible="state != 'approved'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="drawing_no"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="name" readonly="1"/>
+                        <field name="revision" readonly="state != 'draft'"/>
+                        <field name="title" readonly="state != 'draft'"/>
+                        <field name="partner_id" readonly="state != 'draft'"/>
+                        <field name="product_id" readonly="state != 'draft'"/>
+                        <field name="material" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="file" filename="file_name" readonly="state != 'draft'"/>
+                        <field name="file_name" invisible="1" readonly="state != 'draft'"/>
+                        <field name="shrinkage" readonly="state != 'draft'"/>
+                        <field name="density_min" readonly="state != 'draft'"/>
+                        <field name="approved_by_id" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Dimensions" name="line_ids">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="nominal"/>
+                                    <field name="tol_minus"/>
+                                    <field name="tol_plus"/>
+                                    <field name="green"/>
+                                    <field name="critical"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_drawing_search" model="ir.ui.view">
+        <field name="name">ceramic.drawing.search</field>
+        <field name="model">ceramic.drawing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="drawing_no"/>
+                <field name="title"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <group>
+                    <filter name="group_partner_id" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_material" string="Material" context="{'group_by': 'material'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_drawing" model="ir.actions.act_window">
+        <field name="name">Drawings</field>
+        <field name="res_model">ceramic.drawing</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_estimate_list" model="ir.ui.view">
+        <field name="name">ceramic.estimate.list</field>
+        <field name="model">ceramic.estimate</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="drawing_id"/>
+                <field name="partner_id"/>
+                <field name="quantity"/>
+                <field name="unit_cost" groups="ceramic_base.group_cost"/>
+                <field name="unit_price"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_estimate_form" model="ir.ui.view">
+        <field name="name">ceramic.estimate.form</field>
+        <field name="model">ceramic.estimate</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_quote" string="Create Quotation" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="drawing_id" readonly="state != 'draft'"/>
+                        <field name="partner_id" readonly="state != 'draft'"/>
+                        <field name="quantity" readonly="state != 'draft'"/>
+                        <field name="powder_kg" readonly="state != 'draft'"/>
+                        <field name="powder_rate" readonly="state != 'draft'"/>
+                        <field name="tooling" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="process_minutes" readonly="state != 'draft'"/>
+                        <field name="machine_rate" readonly="state != 'draft'"/>
+                        <field name="firing_cost" readonly="state != 'draft'"/>
+                        <field name="yield_pct" readonly="state != 'draft'"/>
+                        <field name="margin_pct" groups="ceramic_base.group_cost" readonly="state != 'draft'"/>
+                        <field name="unit_cost" groups="ceramic_base.group_cost" readonly="state != 'draft'"/>
+                        <field name="unit_price" readonly="state != 'draft'"/>
+                        <field name="order_id" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_estimate_search" model="ir.ui.view">
+        <field name="name">ceramic.estimate.search</field>
+        <field name="model">ceramic.estimate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="drawing_id"/>
+                <field name="partner_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_estimate" model="ir.actions.act_window">
+        <field name="name">Estimates</field>
+        <field name="res_model">ceramic.estimate</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_first_piece_list" model="ir.ui.view">
+        <field name="name">ceramic.first.piece.list</field>
+        <field name="model">ceramic.first.piece</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="production_id"/>
+                <field name="drawing_id"/>
+                <field name="inspector_id"/>
+                <field name="density"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_first_piece_form" model="ir.ui.view">
+        <field name="name">ceramic.first.piece.form</field>
+        <field name="model">ceramic.first.piece</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" string="Approve" type="object" class="btn-primary" invisible="state != 'draft'" groups="ceramic_base.group_quality_manager"/>
+                    <button name="action_reject" string="Reject" type="object" invisible="state != 'draft'" groups="ceramic_base.group_quality_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                      <group name="left">
+                        <field name="production_id" readonly="state != 'draft'"/>
+                        <field name="drawing_id" readonly="state != 'draft'"/>
+                        <field name="inspector_id" readonly="state != 'draft'"/>
+                      </group>
+                      <group name="right">
+                        <field name="density" readonly="state != 'draft'"/>
+                        <field name="approved_by_id" readonly="state != 'draft'"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Measurements" name="line_ids">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom" decoration-danger="measured and not passed">
+                                    <field name="name"/>
+                                    <field name="minimum"/>
+                                    <field name="maximum"/>
+                                    <field name="measured"/>
+                                    <field name="critical"/>
+                                    <field name="passed"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_first_piece_search" model="ir.ui.view">
+        <field name="name">ceramic.first.piece.search</field>
+        <field name="model">ceramic.first.piece</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="production_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_first_piece" model="ir.actions.act_window">
+        <field name="name">First Piece Approval</field>
+        <field name="res_model">ceramic.first.piece</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+
+    <record id="view_ceramic_sinter_program_list" model="ir.ui.view">
+        <field name="name">ceramic.sinter.program.list</field>
+        <field name="model">ceramic.sinter.program</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="name"/>
+                <field name="material"/>
+                <field name="purpose"/>
+                <field name="atmosphere"/>
+                <field name="hours"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ceramic_sinter_program_form" model="ir.ui.view">
+        <field name="name">ceramic.sinter.program.form</field>
+        <field name="model">ceramic.sinter.program</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                      <group name="left">
+                        <field name="name"/>
+                        <field name="material"/>
+                        <field name="purpose"/>
+                      </group>
+                      <group name="right">
+                        <field name="atmosphere"/>
+                        <field name="hours"/>
+                      </group>
+                    </group>
+                    <notebook>
+                        <page string="Steps" name="step_ids">
+                            <field name="step_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="ramp"/>
+                                    <field name="target"/>
+                                    <field name="hold"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ceramic_sinter_program_search" model="ir.ui.view">
+        <field name="name">ceramic.sinter.program.search</field>
+        <field name="model">ceramic.sinter.program</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ceramic_sinter_program" model="ir.actions.act_window">
+        <field name="name">Furnace Programs</field>
+        <field name="res_model">ceramic.sinter.program</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create the first record</p></field>
+    </record>
+</odoo>

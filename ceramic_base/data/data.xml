@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data noupdate="1">
+    <record id="uom_box" model="uom.uom">
+        <field name="name">Box</field>
+    </record>
+    <record id="uom_slab" model="uom.uom">
+        <field name="name">Slab</field>
+    </record>
+    <record id="uom_set" model="uom.uom">
+        <field name="name">Set</field>
+    </record>
+    <record id="uom_thousand" model="uom.uom">
+        <field name="name">1,000 pcs</field>
+        <field name="relative_factor" eval="1000"/>
+        <field name="relative_uom_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="uom_bag_50" model="uom.uom">
+        <field name="name">Bag 50 kg</field>
+        <field name="relative_factor" eval="50"/>
+        <field name="relative_uom_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="shift_a" model="ceramic.shift">
+        <field name="name">Morning</field>
+        <field name="code">A</field>
+        <field name="hour_from">6</field>
+        <field name="hour_to">14</field>
+        <field name="is_night" eval="False"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="shift_b" model="ceramic.shift">
+        <field name="name">Evening</field>
+        <field name="code">B</field>
+        <field name="hour_from">14</field>
+        <field name="hour_to">22</field>
+        <field name="is_night" eval="False"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="shift_c" model="ceramic.shift">
+        <field name="name">Night</field>
+        <field name="code">C</field>
+        <field name="hour_from">22</field>
+        <field name="hour_to">6</field>
+        <field name="is_night" eval="True"/>
+        <field name="sequence">3</field>
+    </record>
+    <record id="attribute_grade" model="product.attribute">
+        <field name="name">Grade</field>
+        <field name="create_variant">always</field>
+    </record>
+    <record id="grade_premium" model="product.attribute.value">
+        <field name="name">Premium</field>
+        <field name="attribute_id" ref="attribute_grade"/>
+        <field name="ceramic_grade">premium</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="grade_standard" model="product.attribute.value">
+        <field name="name">Standard</field>
+        <field name="attribute_id" ref="attribute_grade"/>
+        <field name="ceramic_grade">standard</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="grade_commercial" model="product.attribute.value">
+        <field name="name">Commercial</field>
+        <field name="attribute_id" ref="attribute_grade"/>
+        <field name="ceramic_grade">commercial</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="caliber_c1" model="ceramic.caliber">
+        <field name="name">C1</field>
+    </record>
+    <record id="caliber_c2" model="ceramic.caliber">
+        <field name="name">C2</field>
+    </record>
+    <record id="caliber_c3" model="ceramic.caliber">
+        <field name="name">C3</field>
+    </record>
+    <record id="surface_glossy" model="ceramic.surface">
+        <field name="name">Glossy</field>
+    </record>
+    <record id="surface_matt" model="ceramic.surface">
+        <field name="name">Matt</field>
+    </record>
+    <record id="surface_satin" model="ceramic.surface">
+        <field name="name">Satin</field>
+    </record>
+    <record id="surface_carving" model="ceramic.surface">
+        <field name="name">Carving</field>
+    </record>
+    <record id="surface_polished" model="ceramic.surface">
+        <field name="name">Polished</field>
+    </record>
+    <record id="surface_honed" model="ceramic.surface">
+        <field name="name">Honed</field>
+    </record>
+    <record id="surface_leather" model="ceramic.surface">
+        <field name="name">Leather</field>
+    </record>
+    <record id="surface_rustic" model="ceramic.surface">
+        <field name="name">Rustic</field>
+    </record>
+    <record id="cron_hold" model="ir.cron">
+        <field name="name">Ceramic: release expired stock holds</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_ceramic_release_holds()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+    <record id="cron_licence" model="ir.cron">
+        <field name="name">Ceramic: licence reminders</field>
+        <field name="model_id" ref="model_ceramic_licence"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_ceramic_reminders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+    <record id="cron_service" model="ir.cron">
+        <field name="name">Ceramic: service by output</field>
+        <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_ceramic_service()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+    <record id="cron_summary" model="ir.cron">
+        <field name="name">Ceramic: daily summary to owners</field>
+        <field name="model_id" ref="model_ceramic_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_daily_summary()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="False"/>
+    </record>
+</data>
+    <record id="paperformat_label" model="report.paperformat">
+        <field name="name">Ceramic Label 100 x 75 mm</field>
+        <field name="format">custom</field>
+        <field name="page_height">75</field>
+        <field name="page_width">100</field>
+        <field name="margin_top">3</field>
+        <field name="margin_bottom">3</field>
+        <field name="margin_left">3</field>
+        <field name="margin_right">3</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+</odoo>

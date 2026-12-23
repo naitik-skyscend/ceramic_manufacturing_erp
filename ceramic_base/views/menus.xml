@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ceramic_root" name="Ceramic" sequence="5" web_icon="ceramic_base,static/description/icon.png"/>
+
+    <menuitem id="menu_dashboard" name="Dashboard" parent="menu_ceramic_root" action="action_ceramic_dashboard" sequence="1" groups="ceramic_base.group_salesperson,ceramic_base.group_export,ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_store,ceramic_base.group_dispatch,ceramic_base.group_purchase_user,ceramic_base.group_accounts,ceramic_base.group_owner,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_sales" name="Sales" parent="menu_ceramic_root" sequence="20" groups="ceramic_base.group_salesperson,ceramic_base.group_export,ceramic_base.group_accounts,ceramic_base.group_owner,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_export" name="Export" parent="menu_ceramic_root" sequence="30" groups="ceramic_base.group_export,ceramic_base.group_sales_manager,ceramic_base.group_accounts,ceramic_base.group_owner,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_purchase" name="Purchase" parent="menu_ceramic_root" sequence="40" groups="ceramic_base.group_purchase_user,ceramic_base.group_store,ceramic_base.group_operator,ceramic_base.group_maintenance,ceramic_base.group_quality_user,ceramic_base.group_accounts,ceramic_base.group_owner,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_inventory" name="Inventory" parent="menu_ceramic_root" sequence="50" groups="ceramic_base.group_salesperson,ceramic_base.group_export,ceramic_base.group_purchase_user,ceramic_base.group_store,ceramic_base.group_dispatch,ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_accounts,ceramic_base.group_owner,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_production" name="Production" parent="menu_ceramic_root" sequence="60" groups="ceramic_base.group_operator,ceramic_base.group_sales_manager,ceramic_base.group_quality_user,ceramic_base.group_owner,ceramic_base.group_accounts,ceramic_base.group_purchase_user,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_quality" name="Quality" parent="menu_ceramic_root" sequence="70" groups="ceramic_base.group_quality_user,ceramic_base.group_operator,ceramic_base.group_purchase_user,ceramic_base.group_owner,ceramic_base.group_sales_manager,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_tools" name="Tools and Maintenance" parent="menu_ceramic_root" sequence="80" groups="ceramic_base.group_operator,ceramic_base.group_maintenance,ceramic_base.group_quality_user,ceramic_base.group_owner,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_energy" name="Energy and Safety" parent="menu_ceramic_root" sequence="90" groups="ceramic_base.group_operator,ceramic_base.group_maintenance,ceramic_base.group_accounts,ceramic_base.group_owner,ceramic_base.group_quality_user,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_dispatch" name="Dispatch" parent="menu_ceramic_root" sequence="100" groups="ceramic_base.group_dispatch,ceramic_base.group_store,ceramic_base.group_accounts,ceramic_base.group_owner,ceramic_base.group_sales_manager,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_service" name="After-sales" parent="menu_ceramic_root" sequence="110" groups="ceramic_base.group_salesperson,ceramic_base.group_quality_user,ceramic_base.group_accounts,ceramic_base.group_owner,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_finance" name="Finance" parent="menu_ceramic_root" sequence="120" groups="ceramic_base.group_accounts,ceramic_base.group_owner,ceramic_base.group_sales_manager,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_reports" name="Reports" parent="menu_ceramic_root" sequence="130" groups="ceramic_base.group_sales_manager,ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_purchase_user,ceramic_base.group_store,ceramic_base.group_accounts,ceramic_base.group_owner,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_config" name="Configuration" parent="menu_ceramic_root" sequence="140" groups="ceramic_base.group_admin,ceramic_base.group_production_manager,ceramic_base.group_quality_manager,ceramic_base.group_sales_manager,ceramic_base.group_admin"/>
+
+    <menuitem id="menu_sales_leads" name="Enquiries" parent="menu_sales" action="action_ceramic_leads" sequence="1" groups="ceramic_base.group_salesperson,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_sales_quotes" name="Quotations" parent="menu_sales" action="action_ceramic_quotes" sequence="2" groups="ceramic_base.group_salesperson,ceramic_base.group_export,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_sales_orders" name="Orders" parent="menu_sales" action="action_ceramic_orders" sequence="3" groups="ceramic_base.group_salesperson,ceramic_base.group_export,ceramic_base.group_accounts,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_sales_approvals" name="Approvals" parent="menu_sales" action="action_ceramic_approvals" sequence="4" groups="ceramic_base.group_sales_manager,ceramic_base.group_finance_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_sales_dealers" name="Dealers and Customers" parent="menu_sales" action="action_ceramic_dealers" sequence="5" groups="ceramic_base.group_salesperson,ceramic_base.group_export,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_sample_request" name="Samples" parent="menu_sales" action="action_ceramic_sample_request" sequence="20" groups="ceramic_base.group_salesperson,ceramic_base.group_sales_manager,ceramic_base.group_export,ceramic_base.group_store"/>
+
+    <menuitem id="menu_ceramic_dealer_visit" name="Dealer Visits" parent="menu_sales" action="action_ceramic_dealer_visit" sequence="30" groups="ceramic_base.group_salesperson,ceramic_base.group_sales_manager"/>
+
+    <menuitem id="menu_ceramic_sales_target" name="Targets" parent="menu_sales" action="action_ceramic_sales_target" sequence="40" groups="ceramic_base.group_salesperson,ceramic_base.group_sales_manager"/>
+
+    <menuitem id="menu_ceramic_scheme" name="Schemes" parent="menu_sales" action="action_ceramic_scheme" sequence="50" groups="ceramic_base.group_salesperson,ceramic_base.group_sales_manager,ceramic_base.group_accounts,ceramic_base.group_finance_manager"/>
+
+    <menuitem id="menu_ceramic_scheme_claim" name="Scheme Claims" parent="menu_finance" action="action_ceramic_scheme_claim" sequence="50" groups="ceramic_base.group_sales_manager,ceramic_base.group_accounts,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_commission" name="Commission" parent="menu_finance" action="action_ceramic_commission" sequence="60" groups="ceramic_base.group_sales_manager,ceramic_base.group_finance_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_export_shipment" name="Shipments" parent="menu_export" action="action_ceramic_export_shipment" sequence="10" groups="ceramic_base.group_export,ceramic_base.group_sales_manager,ceramic_base.group_accounts,ceramic_base.group_store,ceramic_base.group_dispatch,ceramic_base.group_finance_manager"/>
+
+    <menuitem id="menu_ceramic_benefit" name="Export Benefits" parent="menu_export" action="action_ceramic_benefit" sequence="20" groups="ceramic_base.group_export,ceramic_base.group_accounts,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_purchase_request" name="Purchase Requests" parent="menu_purchase" action="action_ceramic_purchase_request" sequence="10" groups="ceramic_base.group_purchase_user,ceramic_base.group_purchase_manager,ceramic_base.group_store,ceramic_base.group_operator,ceramic_base.group_maintenance,ceramic_base.group_quality_user"/>
+
+    <menuitem id="menu_purchase_orders" name="Purchase Orders" parent="menu_purchase" action="purchase.purchase_form_action" sequence="20" groups="ceramic_base.group_purchase_user,ceramic_base.group_accounts,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_weighbridge" name="Weighbridge Tickets" parent="menu_purchase" action="action_ceramic_weighbridge" sequence="30" groups="ceramic_base.group_purchase_user,ceramic_base.group_store,ceramic_base.group_quality_user,ceramic_base.group_accounts,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_vendor_rating" name="Vendor Rating" parent="menu_purchase" action="action_ceramic_vendor_rating" sequence="40" groups="ceramic_base.group_purchase_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_inv_shade" name="Stock by Shade" parent="menu_inventory" action="action_ceramic_shade_stock" sequence="10"/>
+
+    <menuitem id="menu_inv_lots" name="Lots" parent="menu_inventory" action="action_ceramic_lots" sequence="20"/>
+
+    <menuitem id="menu_inv_transfers" name="Transfers" parent="menu_inventory" action="stock.action_picking_tree_all" sequence="30" groups="ceramic_base.group_store,ceramic_base.group_dispatch,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_inv_count" name="Stock Count" parent="menu_inventory" action="stock.action_view_inventory_tree" sequence="60" groups="ceramic_base.group_store"/>
+
+    <menuitem id="menu_ceramic_breakage" name="Breakage" parent="menu_inventory" action="action_ceramic_breakage" sequence="40" groups="ceramic_base.group_store,ceramic_base.group_dispatch,ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_accounts"/>
+
+    <menuitem id="menu_ceramic_regrade" name="Grade and Shade Changes" parent="menu_inventory" action="action_ceramic_regrade" sequence="50" groups="ceramic_base.group_store,ceramic_base.group_quality_user,ceramic_base.group_quality_manager"/>
+
+    <menuitem id="menu_ceramic_heap_count" name="Clay Heap Counts" parent="menu_inventory" action="action_ceramic_heap_count" sequence="70" groups="ceramic_base.group_store,ceramic_base.group_production_manager,ceramic_base.group_purchase_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_production_plan" name="Production Plans" parent="menu_production" action="action_ceramic_production_plan" sequence="10" groups="ceramic_base.group_operator,ceramic_base.group_sales_manager,ceramic_base.group_purchase_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_prod_orders" name="Production Orders" parent="menu_production" action="action_ceramic_production" sequence="20" groups="ceramic_base.group_operator,ceramic_base.group_owner,ceramic_base.group_sales_manager"/>
+
+    <menuitem id="menu_ceramic_stage_log" name="Stage Entries" parent="menu_production" action="action_ceramic_stage_log" sequence="30" groups="ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_kiln_run" name="Kiln Runs" parent="menu_production" action="action_ceramic_kiln_run" sequence="40" groups="ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_owner,ceramic_base.group_accounts"/>
+
+    <menuitem id="menu_ceramic_sorting" name="Sorting" parent="menu_production" action="action_ceramic_sorting" sequence="50" groups="ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_downtime" name="Stoppage" parent="menu_production" action="action_ceramic_downtime" sequence="60" groups="ceramic_base.group_operator,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_shift_report" name="Shift Reports" parent="menu_production" action="action_ceramic_shift_report" sequence="70" groups="ceramic_base.group_operator,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_prod_bom" name="Recipes" parent="menu_production" action="action_ceramic_bom" sequence="80" groups="ceramic_base.group_production_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_quality_test" name="Quality Tests" parent="menu_quality" action="action_ceramic_quality_test" sequence="10" groups="ceramic_base.group_quality_user,ceramic_base.group_quality_manager,ceramic_base.group_operator,ceramic_base.group_purchase_user,ceramic_base.group_store,ceramic_base.group_sales_manager"/>
+
+    <menuitem id="menu_ceramic_nonconformity" name="Failure Reports" parent="menu_quality" action="action_ceramic_nonconformity" sequence="20" groups="ceramic_base.group_quality_user,ceramic_base.group_operator,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_quality_plan" name="Test Plans" parent="menu_quality" action="action_ceramic_quality_plan" sequence="30" groups="ceramic_base.group_quality_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_instrument" name="Instruments" parent="menu_quality" action="action_ceramic_instrument" sequence="40" groups="ceramic_base.group_quality_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_licence" name="Licences" parent="menu_quality" action="action_ceramic_licence" sequence="50" groups="ceramic_base.group_quality_user,ceramic_base.group_finance_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_tool" name="Moulds, Dies and Tools" parent="menu_tools" action="action_ceramic_tool" sequence="10" groups="ceramic_base.group_operator,ceramic_base.group_maintenance,ceramic_base.group_quality_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_tool_jobs" name="Maintenance Jobs" parent="menu_tools" action="maintenance.hr_equipment_request_action" sequence="20" groups="ceramic_base.group_operator,ceramic_base.group_maintenance,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_tool_machines" name="Machines" parent="menu_tools" action="maintenance.hr_equipment_action" sequence="30" groups="ceramic_base.group_maintenance,ceramic_base.group_production_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_meter_reading" name="Meter Readings" parent="menu_energy" action="action_ceramic_meter_reading" sequence="10" groups="ceramic_base.group_operator,ceramic_base.group_maintenance,ceramic_base.group_accounts,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_meter" name="Meters" parent="menu_energy" action="action_ceramic_meter" sequence="20" groups="ceramic_base.group_production_manager,ceramic_base.group_maintenance,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_fuel_rate" name="Fuel and Power Rates" parent="menu_energy" action="action_ceramic_fuel_rate" sequence="30" groups="ceramic_base.group_accounts,ceramic_base.group_production_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_waste_log" name="Waste and Reuse" parent="menu_energy" action="action_ceramic_waste_log" sequence="40" groups="ceramic_base.group_operator,ceramic_base.group_maintenance,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_incident" name="Safety Records" parent="menu_energy" action="action_ceramic_incident" sequence="50" groups="ceramic_base.group_operator,ceramic_base.group_maintenance,ceramic_base.group_quality_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_disp_ready" name="Ready to Dispatch" parent="menu_dispatch" action="action_ceramic_ready" sequence="5" groups="ceramic_base.group_dispatch,ceramic_base.group_store,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_gate_pass" name="Gate Passes" parent="menu_dispatch" action="action_ceramic_gate_pass" sequence="10" groups="ceramic_base.group_dispatch,ceramic_base.group_store,ceramic_base.group_accounts,ceramic_base.group_sales_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_transit_claim" name="Transit Claims" parent="menu_dispatch" action="action_ceramic_transit_claim" sequence="20" groups="ceramic_base.group_dispatch,ceramic_base.group_accounts,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_complaint" name="Complaints" parent="menu_service" action="action_ceramic_complaint" sequence="10" groups="ceramic_base.group_salesperson,ceramic_base.group_quality_user,ceramic_base.group_accounts,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_cost_sheet" name="Cost Sheets" parent="menu_finance" action="action_ceramic_cost_sheet" sequence="10" groups="ceramic_base.group_finance_manager,ceramic_base.group_sales_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_fin_invoices" name="Customer Invoices" parent="menu_finance" action="account.action_move_out_invoice_type" sequence="20" groups="ceramic_base.group_accounts,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_fin_due" name="Outstanding" parent="menu_finance" action="action_ceramic_outstanding" sequence="30" groups="ceramic_base.group_accounts,ceramic_base.group_sales_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_cheque" name="Post-dated Cheques" parent="menu_finance" action="action_ceramic_cheque" sequence="40" groups="ceramic_base.group_accounts,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_report_sale" name="Sales Analysis" parent="menu_reports" action="action_report_view_sale" sequence="10" groups="ceramic_base.group_sales_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_report_pending" name="Pending Orders" parent="menu_reports" action="action_report_view_pending" sequence="20" groups="ceramic_base.group_sales_manager,ceramic_base.group_operator,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_report_loss" name="Stage Loss" parent="menu_reports" action="action_report_view_loss" sequence="30" groups="ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_report_output" name="Output by Grade and Shade" parent="menu_reports" action="action_report_view_output" sequence="40" groups="ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_report_yield" name="Yield by Order" parent="menu_reports" action="action_report_view_yield" sequence="50" groups="ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_report_stock" name="Stock Analysis" parent="menu_reports" action="action_report_view_stock" sequence="60" groups="ceramic_base.group_store,ceramic_base.group_sales_manager,ceramic_base.group_accounts,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_report_slow" name="Slow Stock" parent="menu_reports" action="action_report_view_slow" sequence="70" groups="ceramic_base.group_store,ceramic_base.group_sales_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_report_trend" name="Laboratory Trend" parent="menu_reports" action="action_report_view_trend" sequence="80" groups="ceramic_base.group_quality_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_report_cost" name="Cost Analysis" parent="menu_reports" action="action_report_view_cost" sequence="90" groups="ceramic_base.group_finance_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_design" name="Designs" parent="menu_config" action="action_ceramic_design" sequence="10" groups="ceramic_base.group_sales_manager,ceramic_base.group_production_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_products" name="Products" parent="menu_config" action="action_ceramic_products" sequence="5" groups="ceramic_base.group_sales_manager,ceramic_base.group_production_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_collection" name="Brands and Collections" parent="menu_config" action="action_ceramic_collection" sequence="20" groups="ceramic_base.group_production_manager,ceramic_base.group_sales_manager,ceramic_base.group_quality_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_size" name="Sizes" parent="menu_config" action="action_ceramic_size" sequence="30" groups="ceramic_base.group_production_manager,ceramic_base.group_sales_manager,ceramic_base.group_quality_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_surface" name="Surfaces" parent="menu_config" action="action_ceramic_surface" sequence="40" groups="ceramic_base.group_production_manager,ceramic_base.group_sales_manager,ceramic_base.group_quality_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_shade" name="Shades" parent="menu_config" action="action_ceramic_shade" sequence="50" groups="ceramic_base.group_production_manager,ceramic_base.group_sales_manager,ceramic_base.group_quality_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_caliber" name="Calibers" parent="menu_config" action="action_ceramic_caliber" sequence="60" groups="ceramic_base.group_production_manager,ceramic_base.group_sales_manager,ceramic_base.group_quality_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_shift" name="Shifts" parent="menu_config" action="action_ceramic_shift" sequence="70" groups="ceramic_base.group_production_manager,ceramic_base.group_sales_manager,ceramic_base.group_quality_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_defect" name="Defects" parent="menu_config" action="action_ceramic_defect" sequence="80" groups="ceramic_base.group_production_manager,ceramic_base.group_sales_manager,ceramic_base.group_quality_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_stage" name="Production Stages" parent="menu_config" action="action_ceramic_stage" sequence="90" groups="ceramic_base.group_production_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_workcenters" name="Machines and Lines" parent="menu_config" action="mrp.mrp_workcenter_action" sequence="100" groups="ceramic_base.group_production_manager,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_settings" name="Settings" parent="menu_config" action="action_ceramic_settings" sequence="200" groups="base.group_system"/>
+</odoo>

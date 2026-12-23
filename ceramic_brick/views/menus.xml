@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_brick" name="Bricks and Refractories" parent="ceramic_base.menu_production" sequence="7" groups="ceramic_base.group_operator,ceramic_base.group_quality_user,ceramic_base.group_owner"/>
+
+    <menuitem id="menu_ceramic_drying_row" name="Drying Rows" parent="menu_brick" action="action_ceramic_drying_row" sequence="10" groups="ceramic_base.group_operator,ceramic_base.group_production_manager,ceramic_base.group_quality_user"/>
+
+    <menuitem id="menu_ceramic_chamber_cycle" name="Kiln Chambers" parent="menu_brick" action="action_ceramic_chamber_cycle" sequence="20" groups="ceramic_base.group_operator,ceramic_base.group_production_manager,ceramic_base.group_quality_user"/>
+</odoo>

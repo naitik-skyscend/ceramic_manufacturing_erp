@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="stage_mix" model="ceramic.stage">
+        <field name="name">Clay Ageing and Mixing</field>
+        <field name="segment">brick</field>
+        <field name="sequence">10</field>
+        <field name="waste_type">unfired</field>
+    </record>
+    <record id="stage_mix_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_mix"/>
+        <field name="name">Clay Moisture</field>
+        <field name="unit">%</field>
+        <field name="minimum">16</field>
+        <field name="maximum">24</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="stage_shape" model="ceramic.stage">
+        <field name="name">Shaping</field>
+        <field name="segment">brick</field>
+        <field name="sequence">20</field>
+        <field name="waste_type">unfired</field>
+    </record>
+    <record id="stage_shape_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_shape"/>
+        <field name="name">Wet Weight</field>
+        <field name="unit">kg</field>
+        <field name="minimum">3.4</field>
+        <field name="maximum">4</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="stage_drying" model="ceramic.stage">
+        <field name="name">Drying</field>
+        <field name="segment">brick</field>
+        <field name="sequence">30</field>
+        <field name="waste_type">unfired</field>
+    </record>
+    <record id="stage_kiln" model="ceramic.stage">
+        <field name="name">Firing and Unloading</field>
+        <field name="segment">brick</field>
+        <field name="sequence">40</field>
+        <field name="waste_type">fired</field>
+    </record>
+    <record id="stage_kiln_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_kiln"/>
+        <field name="name">Peak Temperature</field>
+        <field name="unit">°C</field>
+        <field name="minimum">900</field>
+        <field name="maximum">1050</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="defect_brick_0" model="ceramic.defect">
+        <field name="name">Over-burnt</field>
+        <field name="segment">brick</field>
+        <field name="stage_id" ref="stage_kiln"/>
+        <field name="likely_cause">Too much heat near the fire</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_brick_1" model="ceramic.defect">
+        <field name="name">Under-burnt</field>
+        <field name="segment">brick</field>
+        <field name="stage_id" ref="stage_kiln"/>
+        <field name="likely_cause">Low heat or short firing</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_brick_2" model="ceramic.defect">
+        <field name="name">Broken</field>
+        <field name="segment">brick</field>
+        <field name="stage_id" ref="stage_kiln"/>
+        <field name="likely_cause">Handling</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_brick_3" model="ceramic.defect">
+        <field name="name">Rain Damage</field>
+        <field name="segment">brick</field>
+        <field name="stage_id" ref="stage_drying"/>
+        <field name="likely_cause">Open yard without cover</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_brick_4" model="ceramic.defect">
+        <field name="name">Lime Spot</field>
+        <field name="segment">brick</field>
+        <field name="stage_id" ref="stage_mix"/>
+        <field name="likely_cause">Lime grains in clay</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="plan_final_brick" model="ceramic.quality.plan">
+        <field name="name">Brick Final Test</field>
+        <field name="segment">brick</field>
+        <field name="stage">final</field>
+        <field name="standard">IS 1077, limits to be set from your copy</field>
+        <field name="frequency">Every kiln</field>
+    </record>
+    <record id="plan_final_brick_0" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_brick"/>
+        <field name="name">Compressive Strength</field>
+        <field name="unit">N/mm²</field>
+        <field name="kind">measure</field>
+        <field name="minimum">10</field>
+        <field name="maximum">0</field>
+        <field name="method">IS 3495 Part 1</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="plan_final_brick_1" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_brick"/>
+        <field name="name">Water Absorption</field>
+        <field name="unit">%</field>
+        <field name="kind">measure</field>
+        <field name="minimum">0</field>
+        <field name="maximum">20</field>
+        <field name="method">IS 3495 Part 2</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="plan_final_brick_2" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_brick"/>
+        <field name="name">Salt Deposit</field>
+        <field name="unit"></field>
+        <field name="kind">check</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0</field>
+        <field name="method">IS 3495 Part 3</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="plan_final_brick_3" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_brick"/>
+        <field name="name">Size of 20 Bricks</field>
+        <field name="unit">mm</field>
+        <field name="kind">measure</field>
+        <field name="minimum">4520</field>
+        <field name="maximum">4680</field>
+        <field name="method">IS 1077</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="plan_final_brick_4" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_brick"/>
+        <field name="name">Sound Test</field>
+        <field name="unit"></field>
+        <field name="kind">check</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0</field>
+        <field name="method">Strike two bricks</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="plan_refractory" model="ceramic.quality.plan">
+        <field name="name">Refractory Test</field>
+        <field name="segment">brick</field>
+        <field name="stage">receipt</field>
+        <field name="standard">Customer specification</field>
+        <field name="frequency">Every batch</field>
+    </record>
+    <record id="plan_refractory_0" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_refractory"/>
+        <field name="name">Alumina</field>
+        <field name="unit">%</field>
+        <field name="kind">measure</field>
+        <field name="minimum">70</field>
+        <field name="maximum">0</field>
+        <field name="method">Chemical analysis</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="plan_refractory_1" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_refractory"/>
+        <field name="name">Iron</field>
+        <field name="unit">%</field>
+        <field name="kind">measure</field>
+        <field name="minimum">0</field>
+        <field name="maximum">1.5</field>
+        <field name="method">Chemical analysis</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="plan_refractory_2" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_refractory"/>
+        <field name="name">Bulk Density</field>
+        <field name="unit">g/cm³</field>
+        <field name="kind">measure</field>
+        <field name="minimum">2.5</field>
+        <field name="maximum">2.9</field>
+        <field name="method">Boiling</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="plan_refractory_3" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_refractory"/>
+        <field name="name">Apparent Porosity</field>
+        <field name="unit">%</field>
+        <field name="kind">measure</field>
+        <field name="minimum">14</field>
+        <field name="maximum">22</field>
+        <field name="method">Boiling</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="plan_refractory_4" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_refractory"/>
+        <field name="name">Cold Crushing Strength</field>
+        <field name="unit">N/mm²</field>
+        <field name="kind">measure</field>
+        <field name="minimum">50</field>
+        <field name="maximum">0</field>
+        <field name="method">Press</field>
+        <field name="sequence">4</field>
+    </record>
+</odoo>

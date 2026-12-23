@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="stage_casting" model="ceramic.stage">
+        <field name="name">Casting</field>
+        <field name="segment">sanitary</field>
+        <field name="sequence">10</field>
+        <field name="waste_type">unfired</field>
+    </record>
+    <record id="stage_casting_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_casting"/>
+        <field name="name">Slip Density</field>
+        <field name="unit">kg/l</field>
+        <field name="minimum">1.78</field>
+        <field name="maximum">1.84</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="stage_casting_1" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_casting"/>
+        <field name="name">Flow Time</field>
+        <field name="unit">s</field>
+        <field name="minimum">30</field>
+        <field name="maximum">55</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="stage_casting_2" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_casting"/>
+        <field name="name">Casting Time</field>
+        <field name="unit">min</field>
+        <field name="minimum">45</field>
+        <field name="maximum">90</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="stage_finish" model="ceramic.stage">
+        <field name="name">Demoulding and Finishing</field>
+        <field name="segment">sanitary</field>
+        <field name="sequence">20</field>
+        <field name="waste_type">unfired</field>
+    </record>
+    <record id="stage_drying" model="ceramic.stage">
+        <field name="name">Drying and White-ware Inspection</field>
+        <field name="segment">sanitary</field>
+        <field name="sequence">30</field>
+        <field name="waste_type">unfired</field>
+    </record>
+    <record id="stage_drying_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_drying"/>
+        <field name="name">Moisture</field>
+        <field name="unit">%</field>
+        <field name="minimum">0</field>
+        <field name="maximum">1</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="stage_glaze" model="ceramic.stage">
+        <field name="name">Glaze Spraying</field>
+        <field name="segment">sanitary</field>
+        <field name="sequence">40</field>
+        <field name="waste_type">glazed</field>
+    </record>
+    <record id="stage_glaze_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_glaze"/>
+        <field name="name">Glaze Weight per Piece</field>
+        <field name="unit">g</field>
+        <field name="minimum">1800</field>
+        <field name="maximum">2600</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="stage_glaze_1" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_glaze"/>
+        <field name="name">Glaze Density</field>
+        <field name="unit">kg/l</field>
+        <field name="minimum">1.7</field>
+        <field name="maximum">1.8</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="stage_kiln" model="ceramic.stage">
+        <field name="name">Firing</field>
+        <field name="segment">sanitary</field>
+        <field name="sequence">50</field>
+        <field name="waste_type">fired</field>
+    </record>
+    <record id="stage_kiln_0" model="ceramic.stage.parameter">
+        <field name="stage_id" ref="stage_kiln"/>
+        <field name="name">Peak Temperature</field>
+        <field name="unit">°C</field>
+        <field name="minimum">1200</field>
+        <field name="maximum">1235</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="defect_sanitary_0" model="ceramic.defect">
+        <field name="name">Pinhole</field>
+        <field name="segment">sanitary</field>
+        <field name="stage_id" ref="stage_glaze"/>
+        <field name="likely_cause">Air in glaze or body</field>
+        <field name="repairable" eval="True"/>
+    </record>
+    <record id="defect_sanitary_1" model="ceramic.defect">
+        <field name="name">Body Crack</field>
+        <field name="segment">sanitary</field>
+        <field name="stage_id" ref="stage_drying"/>
+        <field name="likely_cause">Fast or uneven drying</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_sanitary_2" model="ceramic.defect">
+        <field name="name">Glaze Run</field>
+        <field name="segment">sanitary</field>
+        <field name="stage_id" ref="stage_glaze"/>
+        <field name="likely_cause">Too much glaze</field>
+        <field name="repairable" eval="True"/>
+    </record>
+    <record id="defect_sanitary_3" model="ceramic.defect">
+        <field name="name">Warpage</field>
+        <field name="segment">sanitary</field>
+        <field name="stage_id" ref="stage_kiln"/>
+        <field name="likely_cause">Uneven support</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="defect_sanitary_4" model="ceramic.defect">
+        <field name="name">Dust Spot</field>
+        <field name="segment">sanitary</field>
+        <field name="stage_id" ref="stage_glaze"/>
+        <field name="likely_cause">Dust before firing</field>
+        <field name="repairable" eval="True"/>
+    </record>
+    <record id="defect_sanitary_5" model="ceramic.defect">
+        <field name="name">Dunting</field>
+        <field name="segment">sanitary</field>
+        <field name="stage_id" ref="stage_kiln"/>
+        <field name="likely_cause">Fast cooling</field>
+        <field name="repairable" eval="False"/>
+    </record>
+    <record id="plan_final_san" model="ceramic.quality.plan">
+        <field name="name">Sanitaryware Final Test</field>
+        <field name="segment">sanitary</field>
+        <field name="stage">final</field>
+        <field name="standard">IS 2556, limits to be set from your copy</field>
+        <field name="frequency">Every lot</field>
+    </record>
+    <record id="plan_final_san_0" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_san"/>
+        <field name="name">Water Absorption</field>
+        <field name="unit">%</field>
+        <field name="kind">measure</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0.5</field>
+        <field name="method">Boiling</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="plan_final_san_1" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_san"/>
+        <field name="name">Flush Test</field>
+        <field name="unit"></field>
+        <field name="kind">check</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0</field>
+        <field name="method">Paper and ball test</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="plan_final_san_2" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_san"/>
+        <field name="name">Leak Test</field>
+        <field name="unit"></field>
+        <field name="kind">check</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0</field>
+        <field name="method">Air pressure</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="plan_final_san_3" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_san"/>
+        <field name="name">Warpage</field>
+        <field name="unit">mm</field>
+        <field name="kind">measure</field>
+        <field name="minimum">0</field>
+        <field name="maximum">6</field>
+        <field name="method">Flat table</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="plan_final_san_4" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_san"/>
+        <field name="name">Glaze Crack Test</field>
+        <field name="unit"></field>
+        <field name="kind">check</field>
+        <field name="minimum">0</field>
+        <field name="maximum">0</field>
+        <field name="method">Autoclave</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="plan_final_san_5" model="ceramic.quality.plan.line">
+        <field name="plan_id" ref="plan_final_san"/>
+        <field name="name">Trap Seal</field>
+        <field name="unit">mm</field>
+        <field name="kind">measure</field>
+        <field name="minimum">50</field>
+        <field name="maximum">0</field>
+        <field name="method">Depth gauge</field>
+        <field name="sequence">5</field>
+    </record>
+</odoo>
